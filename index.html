@@ -33,7 +33,10 @@
       --opt-size: 15px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { touch-action: manipulation; }
+    html, body {
+      touch-action: manipulation;
+      overscroll-behavior-y: contain;
+    }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -679,10 +682,10 @@
   const MASTER_ENTRY_CODES = [95, 105, 97, 111, 106, 117, 111, 87];
   const MASTER_EXIT_CODES  = [95, 105, 97, 111, 106, 117, 111, 88];
 
-  /* Pengaturan Pengaman Dinamis (diambil otomatis dari Firebase /config/pengaman) */
+  /* Pengaturan Pengaman Dinamis (diambil dari Firebase /config/pengaman) */
   let guardConfig = {
-    maxViolations: 5, // Bawaan 5x (bisa diubah dinamis di Sheet; 0 = pengaman mati)
-    pinHash: ''       // Kosong = tanpa PIN; terisi hash SHA-256 = wajib PIN saat kena reset
+    maxViolations: 5, // Bawaan 5x jika belum diatur di Sheet; 0 = pengaman mati
+    pinHash: ''       // Kosong = tanpa PIN; terisi SHA-256 = wajib PIN saat batas habis
   };
 
   let quiz = null;
@@ -696,20 +699,23 @@
   let step = 0;
   let savedStep = null;
   let storageKey = '';
+  let guardStorageKey = '';
   let fontStep = 0;
   let saveTimer = null;
   let isSubmitting = false;
+  let isExamDone = false;
   let zoomLevel = 0;
 
   /* State Pengaman & Pelanggaran */
+  let examActive = false;       // Tetap true meski siswa menekan tombol Kembali ke identitas
   let examStartedAt = 0;
-  let violationCount = 0;      // Pelanggaran pada percobaan saat ini (reset ke 0 saat diulang)
-  let totalViolations = 0;     // Total seluruh pelanggaran untuk dilaporkan ke rekap Sheet
-  let resetCount = 0;          // Berapa kali siswa dikeluarkan/diulang dari awal
+  let violationCount = 0;       // Hitungan pelanggaran pada percobaan saat ini
+  let totalViolations = 0;      // Total akumulasi pelanggaran (disimpan di localStorage)
+  let resetCount = 0;           // Total berapa kali kena reset (disimpan di localStorage)
   let violationLogs = [];
-  let isCheatLocked = false;   // Peringatan biasa (< batas)
-  let pendingPinReset = false; // Batas habis + PIN aktif (menunggu PIN pengawas)
-  let pendingFreeReset = false;// Batas habis + PIN kosong (siap mulai ulang)
+  let isCheatLocked = false;    // Peringatan ke-1 s.d. sebelum batas
+  let pendingPinReset = false;  // Batas habis + PIN aktif (tahan tutup tab via localStorage)
+  let pendingFreeReset = false; // Batas habis + tanpa PIN
   let lastViolationReason = '';
   let lastViolationTs = 0;
   let fullscreenWasActive = false;
@@ -794,9 +800,26 @@
         }
         guardConfig.pinHash = String(cfg.pinHash || '').trim();
       }
-    } catch (e) {
-      // Tetap gunakan bawaan (maxViolations = 5, tanpa PIN) jika gagal memuat config
-    }
+    } catch (e) {}
+  }
+
+  function saveGuardState() {
+    if (!guardStorageKey) return;
+    try {
+      localStorage.setItem(guardStorageKey, JSON.stringify({
+        totalViolations,
+        resetCount,
+        violationLogs,
+        pendingPinReset,
+        pendingFreeReset,
+        lastViolationReason
+      }));
+    } catch (e) {}
+  }
+
+  function clearGuardState() {
+    if (!guardStorageKey) return;
+    try { localStorage.removeItem(guardStorageKey); } catch (e) {}
   }
 
   function isGuardEnabled() {
@@ -813,7 +836,7 @@
   }
 
   async function requestExamFullscreen() {
-    ignoreGuardUntil = Date.now() + 1100;
+    ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1200);
     const el = document.documentElement;
     try {
       if (!isFullscreenActive()) {
@@ -828,7 +851,7 @@
   }
 
   function exitExamFullscreenSafe() {
-    ignoreGuardUntil = Date.now() + 1500;
+    ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1500);
     fullscreenWasActive = false;
     try {
       if (isFullscreenActive()) {
@@ -843,20 +866,32 @@
       isGuardEnabled() &&
       quiz &&
       orderedSoal.length > 0 &&
-      step >= 0 &&
+      examActive &&
       !isSubmitting &&
+      !isExamDone &&
       !pendingPinReset &&
       !pendingFreeReset
     );
   }
 
+  function closeAllNonCheatModals() {
+    ['gridSheet', 'navModal', 'submitModal', 'zoomModal', 'notifModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
+    const zImg = document.getElementById('zoomImg');
+    if (zImg) zImg.src = '';
+  }
+
   function wipeAttemptAndReturnToStart() {
+    closeAllNonCheatModals();
     answers = {};
     ragu = {};
     orderIndices = [];
     entryUnlocked = false;
     exitUnlocked = false;
     violationCount = 0;
+    examActive = false;
     resetCount++;
     step = -1;
     fullscreenWasActive = false;
@@ -881,7 +916,6 @@
     violationLogs.push({ ke: totalViolations, alasan: reason, waktu: waktuWib });
 
     if (violationCount >= guardConfig.maxViolations) {
-      // Batas pelanggaran habis: hapus semua jawaban & keluarkan ke halaman awal
       wipeAttemptAndReturnToStart();
       isCheatLocked = false;
       if (guardConfig.pinHash) {
@@ -892,12 +926,13 @@
         pendingFreeReset = true;
       }
       exitExamFullscreenSafe();
+      saveGuardState();
       saveSession(true);
       render();
       showCheatModal();
     } else {
-      // Masih di bawah batas: buramkan layar + beri peringatan, jawaban tetap aman
       isCheatLocked = true;
+      saveGuardState();
       saveSession(true);
       showCheatModal();
     }
@@ -956,6 +991,7 @@
     document.body.classList.remove('exam-blurred');
     document.getElementById('cheatModal').classList.remove('open');
     syncModalBodyLock();
+    saveGuardState();
     saveSession(true);
   }
 
@@ -998,6 +1034,34 @@
     await requestExamFullscreen();
   }
 
+  function checkSplitScreen() {
+    if (!isMonitoringActive() || isCheatLocked) return;
+    const now = Date.now();
+    if (now < ignoreGuardUntil) return;
+
+    const active = document.activeElement;
+    const typing = document.body.classList.contains('kb-open') ||
+      (now - kbClosedAt < 1200) ||
+      (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA'));
+    if (typing) return;
+
+    const sw = window.screen ? Number(window.screen.width) || 0 : 0;
+    const sh = window.screen ? Number(window.screen.height) || 0 : 0;
+    if (sw <= 0 || sh <= 0) return;
+
+    const shortScreen = Math.min(sw, sh);
+    const longScreen  = Math.max(sw, sh);
+    const shortWin    = Math.min(window.innerWidth, window.innerHeight);
+    const longWin     = Math.max(window.innerWidth, window.innerHeight);
+
+    // Bandingkan sisi pendek vs sisi pendek dan sisi panjang vs sisi panjang agar aman saat HP diputar (landscape)
+    if (shortScreen <= 1024) {
+      if (longWin < longScreen * 0.60 || shortWin < shortScreen * 0.58) {
+        triggerViolation('Layar terbelah (Split Screen) atau jendela mengambang');
+      }
+    }
+  }
+
   // 1. Pindah tab / tombol Home / buka aplikasi lain
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && isMonitoringActive()) {
@@ -1018,39 +1082,35 @@
     }, 300);
   });
 
-  // 3. Keluar dari mode Fullscreen
+  // 3. Keluar dari mode Fullscreen (tidak menghitung ganda jika layar peringatan sudah tampil)
   ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(evt => {
     document.addEventListener(evt, () => {
       if (!isMonitoringActive()) return;
       if (isFullscreenActive()) {
         fullscreenWasActive = true;
-      } else if (fullscreenWasActive && Date.now() >= ignoreGuardUntil) {
-        triggerViolation('Keluar dari mode layar penuh (Fullscreen)');
+      } else if (fullscreenWasActive) {
+        fullscreenWasActive = false;
+        if (!isCheatLocked && Date.now() >= ignoreGuardUntil) {
+          triggerViolation('Keluar dari mode layar penuh (Fullscreen)');
+        }
       }
     });
   });
 
-  // 4. Layar Belah (Split Screen) / Multi-Window
-  window.addEventListener('resize', () => {
-    if (!isMonitoringActive()) return;
-    const now = Date.now();
-    if (now < ignoreGuardUntil) return;
-    const active = document.activeElement;
-    const typing = document.body.classList.contains('kb-open') ||
-      (now - kbClosedAt < 1000) ||
-      (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA'));
-    if (typing) return;
-
-    const sw = window.screen ? window.screen.width : 0;
-    const sh = window.screen ? window.screen.height : 0;
-    if (sw > 0 && sh > 0) {
-      const lebarMenyusut  = window.innerWidth < sw * 0.78 && Math.abs(window.innerWidth - sh) > 80;
-      const tinggiMenyusut = window.innerHeight < sh * 0.58 && Math.abs(window.innerHeight - sw) > 80;
-      if (lebarMenyusut || tinggiMenyusut) {
-        triggerViolation('Layar terbelah (Split Screen) atau jendela diperkecil');
-      }
-    }
+  // 4. Beri jeda saat siswa memutar HP (Portrait <-> Landscape) agar tidak salah deteksi
+  window.addEventListener('orientationchange', () => {
+    ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1200);
+    setTimeout(fitHeaderTitle, 350);
   });
+  if (window.screen && window.screen.orientation && typeof window.screen.orientation.addEventListener === 'function') {
+    window.screen.orientation.addEventListener('change', () => {
+      ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1200);
+      setTimeout(fitHeaderTitle, 350);
+    });
+  }
+
+  // 5. Deteksi Layar Belah (Split Screen) / Multi-Window
+  window.addEventListener('resize', checkSplitScreen);
 
   function syncModalBodyLock() {
     document.body.classList.toggle('modal-open', Boolean(document.querySelector('.modal-bg.open')));
@@ -1303,6 +1363,7 @@
     }
 
     storageKey = 'cbt_session_' + soalFile;
+    guardStorageKey = 'cbt_guard_' + soalFile;
     try { localStorage.removeItem('cbt_save_' + soalFile); } catch (e) {}
 
     try {
@@ -1313,6 +1374,7 @@
       if (!res.ok) throw new Error('File soal tidak ditemukan (' + res.status + ')');
       quiz = await res.json();
       loadSaved();
+      reconcileGuardState();
       setupOrder();
       startQuiz();
     } catch (e) {
@@ -1324,6 +1386,20 @@
           <p style="color:var(--text-sec);">${esc(e.message)}</p>
           <button type="button" class="btn btn-primary" onclick="location.reload()">Muat Ulang</button>
         </div>`;
+    }
+  }
+
+  function reconcileGuardState() {
+    if (!isGuardEnabled()) {
+      isCheatLocked = false;
+      pendingPinReset = false;
+      pendingFreeReset = false;
+      saveGuardState();
+    } else if (pendingPinReset && !guardConfig.pinHash) {
+      // Jika pengawas mematikan PIN di Sheet saat siswa sedang terkunci, ubah jadi mode tanpa PIN
+      pendingPinReset = false;
+      pendingFreeReset = true;
+      saveGuardState();
     }
   }
 
@@ -1363,23 +1439,31 @@
     const hasIdentitas = quiz.identitas && quiz.identitas.length > 0;
     const needsIntro = hasIdentitas || Boolean(quiz.entryTokenHash) || isGuardEnabled();
 
-    if (!pendingPinReset && !pendingFreeReset && typeof savedStep === 'number' && savedStep >= 0 && savedStep < orderedSoal.length) {
+    if (pendingPinReset || pendingFreeReset) {
+      step = -1;
+      examActive = false;
+    } else if (typeof savedStep === 'number' && savedStep >= 0 && savedStep < orderedSoal.length) {
       if (!quiz.entryTokenHash || entryUnlocked) {
         step = savedStep;
+        examActive = true;
       } else {
         step = -1;
+        examActive = false;
       }
+    } else if (savedStep === -1 && examActive) {
+      step = -1;
     } else {
       step = needsIntro ? -1 : 0;
+      examActive = !needsIntro;
     }
 
-    if (step >= 0 && !examStartedAt) {
+    if (examActive && !examStartedAt) {
       examStartedAt = Date.now();
     }
 
     render();
 
-    if (pendingPinReset || pendingFreeReset || (step >= 0 && isCheatLocked)) {
+    if (pendingPinReset || pendingFreeReset || (examActive && isCheatLocked)) {
       showCheatModal();
     }
   }
@@ -1395,15 +1479,10 @@
           step,
           entryUnlocked,
           exitUnlocked,
+          examActive,
           examStartedAt,
           violationCount,
-          totalViolations,
-          resetCount,
-          violationLogs,
-          isCheatLocked,
-          pendingPinReset,
-          pendingFreeReset,
-          lastViolationReason
+          isCheatLocked
         }));
       } catch (e) {}
     };
@@ -1423,17 +1502,25 @@
         entryUnlocked = Boolean(parsed.entryUnlocked);
         exitUnlocked = Boolean(parsed.exitUnlocked);
         savedStep = typeof parsed.step === 'number' ? parsed.step : null;
+        examActive = Boolean(parsed.examActive);
         examStartedAt = Number(parsed.examStartedAt) || 0;
         violationCount = Number(parsed.violationCount) || 0;
-        totalViolations = Number(parsed.totalViolations) || 0;
-        resetCount = Number(parsed.resetCount) || 0;
-        violationLogs = Array.isArray(parsed.violationLogs) ? parsed.violationLogs : [];
         isCheatLocked = Boolean(parsed.isCheatLocked);
-        pendingPinReset = Boolean(parsed.pendingPinReset);
-        pendingFreeReset = Boolean(parsed.pendingFreeReset);
-        lastViolationReason = String(parsed.lastViolationReason || '');
       }
-    } catch(e) {}
+    } catch (e) {}
+
+    try {
+      const rawGuard = localStorage.getItem(guardStorageKey);
+      if (rawGuard) {
+        const g = JSON.parse(rawGuard);
+        totalViolations = Number(g.totalViolations) || 0;
+        resetCount = Number(g.resetCount) || 0;
+        violationLogs = Array.isArray(g.violationLogs) ? g.violationLogs : [];
+        pendingPinReset = Boolean(g.pendingPinReset);
+        pendingFreeReset = Boolean(g.pendingFreeReset);
+        lastViolationReason = String(g.lastViolationReason || '');
+      }
+    } catch (e) {}
   }
 
   function getRuleValidationError(q, allowEmpty = false) {
@@ -1715,7 +1802,8 @@
         }
       }
 
-      html += `<button type="button" class="btn btn-primary" style="width:100%; padding:14px; font-size:15px; margin-top:8px;" onclick="finishIdentity()">Mulai Mengerjakan Soal →</button></div>`;
+      const btnStartLabel = examActive ? 'Lanjut Kembali ke Soal →' : 'Mulai Mengerjakan Soal →';
+      html += `<button type="button" class="btn btn-primary" style="width:100%; padding:14px; font-size:15px; margin-top:8px;" onclick="finishIdentity()">${btnStartLabel}</button></div>`;
       app.innerHTML = html;
       window.scrollTo(0, 0);
       return;
@@ -2151,9 +2239,11 @@
       entryUnlocked = true;
     }
 
+    examActive = true;
     if (!examStartedAt) examStartedAt = Date.now();
     if (isGuardEnabled()) {
       await requestExamFullscreen();
+      setTimeout(checkSplitScreen, 1300);
     }
     step = 0;
     saveSession(true);
@@ -2220,9 +2310,12 @@
   }
 
   function prevStep() {
-    if (step > 0) { step--; saveSession(true); render(); }
-    else if (quiz.identitas && quiz.identitas.length) {
-      ignoreGuardUntil = Date.now() + 1200;
+    if (step > 0) {
+      step--;
+      saveSession(true);
+      render();
+    } else if (quiz.identitas && quiz.identitas.length) {
+      // Kembali ke halaman identitas tanpa mematikan pengawasan layar
       step = -1;
       saveSession(true);
       render();
@@ -2458,7 +2551,10 @@
       }, 5000);
     } catch (e) {}
 
-    try { sessionStorage.removeItem(storageKey); } catch(e) {}
+    isExamDone = true;
+    examActive = false;
+    try { sessionStorage.removeItem(storageKey); } catch (e) {}
+    clearGuardState();
     exitExamFullscreenSafe();
     isSubmitting = false;
     closeSubmitModal();
