@@ -1,0 +1,513 @@
+{
+  "title": "ASESMEN SUMATIF AKHIR SEMESTER",
+  "description": "MATA PELAJARAN     : MATEMATIKA\nKELAS                               : XII\nTAHUN PELAJARAN   : 2026-2027\n\nTATA CARA MENGERJAKAN ASAS :\n1. Sebelum memulai penilaian marilah membaca doa menurut agama dan kepercayaan masing-masing.\n2. Ulangan dapat dikerjakan menggunakan smartphone\n3. Pastikan kalian memiliki aplikasi sekolah terbaru\n4. Lengkapi isian biodata diri seperti nama lengkap dan kelas, gunakan huruf KAPITAL. \n5. Silahkan kerjakan soal ASAS sebanyak 30 soal \n6. Link soal akan ditutup sesuai dengan waktu yang telah ditentukan.\n7. Jika sudah selesai mengerjakan, jangan lupa untuk klik tombol kirim.\n8. Selamat mengerjakan.\n\n\"Menyontek akan membawamu semakin dalam ke jurang kebodohan, jadi kalian harus malu jika mendapat nilai tinggi tapi hasil menyontek\".",
+  "formAction": "https://docs.google.com/forms/d/e/1FAIpQLScL8Aukn5pQH4y9YG6_IqApSOwFdFK0vJWHEcnatupW6hxVWQ/formResponse",
+  "pageHistory": "0,1,2,3,4",
+  "shuffleQuestions": true,
+  "entryTokenHash": "15cf8d291a2d383e64bf46b320d8d154cf0c3e3704b4c90541aa3a953f8ce6a9",
+  "exitTokenHash": "e7e29f1472e03c9a7ad271fd9fa3f4de1d102fbea86e88c659ebb1e31eca3f08",
+  "sections": {
+    "1": {
+      "title": "PILIHAN GANDA",
+      "desc": "Pilihlah jawaban yang paling tepat dan benar !"
+    },
+    "2": {
+      "title": "KOTAK CENTANG",
+      "desc": "Pilihlah semua jawaban yang tepat dan benar !"
+    },
+    "3": {
+      "title": "KISI PILIHAN GANDA",
+      "desc": "Pilihlah jawaban yang tepat dan benar untuk masing-masing baris !"
+    },
+    "4": {
+      "title": "PETAK KOTAK CENTANG",
+      "desc": "Pilihlah semua jawaban yang tepat dan benar untuk masing-masing baris !"
+    }
+  },
+  "identitas": [
+    {
+      "title": "NAMA",
+      "description": "",
+      "type": "TEXT",
+      "entryId": "entry.723324499",
+      "required": true
+    },
+    {
+      "title": "KELAS",
+      "description": "",
+      "type": "LIST",
+      "entryId": "entry.870520201",
+      "choices": [
+        "XII A",
+        "XII B",
+        "XII C",
+        "XII D",
+        "XII E",
+        "XII F",
+        "XII G",
+        "XII H",
+        "XII I",
+        "XII J",
+        "XII K"
+      ],
+      "required": true
+    },
+    {
+      "title": "NO PESERTA",
+      "description": "",
+      "type": "TEXT",
+      "entryId": "entry.956455343",
+      "required": true
+    }
+  ],
+  "soal": [
+    {
+      "title": "Seorang siswa memiliki 4 buah kemeja, 3 buah celana panjang, dan 2 pasang sepatu yang masing-masing warnanya berbeda. Banyaknya cara (variasi) siswa tersebut memakai setelan pakaian dan sepatu adalah....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1890483553",
+      "choices": [
+        "9 cara",
+        "12 cara",
+        "24 cara",
+        "36 cara",
+        "48 cara"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Banyaknya susunan huruf berbeda yang dapat dibentuk dari huruf-huruf pada kata \"SUKSES\" adalah....  ",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1345449697",
+      "choices": [
+        "24 susunan",
+        "60 susunan",
+        "120 susunan",
+        "240 susunan",
+        "720 susunan"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Sebanyak 6 orang pengurus inti kelas yang terdiri dari Ketua, Wakil, Sekretaris, Bendahara, dan 2 seksi bidang mengadakan rapat dengan duduk mengelilingi meja bundar. Jika Ketua, Wakil, dan Sekretaris harus selalu duduk berdampingan, banyak cara mereka duduk adalah....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.964179549",
+      "choices": [
+        "12 cara",
+        "24 cara",
+        "36 cara",
+        "72 cara",
+        "120 cara"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Dari satu set kartu remi standar (52 kartu) diambil satu buah kartu secara acak. Peluang terambilnya kartu bergambar King atau kartu berwarna Hitam adalah....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.731574519",
+      "choices": [
+        "6/13",
+        "7/13",
+        "15/26",
+        "8/13",
+        "17/26"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Dalam sebuah kantong terdapat 5 kelereng merah dan 4 kelereng putih. Dari dalam kantong tersebut diambil dua buah kelereng satu per satu secara acak tanpa mengembalikan kelereng pertama. Peluang terambilnya kelereng merah pada pengambilan pertama dan kelereng merah juga pada pengambilan kedua adalah....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1584533432",
+      "choices": [
+        "20/81",
+        "5/18",
+        "4/9",
+        "5/9",
+        "10/18"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Tiga keping uang logam (koin) dilempar undi bersama-sama sebanyak 160 kali. Frekuensi harapan munculnya tepat dua sisi Gambar dan satu sisi Angka adalah....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1652273624",
+      "choices": [
+        "20 kali",
+        "40 kali",
+        "60 kali",
+        "80 kali",
+        "120 kali"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Dari 8 siswa akan dipilih 3 siswa untuk menjadi anggota tim kebersihan kelas. Cara memilih 3 siswa tersebut adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1237230915",
+      "choices": [
+        "65",
+        "56",
+        "50",
+        "60",
+        "55"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Sebuah toko menyediakan 10 jenis minuman. seorang pelanggan ingin memilih 4 jenis minuman yang berbeda. Banyak pilihan yang dapat dibuat adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.2002889947",
+      "choices": [
+        "205",
+        "210",
+        "180",
+        "200",
+        "215"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Dalam sebuah kelas terdapat 6 siswa laki-laki dan 5 siswa perempuan. Akan dibentuk sebuah kelompok yang terdiri dari 4 siswa. Jika kelompok tersebut harus terdiri dari laki-laki dan 2 perempuan. Banyak kelompok yang dapat dibentuk adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1477191910",
+      "choices": [
+        "150",
+        "120",
+        "130",
+        "100",
+        "115"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Dua buah dadu dilempar secara bersamaan. peluang jumlah kedua mata dadu yang muncul berjumlah sama dengan 8 adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1414461483",
+      "choices": [
+        "1/6",
+        "3/12",
+        "2/36",
+        "7/36",
+        "5/36"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Dua buah dadu dilempar secara bersamaan. Peluang muncul perkalian mata dadu menghasilkan bilangan prima adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1989444221",
+      "choices": [
+        "2/6",
+        "1/6",
+        "3/36",
+        "5/6",
+        "5/36"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Enam orang siswa akan duduk berjajar pada 6 kursi. Jika Aris dan Bandi harus duduk berdampingan, banyak susunan tempat duduk yang mungkin adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.347307219",
+      "choices": [
+        "240",
+        "180",
+        "150",
+        "250",
+        "300"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Sebuah kelas terdiri dari 10 siswa laki-laki dan 8 siswa perempuan. Akan dibentuk sebuah tim yang terdiri atas 5 orang dengan syarat 2 siswa perempuan. Banyak cara membentuk tim tersebut adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.116739557",
+      "choices": [
+        "3.400",
+        "3.000",
+        "3.620",
+        "3.666",
+        "3.360"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "P(n,2) = 30, Nilai n adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.158928956",
+      "choices": [
+        "6",
+        "4",
+        "8",
+        "10",
+        "2"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "P(n,3) =2.P(n,2), nilai n adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.570895716",
+      "choices": [
+        "5",
+        "7",
+        "4",
+        "1",
+        "6"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "C(n,2) = 21, nilai n adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.454912239",
+      "choices": [
+        "7",
+        "5",
+        "6",
+        "2",
+        "9"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "C(n,3) = 5n+16, nilai n adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1452968270",
+      "choices": [
+        "9",
+        "4",
+        "2",
+        "8",
+        "6"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "C(n + 1,4) = C(n,3), nilai n adalah ....",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.1696132396",
+      "choices": [
+        "5",
+        "8",
+        "6",
+        "3",
+        "2"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Dari 6 buku berbeda akan dipilih 3 buku untuk dibawa dalam perjalanan. Banyak pilihan yang dapat dibuat adalah ….",
+      "description": "",
+      "type": "MULTIPLE_CHOICE",
+      "entryId": "entry.802134360",
+      "choices": [
+        "15",
+        "30",
+        "25",
+        "20",
+        "10"
+      ],
+      "required": true,
+      "sectionId": 1
+    },
+    {
+      "title": "Dari 7 orang siswa berprestasi (termasuk Budi dan Siti), sekolah akan memilih 3 orang untuk menempati posisi Ketua, Sekretaris, dan Bendahara OSIS. Berdasarkan aturan pencacahan, manakah dari pernyataan berikut yang bernilai benar?",
+      "description": "",
+      "type": "CHECKBOX",
+      "entryId": "entry.1018699708",
+      "choices": [
+        "Jika pemilihan dilakukan secara bebas tanpa syarat, banyak susunan pengurus yang mungkin terbentuk adalah 210 susunan.",
+        "Jika Budi ditetapkan secara mutlak sebagai Ketua OSIS, maka sisa pilihan susunan pengurus untuk posisi Sekretaris dan Bendahara adalah 30 susunan.",
+        "Jika Siti mengundurkan diri dan tidak boleh dipilih, banyak susunan pengurus yang mungkin terbentuk berkurang menjadi 120 susunan.",
+        "Jika Budi dan Siti dipastikan terpilih (di posisi manapun), banyak susunan pengurus yang mungkin terbentuk adalah 60 susunan."
+      ],
+      "required": true,
+      "sectionId": 2
+    },
+    {
+      "title": "Sebuah kotak berisi 4 bola Merah, 3 bola Biru, dan 2 bola Hijau (total 9 bola). Dari dalam kotak tersebut diambil dua buah bola secara acak berturut-turut tanpa pengembalian. Evaluasilah peluang kejadian berikut dan centang semua pernyataan yang tepat!",
+      "description": "",
+      "type": "CHECKBOX",
+      "entryId": "entry.1819339903",
+      "choices": [
+        "Peluang terambilnya bola pertama Merah dan bola kedua Biru adalah 1/6.",
+        "Peluang terambilnya kedua bola berwarna sama (Keduanya Merah, Keduanya Biru, atau Keduanya Hijau) adalah 5/18.",
+        "Peluang terambilnya bola kedua Hijau dengan syarat bola pertama sudah terambil Merah adalah 2/9.",
+        "Proses pengambilan dua bola berturut-turut tanpa pengembalian ini merupakan contoh peristiwa peluang kejadian saling bebas"
+      ],
+      "required": true,
+      "sectionId": 2
+    },
+    {
+      "title": "Sebuah keluarga yang terdiri dari Ayah, Ibu, dan 3 orang anak (total 5 orang) akan makan malam bersama. Evaluasilah kebenaran dari pernyataan-pernyataan berikut terkait banyaknya susunan posisi duduk mereka jika diterapkan syarat yang berbeda!",
+      "description": "",
+      "type": "GRID",
+      "columns": [
+        "Benar",
+        "Salah"
+      ],
+      "rows": [
+        {
+          "label": "Jika mereka duduk mengelilingi meja bundar secara bebas tanpa syarat, banyak susunan posisinya adalah 24 cara.",
+          "entryId": "entry.1503141090"
+        },
+        {
+          "label": "Jika mereka duduk mengelilingi meja bundar dengan syarat Ayah dan Ibu harus selalu berdampingan, banyak posisinya adalah 12 cara.",
+          "entryId": "entry.2116123056"
+        },
+        {
+          "label": "Jika mereka duduk mengelilingi meja bundar dengan syarat ketiga anak harus berdampingan, banyak posisinya adalah 48 cara.",
+          "entryId": "entry.2029550273"
+        },
+        {
+          "label": "Jika meja dipindah ke tepi dinding sehingga mereka harus duduk berjajar lurus (bukan melingkar), banyak posisinya adalah 120 cara.",
+          "entryId": "entry.207003864"
+        }
+      ],
+      "required": true,
+      "sectionId": 3
+    },
+    {
+      "title": "Budi berencana melakukan perjalanan dari Kota A menuju Kota C dengan singgah terlebih dahulu di Kota B, seperti yang ditunjukkan pada peta rute di bawah ini. Karena beberapa jalur memiliki kondisi yang berbeda, Budi harus cermat menghitung kemungkinan rute yang bisa ia lalui. Perhatikan peta rute tersebut, lalu tentukan apakah pernyataan-pernyataan di bawah ini Benar atau Salah!",
+      "description": "",
+      "images": [
+        {
+          "url": "img/4f67824901360aa8.jpg",
+          "caption": ""
+        }
+      ],
+      "type": "GRID",
+      "columns": [
+        "Benar",
+        "Salah"
+      ],
+      "rows": [
+        {
+          "label": "Jika Budi memutuskan untuk pasti melewati JALAN 2 pada rute Kota A ke Kota B, maka banyak variasi rute perjalanan yang bisa ia pilih menuju Kota C hanyalah 4 rute",
+          "entryId": "entry.1668109248"
+        },
+        {
+          "label": "Apabila JALAN 3 pada rute Kota B ke Kota C sedang mengalami kerusakan dan ditutup, maka banyak rute perjalanan yang dapat dilalui Budi dari Kota A ke Kota C berkurang menjadi 9 rute saja.",
+          "entryId": "entry.1939404223"
+        },
+        {
+          "label": "Budi ingin melakukan perjalanan pulang-pergi (A-B-C-B-A). Jika saat pulang ia dilarang melewati JALAN 1 (baik di jalur C-B maupun B-A), maka total pilihan rute perjalanan pulang-pergi Budi adalah 54 rute.",
+          "entryId": "entry.2089418050"
+        }
+      ],
+      "required": true,
+      "sectionId": 3
+    },
+    {
+      "title": "Sebuah dadu bersisi enam dilempar undi sebanyak satu kali. Evaluasilah kebenaran dari peluang kejadian berikut!",
+      "description": "",
+      "type": "GRID",
+      "columns": [
+        "Benar",
+        "Salah"
+      ],
+      "rows": [
+        {
+          "label": "Peluang munculnya mata dadu ganjil adalah 1/2.",
+          "entryId": "entry.853041761"
+        },
+        {
+          "label": "Peluang munculnya mata dadu kurang dari 5 adalah 2/3.",
+          "entryId": "entry.1164053037"
+        },
+        {
+          "label": "Peluang munculnya mata dadu prima genap adalah 1/6.",
+          "entryId": "entry.598667119"
+        }
+      ],
+      "required": true,
+      "sectionId": 3
+    },
+    {
+      "title": "Dari 1 set kartu remi standar yang berjumlah 52 kartu, diambil satu buah kartu secara acak. Analisislah sifat dan nilai peluang dari tiga kejadian pengambilan berikut! (Jawaban tiap baris bisa lebih dari satu).",
+      "description": "",
+      "type": "CHECKBOX_GRID",
+      "columns": [
+        "Kejadian Saling Lepas (Tidak Punya Irisan)",
+        "Kejadian Tidak Saling Lepas (Punya Irisan)",
+        "Nilai Peluang < 0,5 (Kurang dari Setengah)",
+        "Nilai Peluang > 0,5 (Lebih dari Setengah)"
+      ],
+      "rows": [
+        {
+          "label": "Terambilnya kartu As (4 kartu) ATAU kartu bergambar Hati (13 kartu).",
+          "entryId": "entry.701659329"
+        },
+        {
+          "label": "Terambilnya kartu berwarna Merah (26 kartu) ATAU kartu angka Genap (20 kartu)",
+          "entryId": "entry.1007415587"
+        },
+        {
+          "label": "Terambilnya kartu Jack Hati ATAU kartu Queen Skop.",
+          "entryId": "entry.631056095"
+        }
+      ],
+      "required": true,
+      "sectionId": 4
+    },
+    {
+      "title": "Terdapat dua aturan pencacahan yang sering dijumpai. Kasus A: Menyusun kode PIN ATM sebanyak 6 digit dari angka 0-9. Kasus B: Memilih juara 1, 2, dan 3 dari 10 peserta lomba. Tentukan karakteristik yang berlaku dari kedua kasus tersebut!",
+      "description": "",
+      "type": "CHECKBOX_GRID",
+      "columns": [
+        "Unsur yang Dipilih Boleh Berulang",
+        "Unsur yang Dipilih Tidak Boleh Berulang",
+        "Posisinya Memperhatikan Urutan (Permutasi)"
+      ],
+      "rows": [
+        {
+          "label": "Kasus A (Kode PIN ATM)",
+          "entryId": "entry.864874587"
+        },
+        {
+          "label": "Kasus B (Pemilihan Juara)",
+          "entryId": "entry.1443805058"
+        }
+      ],
+      "required": true,
+      "sectionId": 4
+    }
+  ],
+  "tokenField": null
+}
