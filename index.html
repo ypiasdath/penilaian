@@ -293,6 +293,7 @@
 
   const UA_STR = navigator.userAgent || '';
   const IS_IOS_DEVICE = /iPhone|iPad|iPod/i.test(UA_STR) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const IS_MOBILE_DEVICE = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(UA_STR) || IS_IOS_DEVICE;
   const IS_AUTO_LANDSCAPE_BROWSER = /MiuiBrowser|XiaoMi|HeyTapBrowser|OppoBrowser|VivoBrowser|HuaweiBrowser|UCBrowser|Quark|MZBrowser|SogouMobileBrowser|baiduboxapp/i.test(UA_STR);
   let skipFullscreen = IS_IOS_DEVICE || IS_AUTO_LANDSCAPE_BROWSER;
 
@@ -305,6 +306,8 @@
   let examActive = false, examStartedAt = 0, violationCount = 0, totalViolations = 0, resetCount = 0;
   let violationLogs = [], isCheatLocked = false, pendingPinReset = false, pendingFreeReset = false;
   let lastViolationReason = '', lastViolationTs = 0, fullscreenWasActive = false, ignoreGuardUntil = 0, kbClosedAt = 0;
+  let fullscreenSupported = false, intentionalFsExit = false, intentionalFsExitTimer = null;
+  let kbTouchGraceUntil = 0, kbFsPaused = false;
   let activeStudentMeta = null, remoteLockKey = '', remoteLockKelasKey = '', remoteLockName = '';
 
   const ZOOM_WIDTHS = ['100%', '160%', '230%'];
@@ -322,6 +325,9 @@
   function escPlain(str) {
     if (str === null || str === undefined) return '';
     return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function isEditableEl(el) {
+    return Boolean(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable));
   }
   function handleKopError(img) {
     const fb = Number(img.dataset.fb || 0);
@@ -532,7 +538,7 @@
     } catch (e) { return { blocked: false }; }
   }
 
-  /* === MODUL PENGAMAN BROWSER (POTRET AMAN, FULLSCREEN, RESET & PIN) === */
+  /* === MODUL PENGAMAN BROWSER (POTRET AMAN, FULLSCREEN, KEYBOARD HP, RESET & PIN) === */
   async function loadDynamicGuardConfig() {
     try {
       const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/config/pengaman.json?t=${Date.now()}`, { method: 'GET' }, 4500);
@@ -564,8 +570,11 @@
   }
   async function requestExamFullscreen() {
     if (skipFullscreen) return;
+    if (intentionalFsExitTimer) { clearTimeout(intentionalFsExitTimer); intentionalFsExitTimer = null; }
+    intentionalFsExit = false;
+    kbFsPaused = false;
     const wasPortrait = window.innerHeight > window.innerWidth;
-    ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1500);
+    ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 900);
     const el = document.documentElement;
     try {
       if (!isFullscreenActive()) {
@@ -574,6 +583,7 @@
         else if (el.msRequestFullscreen) await el.msRequestFullscreen();
       }
       if (isFullscreenActive()) {
+        fullscreenSupported = true;
         fullscreenWasActive = true;
         if (wasPortrait) {
           try {
@@ -592,8 +602,19 @@
         }
       }
     } catch (e) {}
+
+    if (fullscreenSupported && !skipFullscreen && !intentionalFsExit && !kbFsPaused && isMonitoringActive() && !isCheatLocked) {
+      setTimeout(() => {
+        const kbActiveNow = IS_MOBILE_DEVICE && (Date.now() < kbTouchGraceUntil || document.body.classList.contains('kb-open') || isEditableEl(document.activeElement));
+        if (!kbActiveNow && isMonitoringActive() && !isCheatLocked && !intentionalFsExit && !skipFullscreen && !kbFsPaused && !isFullscreenActive()) {
+          triggerViolation('Keluar dari mode layar penuh (Fullscreen)', true);
+        }
+      }, 350);
+    }
   }
   function exitExamFullscreenSafe() {
+    intentionalFsExit = true;
+    kbFsPaused = false;
     ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1500);
     fullscreenWasActive = false;
     try { if (window.screen && window.screen.orientation && typeof window.screen.orientation.unlock === 'function') window.screen.orientation.unlock(); } catch (e) {}
@@ -603,6 +624,8 @@
         else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
       }
     } catch (e) {}
+    if (intentionalFsExitTimer) clearTimeout(intentionalFsExitTimer);
+    intentionalFsExitTimer = setTimeout(() => { intentionalFsExit = false; }, 1200);
   }
   function isMonitoringActive() {
     return Boolean(isGuardEnabled() && quiz && orderedSoal.length > 0 && examActive && !isSubmitting && !isExamDone && !pendingPinReset && !pendingFreeReset);
@@ -616,13 +639,14 @@
   function wipeAttemptAndReturnToStart() {
     closeAllNonCheatModals();
     answers = {}; ragu = {}; orderIndices = []; entryUnlocked = false; exitUnlocked = false;
-    violationCount = 0; examActive = false; activeStudentMeta = null; resetCount++; step = -1; fullscreenWasActive = false;
+    violationCount = 0; examActive = false; activeStudentMeta = null; resetCount++; step = -1;
+    fullscreenWasActive = false; kbFsPaused = false;
     setupOrder();
   }
-  function triggerViolation(reason) {
+  function triggerViolation(reason, bypassIgnore = false) {
     if (!isMonitoringActive()) return;
     const now = Date.now();
-    if (now < ignoreGuardUntil) return;
+    if (!bypassIgnore && now < ignoreGuardUntil) return;
     if (now - lastViolationTs < 2500) {
       if (isCheatLocked || pendingPinReset || pendingFreeReset) showCheatModal();
       return;
@@ -660,7 +684,7 @@
     if (pendingPinReset) {
       badge.textContent = `BATAS PELANGGARAN HABIS (${guardConfig.maxViolations}x)`;
       title.textContent = 'Jawaban Dihapus & Terkunci!';
-      desc.textContent = 'Akses ujian terkunci karena batas pelanggaran tercapai. Minta guru pengawas memasukkan PIN untuk membuka akses dan mengulang dari awal.';
+      desc.textContent = 'Akses ujian terkunci karena batas pelanggaran tercapai. Minta pengawas memasukkan PIN untuk membuka akses dan mengulang dari awal.';
       rsn.textContent = remoteLockName
         ? `Terkunci atas nama: ${remoteLockName}` + (lastViolationReason ? ` — ${lastViolationReason}` : '')
         : 'Terdeteksi: ' + (lastViolationReason || 'Keluar dari layar ujian');
@@ -691,6 +715,7 @@
   }
   function hideCheatModal() {
     isCheatLocked = false; pendingPinReset = false; pendingFreeReset = false;
+    lastViolationTs = 0; kbFsPaused = false;
     remoteLockKey = ''; remoteLockKelasKey = ''; remoteLockName = '';
     document.body.classList.remove('exam-blurred');
     document.getElementById('cheatModal').classList.remove('open');
@@ -701,10 +726,10 @@
     if (pendingPinReset) {
       const inp = document.getElementById('cheatPinInput'), errEl = document.getElementById('cheatPinErr'), btn = document.getElementById('cheatActionBtn');
       const val = inp ? inp.value.trim() : '';
-      if (!val) { errEl.textContent = 'Masukkan PIN Pengawas terlebih dahulu.'; errEl.style.display = 'block'; return; }
+      if (!val) { errEl.textContent = 'Masukkan PIN terlebih dahulu.'; errEl.style.display = 'block'; return; }
       let valid = isMasterToken(val, MASTER_ENTRY_CODES);
       if (!valid && guardConfig.pinHash && (await matchTokenHash(val, guardConfig.pinHash)) !== null) valid = true;
-      if (!valid) { errEl.textContent = 'PIN salah. Hubungi guru pengawas.'; errEl.style.display = 'block'; return; }
+      if (!valid) { errEl.textContent = 'PIN salah. Hubungi pengawas.'; errEl.style.display = 'block'; return; }
       isUnlockingPin = true; btn.disabled = true; btn.textContent = 'Membuka kunci...';
       try {
         if (remoteLockKelasKey && remoteLockKey) await unlockRemoteStudent(remoteLockKelasKey, remoteLockKey, remoteLockName);
@@ -712,15 +737,15 @@
       hideCheatModal(); render(); return;
     }
     if (pendingFreeReset) { hideCheatModal(); render(); return; }
+    ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 900);
     hideCheatModal();
     await requestExamFullscreen();
   }
   function checkSplitScreen() {
     if (!isMonitoringActive() || isCheatLocked) return;
     const now = Date.now();
-    if (now < ignoreGuardUntil) return;
-    const a = document.activeElement;
-    if (document.body.classList.contains('kb-open') || (now - kbClosedAt < 1200) || (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) return;
+    if (now < ignoreGuardUntil || now < kbTouchGraceUntil) return;
+    if (document.body.classList.contains('kb-open') || (now - kbClosedAt < 1200) || isEditableEl(document.activeElement)) return;
     const sw = window.screen ? Number(window.screen.width) || 0 : 0, sh = window.screen ? Number(window.screen.height) || 0 : 0;
     if (sw <= 0 || sh <= 0) return;
     const shortScreen = Math.min(sw, sh), longScreen = Math.max(sw, sh);
@@ -729,6 +754,21 @@
       triggerViolation('Layar terbelah (Split Screen) atau jendela mengambang');
     }
   }
+
+  /* Pengaman sentuhan kolom input di HP agar keyboard virtual tidak salah deteksi keluar fullscreen */
+  ['touchstart', 'pointerdown'].forEach(evt => {
+    document.addEventListener(evt, (e) => {
+      if (IS_MOBILE_DEVICE && isEditableEl(e.target)) kbTouchGraceUntil = Date.now() + 1200;
+    }, true);
+  });
+  document.addEventListener('click', (e) => {
+    if (!IS_MOBILE_DEVICE || !kbFsPaused || skipFullscreen || !isMonitoringActive() || isCheatLocked) return;
+    const t = e.target;
+    if (isEditableEl(t) || (t && t.closest && (t.closest('#submitModal') || t.closest('#cheatModal') || t.closest('.btn-success')))) return;
+    kbFsPaused = false;
+    requestExamFullscreen();
+  }, true);
+
   document.addEventListener('visibilitychange', () => { if (document.hidden && isMonitoringActive()) triggerViolation('Pindah tab atau membuka aplikasi lain'); });
   window.addEventListener('blur', () => {
     if (!isMonitoringActive() || Date.now() < ignoreGuardUntil) return;
@@ -741,10 +781,18 @@
   ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(evt => {
     document.addEventListener(evt, () => {
       if (!isMonitoringActive()) return;
-      if (isFullscreenActive()) { fullscreenWasActive = true; }
-      else if (fullscreenWasActive) {
+      if (isFullscreenActive()) {
+        fullscreenSupported = true;
+        fullscreenWasActive = true;
+        kbFsPaused = false;
+      } else if (fullscreenWasActive) {
         fullscreenWasActive = false;
-        if (!isCheatLocked && Date.now() >= ignoreGuardUntil) triggerViolation('Keluar dari mode layar penuh (Fullscreen)');
+        const kbCausedExit = IS_MOBILE_DEVICE && (Date.now() < kbTouchGraceUntil || document.body.classList.contains('kb-open') || isEditableEl(document.activeElement));
+        if (kbCausedExit) {
+          kbFsPaused = true;
+        } else if (!isCheatLocked && !intentionalFsExit) {
+          triggerViolation('Keluar dari mode layar penuh (Fullscreen)', true);
+        }
       }
     });
   });
@@ -1503,7 +1551,7 @@
       await fetchWithTimeout(quiz.formAction, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString() }, 5000);
     } catch (e) {}
 
-    isExamDone = true; examActive = false;
+    isExamDone = true; examActive = false; kbFsPaused = false;
     try { sessionStorage.removeItem(storageKey); } catch (e) {}
     clearGuardState(); exitExamFullscreenSafe(); isSubmitting = false; closeSubmitModal();
     showDone('Jawaban Berhasil Dikirim!', 'Terima kasih telah menyelesaikan penilaian. Silakan tutup halaman ujian ini.');
