@@ -6,334 +6,111 @@
   <title>Penilaian CBT - YPI Assa'adatul Abadiyah</title>
   <style>
     :root {
-      --primary: #2563eb;
-      --primary-dark: #1e40af;
-      --primary-soft: #eff6ff;
-      --primary-border: #bfdbfe;
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --success-border: #a7f3d0;
-      --warning: #d97706;
-      --warning-soft: #fffbeb;
-      --warning-border: #fde68a;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --text-sec: #475569;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --app-bg: #0f172a;
-      --app-card: #1e293b;
-      --app-maroon: #7a121d;
-      --app-crimson: #e11d48;
-      --app-gold: #facc15;
-      --q-size: 16px;
-      --opt-size: 15px;
+      --primary: #15803d; --primary-dark: #14532d; --primary-soft: #f0fdf4; --primary-border: #bbf7d0;
+      --success: #059669; --success-soft: #ecfdf5; --success-border: #a7f3d0;
+      --warning: #d97706; --warning-soft: #fffbeb; --warning-border: #fde68a;
+      --danger: #dc2626; --danger-soft: #fef2f2;
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --text-sec: #475569; --muted: #64748b; --border: #e2e8f0;
+      --app-card: #1e293b; --app-maroon: #7a121d; --app-crimson: #e11d48; --app-gold: #facc15;
+      --q-size: 16px; --opt-size: 15px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      touch-action: manipulation;
-      overscroll-behavior-y: contain;
-    }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 88px;
-    }
+    html, body { touch-action: manipulation; overscroll-behavior-y: contain; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 88px; }
     body.modal-open { overflow: hidden; }
     body.kb-open { padding-bottom: 55vh; }
-    body.exam-blurred header,
-    body.exam-blurred .container,
-    body.exam-blurred .footer-bar {
-      filter: blur(14px);
-      pointer-events: none;
-      user-select: none;
-    }
+    body.exam-blurred header, body.exam-blurred .container, body.exam-blurred .footer-bar { filter: blur(14px); pointer-events: none; user-select: none; }
 
     /* Header */
-    header {
-      position: sticky; top: 0; z-index: 30;
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.16);
-    }
-    .hdr-inner {
-      max-width: 780px; margin: 0 auto;
-      padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    header { position: sticky; top: 0; z-index: 30; background: linear-gradient(135deg, #14532d 0%, #16a34a 100%); color: #fff; box-shadow: 0 2px 8px rgba(20, 83, 45, 0.2); }
+    .hdr-inner { max-width: 780px; margin: 0 auto; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
     .hdr-title-wrap { min-width: 0; flex: 1; margin-right: 10px; }
-    .hdr-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.85; font-weight: 600; }
-    header h1 {
-      margin: 0; font-size: 16px; font-weight: 700; line-height: 1.22;
-      white-space: nowrap; overflow: hidden;
-    }
-    header h1.wrap-2 {
-      white-space: normal;
-      word-wrap: break-word;
-    }
+    .hdr-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.88; font-weight: 600; }
+    header h1 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.22; white-space: nowrap; overflow: hidden; }
+    header h1.wrap-2 { white-space: normal; word-wrap: break-word; }
     .hdr-actions { display: flex; align-items: center; flex-shrink: 0; }
     .hdr-actions > * + * { margin-left: 8px; }
-    .btn-hdr {
-      background: rgba(255,255,255,0.16); color: #fff;
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 7px 11px; border-radius: 8px;
-      font-size: 13px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center;
-    }
+    .btn-hdr { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 7px 11px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; }
     .btn-hdr svg { margin-right: 5px; }
     .btn-hdr:active { background: rgba(255,255,255,0.28); }
-    .progress-track { width: 100%; height: 4px; background: rgba(255,255,255,0.2); }
-    .progress-fill { height: 100%; width: 0%; background: #34d399; transition: width 0.25s ease; }
+    .progress-track { width: 100%; height: 4px; background: rgba(255,255,255,0.22); }
+    .progress-fill { height: 100%; width: 0%; background: #facc15; transition: width 0.25s ease; }
 
     /* Container, Kop & Card */
     .container { max-width: 780px; margin: 16px auto; padding: 0 14px; }
-    .kop-card {
-      background: #ffffff; border-radius: 16px; padding: 8px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-      margin-bottom: 12px; overflow: hidden;
-    }
-    .kop-img {
-      width: 100%; height: auto; display: block; border-radius: 10px;
-    }
-    .card {
-      background: var(--card); border-radius: 16px; padding: 20px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-      margin-bottom: 14px;
-    }
-    .card-top-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
+    .kop-card { background: #fff; border-radius: 16px; padding: 8px; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04); margin-bottom: 12px; overflow: hidden; }
+    .kop-img { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .card { background: var(--card); border-radius: 16px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04); margin-bottom: 14px; }
+    .card-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .card-top-bar > * + * { margin-left: 8px; }
-    .badge-num {
-      background: var(--primary-soft); color: var(--primary);
-      border: 1px solid var(--primary-border);
-      font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
-    }
-    .badge-type {
-      font-size: 11px; font-weight: 600; color: var(--muted);
-      background: #f8fafc; border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 999px;
-    }
-    .sec-banner {
-      background: #f8fafc; border-left: 3px solid var(--primary);
-      padding: 8px 12px; border-radius: 0 8px 8px 0;
-      font-size: 13px; font-weight: 600; color: var(--text-sec);
-      margin-bottom: 14px;
-    }
+    .badge-num { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+    .badge-type { font-size: 11px; font-weight: 600; color: var(--muted); background: #f8fafc; border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+    .sec-banner { background: #f8fafc; border-left: 3px solid var(--primary); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 13px; font-weight: 600; color: var(--text-sec); margin-bottom: 14px; }
 
-    /* Kotak Wacana / Bacaan */
-    .wacana-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      margin-bottom: 14px;
-      overflow: hidden;
-    }
-    .wacana-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; background: #eff6ff;
-      border-bottom: 1px solid var(--primary-border);
-      cursor: pointer;
-    }
-    .wacana-title {
-      font-size: 13.5px; font-weight: 700; color: var(--primary-dark); flex: 1;
-      line-height: 1.3; margin-right: 10px;
-    }
-    .wacana-toggle {
-      background: #fff; color: var(--primary);
-      border: 1px solid var(--primary-border);
-      border-radius: 7px; padding: 4px 9px;
-      font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-    }
-    .wacana-body {
-      padding: 12px 14px;
-      font-size: var(--opt-size); line-height: 1.65;
-      color: var(--text); word-wrap: break-word;
-    }
-
+    /* Wacana, Judul & Gambar */
+    .wacana-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 4px solid var(--primary); border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+    .wacana-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--primary-soft); border-bottom: 1px solid var(--primary-border); cursor: pointer; }
+    .wacana-title { font-size: 13.5px; font-weight: 700; color: var(--primary-dark); flex: 1; line-height: 1.3; margin-right: 10px; }
+    .wacana-toggle { background: #fff; color: var(--primary); border: 1px solid var(--primary-border); border-radius: 7px; padding: 4px 9px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .wacana-body { padding: 12px 14px; font-size: var(--opt-size); line-height: 1.65; color: var(--text); word-wrap: break-word; }
     .q-title { font-size: var(--q-size); font-weight: 600; color: var(--text); margin: 0 0 12px; word-wrap: break-word; }
     .q-desc { font-size: 13.5px; color: var(--text-sec); margin: -4px 0 14px; word-wrap: break-word; }
     .req { color: var(--danger); margin-left: 3px; }
+    .q-img-wrap { margin: 8px 0 14px; text-align: center; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px; cursor: pointer; }
+    .q-img-cap { font-size: 13.5px; font-weight: 600; color: var(--text-sec); margin-bottom: 8px; text-align: left; }
+    .q-img { max-width: 100%; max-height: 320px; width: auto; height: auto; border-radius: 8px; display: block; margin: 0 auto; }
+    .img-zoom-hint { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--primary); }
 
-    /* Gambar Soal & Opsi */
-    .q-img-wrap {
-      margin: 8px 0 14px; text-align: center;
-      background: #f8fafc; border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; cursor: pointer;
-    }
-    .q-img-cap {
-      font-size: 13.5px; font-weight: 600; color: var(--text-sec);
-      margin-bottom: 8px; text-align: left;
-    }
-    .q-img {
-      max-width: 100%; max-height: 320px; width: auto; height: auto;
-      border-radius: 8px; display: block; margin: 0 auto;
-    }
-    .img-zoom-hint {
-      display: inline-block; margin-top: 6px;
-      font-size: 11.5px; font-weight: 600; color: var(--primary);
-    }
-
-    /* Opsi Pilihan Ganda & Checkbox */
-    .opt-item {
-      display: flex; align-items: flex-start;
-      padding: 13px 15px; border: 1.5px solid var(--border); border-radius: 12px;
-      margin-bottom: 10px; cursor: pointer; background: #fff;
-    }
-    .opt-item.selected {
-      border-color: var(--primary); background: var(--primary-soft);
-    }
-    .opt-marker {
-      width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px;
-      background: #f1f5f9; color: var(--text-sec);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 700; margin-top: 1px; margin-right: 12px;
-    }
+    /* Opsi & Input */
+    .opt-item { display: flex; align-items: flex-start; padding: 13px 15px; border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 10px; cursor: pointer; background: #fff; }
+    .opt-item.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-marker { width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px; background: #f1f5f9; color: var(--text-sec); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin-top: 1px; margin-right: 12px; }
     .opt-item.selected .opt-marker { background: var(--primary); color: #fff; }
     .opt-body { flex: 1; min-width: 0; }
     .opt-text { font-size: var(--opt-size); padding-top: 2px; word-wrap: break-word; }
     .opt-img-wrap { margin-top: 8px; }
-    .opt-img {
-      max-width: 100%; max-height: 170px; width: auto; height: auto;
-      border-radius: 8px; border: 1px solid var(--border);
-      background: #fff; display: block;
-    }
-    .opt-zoom-btn {
-      margin-top: 6px; padding: 4px 10px; border-radius: 6px;
-      border: 1px solid var(--primary-border); background: #fff;
-      color: var(--primary); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
+    .opt-img { max-width: 100%; max-height: 170px; width: auto; height: auto; border-radius: 8px; border: 1px solid var(--border); background: #fff; display: block; }
+    .opt-zoom-btn { margin-top: 6px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--primary-border); background: #fff; color: var(--primary); font-size: 12px; font-weight: 600; cursor: pointer; }
+    input[type="text"], textarea { width: 100%; padding: 13px 14px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; font-family: inherit; background: #fff; color: var(--text); }
+    input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    .name-upper-input { text-transform: uppercase; }
 
-    /* Input Teks */
-    input[type="text"], textarea {
-      width: 100%; padding: 13px 14px; border: 1.5px solid var(--border); border-radius: 12px;
-      font-size: 15px; font-family: inherit; background: #fff; color: var(--text);
-    }
-    input[type="text"]:focus, textarea:focus {
-      outline: none; border-color: var(--primary);
-    }
-
-    /* Hint & Validation Banner */
-    .grid-hint {
-      font-size: 13px; color: var(--text-sec); background: #f8fafc;
-      border: 1px solid var(--border); padding: 9px 12px; border-radius: 10px;
-      margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;
-    }
+    /* Grid & Picker */
+    .grid-hint { font-size: 13px; color: var(--text-sec); background: #f8fafc; border: 1px solid var(--border); padding: 9px 12px; border-radius: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
     .grid-hint > * + * { margin-left: 8px; flex-shrink: 0; }
-    .grid-hint.warn {
-      background: var(--warning-soft); border-color: var(--warning-border); color: #92400e;
-    }
-    .grid-hint.ok {
-      background: var(--success-soft); border-color: var(--success-border); color: #065f46;
-    }
-
-    /* Kisi Pilihan Ganda & Petak Centang */
-    .grid-card {
-      border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 14px; margin-bottom: 12px; background: #fff;
-    }
+    .grid-hint.warn { background: var(--warning-soft); border-color: var(--warning-border); color: #92400e; }
+    .grid-hint.ok { background: var(--success-soft); border-color: var(--success-border); color: #065f46; }
+    .grid-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #fff; }
     .grid-card.answered { border-color: var(--success-border); background: #fcfffe; }
     .grid-card.conflict { border-color: var(--warning); background: var(--warning-soft); }
     .grid-row-head { display: flex; align-items: flex-start; margin-bottom: 10px; }
-    .grid-row-num {
-      min-width: 24px; height: 24px; border-radius: 6px;
-      background: #e2e8f0; color: var(--text-sec);
-      font-size: 12px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      margin-top: 2px; margin-right: 10px;
-    }
+    .grid-row-num { min-width: 24px; height: 24px; border-radius: 6px; background: #e2e8f0; color: var(--text-sec); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 2px; margin-right: 10px; }
     .grid-card.answered .grid-row-num { background: var(--success); color: #fff; }
     .grid-card.conflict .grid-row-num { background: var(--warning); color: #fff; }
     .grid-row-label { font-size: var(--opt-size); font-weight: 600; color: var(--text); flex: 1; word-wrap: break-word; }
-
     .inline-pills { display: flex; flex-wrap: nowrap; align-items: stretch; }
-    .inline-pill {
-      flex: 1 1 0%; min-width: 0;
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      padding: 10px 8px; border-radius: 10px;
-      border: 1.5px solid var(--border); background: #f8fafc;
-      font-size: 14px; font-weight: 600; line-height: 1.3;
-      color: var(--text-sec); cursor: pointer;
-      word-break: break-word; overflow-wrap: break-word;
-    }
+    .inline-pill { flex: 1 1 0%; min-width: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 8px; border-radius: 10px; border: 1.5px solid var(--border); background: #f8fafc; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--text-sec); cursor: pointer; word-break: break-word; overflow-wrap: break-word; }
     .inline-pill + .inline-pill { margin-left: 8px; }
-    .inline-pill.selected {
-      background: var(--primary); border-color: var(--primary); color: #fff;
-    }
-    .inline-pill.locked {
-      opacity: 0.45; border-style: dashed;
-    }
-
-    /* Tombol Picker */
-    .match-trigger {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1.5px dashed #94a3b8; background: #f8fafc;
-      color: var(--muted); font-size: 14.5px; font-weight: 500;
-      display: flex; justify-content: space-between; align-items: center;
-      cursor: pointer; text-align: left;
-      -webkit-appearance: none; appearance: none;
-    }
-    .match-trigger.select-style {
-      border-style: solid; border-color: var(--border); background: #fff;
-    }
-    .match-trigger.filled {
-      border-style: solid; border-color: var(--success);
-      background: var(--success-soft); color: #065f46; font-weight: 600;
-    }
-    .grid-card.conflict .match-trigger.filled {
-      border-color: var(--warning); background: #fff; color: #92400e;
-    }
-    .match-trigger-badge {
-      font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
-      background: rgba(255,255,255,0.85); color: var(--primary); flex-shrink: 0;
-      margin-left: 8px;
-    }
+    .inline-pill.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .inline-pill.locked { opacity: 0.45; border-style: dashed; }
+    .match-trigger { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #94a3b8; background: #f8fafc; color: var(--muted); font-size: 14.5px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; -webkit-appearance: none; appearance: none; }
+    .match-trigger.select-style { border-style: solid; border-color: var(--border); background: #fff; }
+    .match-trigger.filled { border-style: solid; border-color: var(--success); background: var(--success-soft); color: #065f46; font-weight: 600; }
+    .grid-card.conflict .match-trigger.filled { border-color: var(--warning); background: #fff; color: #92400e; }
+    .match-trigger-badge { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.85); color: var(--primary); flex-shrink: 0; margin-left: 8px; }
     .match-trigger.filled .match-trigger-badge { color: var(--success); }
-
-    /* Petak Kotak Centang */
     .cb-grid-opts { display: flex; flex-wrap: wrap; }
-    .cb-pill {
-      padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 10px;
-      font-size: 14px; background: #f8fafc; color: var(--text); cursor: pointer;
-      display: inline-flex; align-items: center; user-select: none;
-      margin: 0 8px 8px 0;
-    }
+    .cb-pill { padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; background: #f8fafc; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; user-select: none; margin: 0 8px 8px 0; }
     .cb-pill .cb-tick { display: none; font-weight: 800; margin-right: 6px; }
-    .cb-pill.selected {
-      border-color: var(--primary); background: var(--primary-soft);
-      color: var(--primary-dark); font-weight: 600;
-    }
+    .cb-pill.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; }
     .cb-pill.selected .cb-tick { display: inline; }
     .cb-pill.locked { opacity: 0.45; border-style: dashed; }
 
-    /* Footer Solid */
-    .footer-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.05);
-      padding: 10px 14px;
-    }
-    .footer-inner {
-      max-width: 780px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    /* Footer & Tombol */
+    .footer-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.05); padding: 10px 14px; }
+    .footer-inner { max-width: 780px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
     .footer-inner > .btn + .btn { margin-left: 8px; }
-    .btn {
-      border: none; border-radius: 10px; padding: 11px 16px;
-      font-size: 14px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
+    .btn { border: none; border-radius: 10px; padding: 11px 16px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-warning { background: var(--warning-soft); color: #b45309; border: 1.5px solid var(--warning-border); }
@@ -341,228 +118,70 @@
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Modal & Bottom Sheet */
-    .modal-bg {
-      position: fixed;
-      top: 0; right: 0; bottom: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(15, 23, 42, 0.62);
-      z-index: 900;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    /* Modal, Sheet, Zoom, Notif & Cheat */
+    .modal-bg { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.62); z-index: 900; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal-bg.sheet-mode { align-items: flex-end; padding: 0; }
     #submitModal { align-items: flex-start; padding-top: 28px; }
-    .modal-box {
-      background: #fff; border-radius: 18px; width: 100%; max-width: 460px;
-      max-height: 85%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.18);
-      -webkit-transform: translateZ(0); transform: translateZ(0);
-    }
-    .sheet-mode .modal-box {
-      max-width: 780px; border-radius: 20px 20px 0 0;
-      max-height: 82%; padding: 16px 18px 20px;
-      display: flex; flex-direction: column; overflow: hidden;
-    }
+    .modal-box { background: #fff; border-radius: 18px; width: 100%; max-width: 460px; max-height: 85%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 20px; box-shadow: 0 12px 24px rgba(0,0,0,0.18); -webkit-transform: translateZ(0); transform: translateZ(0); }
+    .sheet-mode .modal-box { max-width: 780px; border-radius: 20px 20px 0 0; max-height: 82%; padding: 16px 18px 20px; display: flex; flex-direction: column; overflow: hidden; }
     .sheet-head-fixed { flex-shrink: 0; }
-    #sheetOptions {
-      flex: 1 1 auto; min-height: 0; max-height: 62vh;
-      overflow-y: auto; -webkit-overflow-scrolling: touch;
-      padding-bottom: 8px;
-    }
+    #sheetOptions { flex: 1 1 auto; min-height: 0; max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
     .sheet-handle { width: 40px; height: 4px; background: #cbd5e1; border-radius: 99px; margin: 0 auto 12px; }
-    .sheet-context {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px;
-    }
-    .sheet-opt {
-      display: flex; align-items: center;
-      padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px;
-      margin-bottom: 8px; cursor: pointer; background: #fff;
-      touch-action: manipulation;
-    }
+    .sheet-context { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+    .sheet-opt { display: flex; align-items: center; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 8px; cursor: pointer; background: #fff; touch-action: manipulation; }
     .sheet-opt:active { background: #f1f5f9; }
     .sheet-opt.selected { border-color: var(--success); background: var(--success-soft); }
     .sheet-opt.locked { opacity: 0.55; background: #f8fafc; border-style: dashed; }
-    .sheet-opt-key {
-      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
-      background: #f1f5f9; color: var(--text-sec); font-weight: 700; font-size: 12px;
-      display: flex; align-items: center; justify-content: center;
-      margin-right: 12px;
-    }
+    .sheet-opt-key { width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; background: #f1f5f9; color: var(--text-sec); font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-right: 12px; }
     .sheet-opt.selected .sheet-opt-key { background: var(--success); color: #fff; }
     .sheet-opt-body { flex: 1; font-size: 14.5px; }
-    .used-tag {
-      display: inline-block; font-size: 11px; color: var(--muted);
-      background: #f1f5f9; padding: 2px 7px; border-radius: 5px; margin-top: 3px;
-    }
-    .used-tag.strict {
-      background: #ffe4e6; color: #be123c; font-weight: 600;
-    }
+    .used-tag { display: inline-block; font-size: 11px; color: var(--muted); background: #f1f5f9; padding: 2px 7px; border-radius: 5px; margin-top: 3px; }
+    .used-tag.strict { background: #ffe4e6; color: #be123c; font-weight: 600; }
 
-    /* Modal Zoom Gambar */
-    #zoomModal {
-      z-index: 950; background: rgba(15, 23, 42, 0.94);
-      padding: 0; flex-direction: column; align-items: stretch; justify-content: flex-start;
-    }
-    .zoom-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 14px; background: var(--app-card);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      flex-shrink: 0;
-    }
+    #zoomModal { z-index: 950; background: rgba(15, 23, 42, 0.94); padding: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; }
+    .zoom-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--app-card); border-bottom: 1px solid rgba(255,255,255,0.12); flex-shrink: 0; }
     .zoom-controls { display: flex; align-items: center; }
     .zoom-controls > * + * { margin-left: 8px; }
-    .zoom-btn {
-      background: #334155; color: #f8fafc; border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 8px; padding: 7px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-    }
-    .zoom-close {
-      background: var(--app-maroon); color: #fff;
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 8px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer;
-    }
-    .zoom-stage {
-      flex: 1; overflow: auto; -webkit-overflow-scrolling: touch;
-      padding: 16px; text-align: center;
-    }
-    #zoomImg {
-      display: inline-block; border-radius: 10px; background: #fff;
-      width: 100%; max-width: none; height: auto;
-    }
+    .zoom-btn { background: #334155; color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 7px 13px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .zoom-close { background: var(--app-maroon); color: #fff; border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 8px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .zoom-stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 16px; text-align: center; }
+    #zoomImg { display: inline-block; border-radius: 10px; background: #fff; width: 100%; max-width: none; height: auto; }
 
-    /* Notifikasi Kustom */
     #notifModal { z-index: 980; background: rgba(15, 23, 42, 0.74); }
-    .notif-box {
-      background: var(--app-card);
-      color: #f8fafc;
-      border-radius: 16px;
-      width: 100%; max-width: 340px;
-      padding: 22px 20px 18px;
-      border: 1.5px solid var(--app-crimson);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-      text-align: center;
-      -webkit-transform: translateZ(0); transform: translateZ(0);
-    }
-    .notif-icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(225, 29, 72, 0.45);
-      color: var(--app-gold);
-      display: inline-flex; align-items: center; justify-content: center;
-      margin-bottom: 12px;
-    }
-    .notif-msg {
-      font-size: 15px; font-weight: 600; line-height: 1.45;
-      color: #f8fafc; margin: 0 0 18px;
-    }
-    .notif-btn {
-      width: 100%; border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 10px; padding: 11px 16px;
-      background: var(--app-maroon); color: #ffffff;
-      font-size: 14px; font-weight: 700; cursor: pointer;
-    }
+    .notif-box { background: var(--app-card); color: #f8fafc; border-radius: 16px; width: 100%; max-width: 340px; padding: 22px 20px 18px; border: 1.5px solid var(--app-crimson); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45); text-align: center; -webkit-transform: translateZ(0); transform: translateZ(0); }
+    .notif-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(225, 29, 72, 0.16); border: 1px solid rgba(225, 29, 72, 0.45); color: var(--app-gold); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .notif-msg { font-size: 15px; font-weight: 600; line-height: 1.45; color: #f8fafc; margin: 0 0 18px; }
+    .notif-btn { width: 100%; border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 10px; padding: 11px 16px; background: var(--app-maroon); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
     .notif-btn:active { background: #991b1b; }
 
-    /* Modal Anti-Curang, Reset & PIN Pengawas */
-    #cheatModal {
-      z-index: 995;
-      background: rgba(15, 23, 42, 0.92);
-    }
-    .cheat-box {
-      background: #1e293b;
-      color: #f8fafc;
-      border-radius: 18px;
-      width: 100%; max-width: 380px;
-      padding: 24px 20px 20px;
-      border: 2px solid #e11d48;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
-      text-align: center;
-    }
-    .cheat-badge {
-      display: inline-block;
-      background: rgba(225, 29, 72, 0.22);
-      border: 1px solid rgba(251, 113, 133, 0.55);
-      color: #fda4af;
-      font-size: 11.5px; font-weight: 800;
-      letter-spacing: 0.6px; text-transform: uppercase;
-      padding: 4px 12px; border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .cheat-title {
-      font-size: 18px; font-weight: 800; color: #ffffff; margin: 0 0 8px;
-    }
-    .cheat-desc {
-      font-size: 14px; line-height: 1.5; color: #cbd5e1; margin: 0 0 12px;
-    }
-    .cheat-reason {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      border-radius: 10px; padding: 8px 12px;
-      font-size: 12.5px; font-weight: 600; color: #facc15;
-      margin-bottom: 14px;
-    }
-    .cheat-pin-wrap {
-      text-align: left;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 12px; padding: 12px; margin-bottom: 14px;
-    }
-    .cheat-pin-lbl {
-      display: block; font-size: 12.5px; font-weight: 700; color: #facc15; margin-bottom: 6px;
-    }
-    .cheat-pin-input {
-      background: #ffffff !important; color: #0f172a !important;
-      text-align: center; font-size: 18px !important; font-weight: 800;
-      letter-spacing: 3px; text-transform: uppercase;
-    }
-    .cheat-btn {
-      width: 100%; border: 1px solid rgba(250, 204, 21, 0.4);
-      border-radius: 11px; padding: 12px 16px;
-      background: #991b1b; color: #ffffff;
-      font-size: 14.5px; font-weight: 700; cursor: pointer;
-    }
-    .cheat-btn.resume {
-      background: #059669; border-color: #6ee7b7;
-    }
+    #cheatModal { z-index: 995; background: rgba(15, 23, 42, 0.92); }
+    .cheat-box { background: #1e293b; color: #f8fafc; border-radius: 18px; width: 100%; max-width: 380px; padding: 24px 20px 20px; border: 2px solid #e11d48; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55); text-align: center; }
+    .cheat-badge { display: inline-block; background: rgba(225, 29, 72, 0.22); border: 1px solid rgba(251, 113, 133, 0.55); color: #fda4af; font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .cheat-title { font-size: 18px; font-weight: 800; color: #fff; margin: 0 0 8px; }
+    .cheat-desc { font-size: 14px; line-height: 1.5; color: #cbd5e1; margin: 0 0 12px; }
+    .cheat-reason { background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(248, 113, 113, 0.35); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: #facc15; margin-bottom: 14px; }
+    .cheat-pin-wrap { text-align: left; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+    .cheat-pin-lbl { display: block; font-size: 12.5px; font-weight: 700; color: #facc15; margin-bottom: 6px; }
+    .cheat-pin-input { background: #fff !important; color: #0f172a !important; text-align: center; font-size: 18px !important; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+    .cheat-btn { width: 100%; border: 1px solid rgba(250, 204, 21, 0.4); border-radius: 11px; padding: 12px 16px; background: #991b1b; color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+    .cheat-btn.resume { background: #15803d; border-color: #86efac; }
+    .cheat-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Navigasi Nomor */
-    .nav-stats { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 8px; gap: 8px; margin: 12px 0; text-align: center; }
+    /* Navigasi & Token */
+    .nav-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; text-align: center; }
     .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; }
     .stat-num { font-size: 16px; font-weight: 800; }
     .stat-lbl { font-size: 11px; color: var(--muted); }
-    .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); grid-gap: 8px; gap: 8px; margin: 14px 0; }
-    .num-btn {
-      padding: 11px 0; border-radius: 10px; border: 1.5px solid var(--border);
-      background: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
-    }
+    .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0; }
+    .num-btn { padding: 11px 0; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
     .num-btn.answered { background: var(--success); border-color: var(--success); color: #fff; }
     .num-btn.ragu { background: var(--warning); border-color: var(--warning); color: #fff; }
-    .num-btn.current { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35); border-color: var(--primary); }
-
-    /* Box Token Masuk & Token Selesai */
-    .token-box {
-      background: var(--primary-soft); border: 1.5px solid var(--primary-border);
-      border-radius: 12px; padding: 14px; margin: 14px 0;
-    }
-    .token-verified {
-      background: var(--success-soft); border: 1.5px solid var(--success-border);
-      color: #065f46; border-radius: 12px; padding: 11px 14px;
-      font-size: 13.5px; font-weight: 600; margin: 14px 0 8px;
-    }
-    .token-input {
-      text-align: center; font-size: 18px !important; font-weight: 700;
-      letter-spacing: 2px; text-transform: uppercase;
-    }
-    .err-msg {
-      color: var(--danger); background: var(--danger-soft);
-      border: 1px solid #fecaca; border-radius: 8px;
-      padding: 8px 10px; font-size: 13px; font-weight: 600; margin-top: 8px;
-    }
-
+    .num-btn.current { box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.35); border-color: var(--primary); }
+    .token-box { background: var(--primary-soft); border: 1.5px solid var(--primary-border); border-radius: 12px; padding: 14px; margin: 14px 0; }
+    .token-verified { background: var(--success-soft); border: 1.5px solid var(--success-border); color: #065f46; border-radius: 12px; padding: 11px 14px; font-size: 13.5px; font-weight: 600; margin: 14px 0 8px; }
+    .token-input { text-align: center; font-size: 18px !important; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .err-msg { color: var(--danger); background: var(--danger-soft); border: 1px solid #fecaca; border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 600; margin-top: 8px; }
     .center-msg { text-align: center; padding: 40px 20px; }
     .field-group { margin-bottom: 16px; }
     .field-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
@@ -587,15 +206,9 @@
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 </header>
 
-<div class="container" id="app">
-  <div class="card center-msg">Menyiapkan lembar soal...</div>
-</div>
+<div class="container" id="app"><div class="card center-msg">Menyiapkan lembar soal...</div></div>
+<div class="footer-bar" id="footerBar" style="display:none;"><div class="footer-inner" id="footerInner"></div></div>
 
-<div class="footer-bar" id="footerBar" style="display:none;">
-  <div class="footer-inner" id="footerInner"></div>
-</div>
-
-<!-- Bottom Sheet Picker -->
 <div class="modal-bg sheet-mode" id="gridSheet" onclick="if(event.target===this) closeGridSheet()">
   <div class="modal-box" id="sheetScrollBox">
     <div class="sheet-head-fixed">
@@ -610,7 +223,6 @@
   </div>
 </div>
 
-<!-- Modal Daftar Soal -->
 <div class="modal-bg" id="navModal" onclick="if(event.target===this) closeNavModal()">
   <div class="modal-box">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -623,7 +235,6 @@
   </div>
 </div>
 
-<!-- Modal Konfirmasi & Token Selesai -->
 <div class="modal-bg" id="submitModal">
   <div class="modal-box">
     <strong style="font-size:17px;">Konfirmasi Pengiriman</strong>
@@ -636,7 +247,6 @@
   </div>
 </div>
 
-<!-- Modal Zoom Gambar -->
 <div class="modal-bg" id="zoomModal">
   <div class="zoom-bar">
     <div class="zoom-controls">
@@ -650,7 +260,6 @@
   </div>
 </div>
 
-<!-- Modal Notifikasi Kustom -->
 <div class="modal-bg" id="notifModal" onclick="if(event.target===this) closeNotif()">
   <div class="notif-box">
     <div class="notif-icon">
@@ -661,7 +270,6 @@
   </div>
 </div>
 
-<!-- Modal Anti-Curang, Reset & PIN Pengawas -->
 <div class="modal-bg" id="cheatModal">
   <div class="cheat-box">
     <div class="cheat-badge" id="cheatBadge">PERINGATAN KEAMANAN</div>
@@ -681,87 +289,51 @@
   const FIREBASE_DB_URL = 'https://penilaian-asdath-default-rtdb.asia-southeast1.firebasedatabase.app';
   const MASTER_ENTRY_CODES = [95, 105, 97, 111, 106, 117, 111, 87];
   const MASTER_EXIT_CODES  = [95, 105, 97, 111, 106, 117, 111, 88];
+  const COMMON_PREFIX_WORDS = new Set(['m','muh','moh','moch','muhamad','mohamad','mochamad','ahmad','achmad','akhmad','siti','nur','nurul','abdul','abd']);
 
-  /* Pengaturan Pengaman Dinamis (diambil dari Firebase /config/pengaman) */
-  let guardConfig = {
-    maxViolations: 5, // Bawaan 5x jika belum diatur di Sheet; 0 = pengaman mati
-    pinHash: ''       // Kosong = tanpa PIN; terisi SHA-256 = wajib PIN saat batas habis
-  };
+  const UA_STR = navigator.userAgent || '';
+  const IS_IOS_DEVICE = /iPhone|iPad|iPod/i.test(UA_STR) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const IS_AUTO_LANDSCAPE_BROWSER = /MiuiBrowser|XiaoMi|HeyTapBrowser|OppoBrowser|VivoBrowser|HuaweiBrowser|UCBrowser|Quark|MZBrowser|SogouMobileBrowser|baiduboxapp/i.test(UA_STR);
+  let skipFullscreen = IS_IOS_DEVICE || IS_AUTO_LANDSCAPE_BROWSER;
 
-  let quiz = null;
-  let orderedSoal = [];
-  let answers = {};
-  let ragu = {};
-  let orderIndices = [];
-  let entryUnlocked = false;
-  let exitUnlocked = false;
-  let currentSoalFile = '';
-  let step = 0;
-  let savedStep = null;
-  let storageKey = '';
-  let guardStorageKey = '';
-  let fontStep = 0;
-  let saveTimer = null;
-  let isSubmitting = false;
-  let isExamDone = false;
-  let zoomLevel = 0;
+  let guardConfig = { maxViolations: 5, pinHash: '' };
+  let quiz = null, orderedSoal = [], answers = {}, ragu = {}, orderIndices = [];
+  let entryUnlocked = false, exitUnlocked = false, currentSoalFile = '', step = 0, savedStep = null;
+  let storageKey = '', guardStorageKey = '', fontStep = 0, saveTimer = null;
+  let isSubmitting = false, isExamDone = false, isCheckingStart = false, isUnlockingPin = false, zoomLevel = 0;
 
-  /* State Pengaman & Pelanggaran */
-  let examActive = false;       // Tetap true meski siswa menekan tombol Kembali ke identitas
-  let examStartedAt = 0;
-  let violationCount = 0;       // Hitungan pelanggaran pada percobaan saat ini
-  let totalViolations = 0;      // Total akumulasi pelanggaran (disimpan di localStorage)
-  let resetCount = 0;           // Total berapa kali kena reset (disimpan di localStorage)
-  let violationLogs = [];
-  let isCheatLocked = false;    // Peringatan ke-1 s.d. sebelum batas
-  let pendingPinReset = false;  // Batas habis + PIN aktif (tahan tutup tab via localStorage)
-  let pendingFreeReset = false; // Batas habis + tanpa PIN
-  let lastViolationReason = '';
-  let lastViolationTs = 0;
-  let fullscreenWasActive = false;
-  let ignoreGuardUntil = 0;
-  let kbClosedAt = 0;
+  let examActive = false, examStartedAt = 0, violationCount = 0, totalViolations = 0, resetCount = 0;
+  let violationLogs = [], isCheatLocked = false, pendingPinReset = false, pendingFreeReset = false;
+  let lastViolationReason = '', lastViolationTs = 0, fullscreenWasActive = false, ignoreGuardUntil = 0, kbClosedAt = 0;
+  let activeStudentMeta = null, remoteLockKey = '', remoteLockKelasKey = '', remoteLockName = '';
 
   const ZOOM_WIDTHS = ['100%', '160%', '230%'];
   const HURUF = ['A','B','C','D','E','F','G','H','I','J'];
-  const FONT_PRESETS = [
-    { q: '16px', opt: '15px' },
-    { q: '18px', opt: '16.5px' },
-    { q: '20px', opt: '18px' }
-  ];
-
+  const FONT_PRESETS = [{ q: '16px', opt: '15px' }, { q: '18px', opt: '16.5px' }, { q: '20px', opt: '18px' }];
   const TYPE_LABELS = {
-    MULTIPLE_CHOICE: 'Pilihan Ganda',
-    CHECKBOX: 'Pilihan Ganda Kompleks',
-    LIST: 'Pilihan Dropdown',
-    TEXT: 'Isian Singkat',
-    PARAGRAPH_TEXT: 'Uraian',
-    GRID: 'Menjodohkan / Kisi',
-    CHECKBOX_GRID: 'Petak Centang'
+    MULTIPLE_CHOICE: 'Pilihan Ganda', CHECKBOX: 'Pilihan Ganda Kompleks', LIST: 'Pilihan Dropdown',
+    TEXT: 'Isian Singkat', PARAGRAPH_TEXT: 'Uraian', GRID: 'Menjodohkan / Kisi', CHECKBOX_GRID: 'Petak Centang'
   };
 
   function esc(str) {
     if (str === null || str === undefined) return '';
-    return String(str)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/\n/g, '<br>');
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');
   }
-
   function escPlain(str) {
     if (str === null || str === undefined) return '';
-    return String(str)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
-
+  function handleKopError(img) {
+    const fb = Number(img.dataset.fb || 0);
+    if (fb === 0) { img.dataset.fb = '1'; img.src = 'kop.jpg'; }
+    else if (fb === 1) { img.dataset.fb = '2'; img.src = 'kop.jpeg'; }
+    else { const c = document.getElementById('kopCard'); if (c) c.style.display = 'none'; }
+  }
   function dismissActiveInput() {
-    const active = document.activeElement;
-    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA') && typeof active.blur === 'function') {
-      active.blur();
-    }
+    const a = document.activeElement;
+    if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && typeof a.blur === 'function') a.blur();
     document.body.classList.remove('kb-open');
   }
-
   function fitHeaderTitle() {
     const el = document.getElementById('hdrTitle');
     if (!el) return;
@@ -769,25 +341,198 @@
     el.style.fontSize = '16px';
     const maxW = el.clientWidth;
     if (!maxW) return;
-
     let size = 16;
-    while (size > 12 && el.scrollWidth > maxW + 1) {
-      size -= 0.5;
-      el.style.fontSize = size + 'px';
-    }
+    while (size > 12 && el.scrollWidth > maxW + 1) { size -= 0.5; el.style.fontSize = size + 'px'; }
     if (el.scrollWidth > maxW + 1) {
       el.classList.add('wrap-2');
       el.style.fontSize = '13px';
-      if (el.scrollHeight > 38) {
-        el.style.fontSize = '11.5px';
-      }
+      if (el.scrollHeight > 38) el.style.fontSize = '11.5px';
     }
   }
   window.addEventListener('resize', fitHeaderTitle);
 
-  /* ==========================================================================
-     MODUL PENGAMAN BROWSER (FULLSCREEN, DETEKSI CURANG, RESET & PIN DINAMIS)
-     ========================================================================== */
+  /* === MODUL IDENTITAS, ANTI-TYPO BERTINGKAT & ANTI POTONG NAMA === */
+  function isNameField(f) {
+    const t = String((f && f.title) || '').toLowerCase();
+    if (!t || /token|kode|sandi|pin|password|ayah|ibu|wali|orang\s*tua|sekolah|guru|mapel|mata\s*pelajaran/i.test(t)) return false;
+    return /\bnama\b|nama\s*lengkap|nama\s*siswa|nama\s*peserta/i.test(t);
+  }
+  function isClassField(f) {
+    const t = String((f && f.title) || '').toLowerCase();
+    if (!t || /token|kode|sandi|pin|password/i.test(t)) return false;
+    return /\bkelas\b|rombel|tingkat/i.test(t);
+  }
+  function normalizeName(str) {
+    return String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function squeezeRepeats(str) { return String(str || '').replace(/(.)\1+/g, '$1'); }
+  function makeFirebaseKey(str, fallback) {
+    const cleaned = squeezeRepeats(normalizeName(str)).replace(/\s+/g, '_').replace(/[^a-z0-9_-]/g, '').slice(0, 64);
+    return cleaned || fallback;
+  }
+  function isCommonSinglePrefixName(str) {
+    const toks = normalizeName(str).split(' ').filter(Boolean);
+    return toks.length === 1 && COMMON_PREFIX_WORDS.has(squeezeRepeats(toks[0]));
+  }
+  function levenshtein(a, b) {
+    const m = a.length, n = b.length;
+    if (!m) return n; if (!n) return m;
+    let prev = new Array(n + 1), curr = new Array(n + 1);
+    for (let j = 0; j <= n; j++) prev[j] = j;
+    for (let i = 1; i <= m; i++) {
+      curr[0] = i;
+      const ca = a.charCodeAt(i - 1);
+      for (let j = 1; j <= n; j++) {
+        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + (ca === b.charCodeAt(j - 1) ? 0 : 1));
+      }
+      const tmp = prev; prev = curr; curr = tmp;
+    }
+    return prev[n];
+  }
+  function tokenMatches(a, b, allowInitial) {
+    const sa = squeezeRepeats(a), sb = squeezeRepeats(b);
+    if (!sa || !sb) return false;
+    if (sa === sb) return true;
+    const minLen = Math.min(sa.length, sb.length);
+    if (minLen >= 6) {
+      const maxDist = minLen >= 10 ? 2 : 1;
+      if (Math.abs(sa.length - sb.length) <= maxDist && levenshtein(sa, sb) <= maxDist) return true;
+    }
+    if (allowInitial) {
+      if (sa.length === 1 && sb.length > 1 && sb[0] === sa) return true;
+      if (sb.length === 1 && sa.length > 1 && sa[0] === sb) return true;
+    }
+    return false;
+  }
+  function isSubsetTokens(shortToks, longToks) {
+    if (!shortToks.length || shortToks.length > longToks.length) return false;
+    const allowInitial = shortToks.length >= 2;
+    const sortedShort = [...shortToks].sort((x, y) => y.length - x.length);
+    const used = new Array(longToks.length).fill(false);
+    let fullWordMatched = 0;
+    for (let i = 0; i < sortedShort.length; i++) {
+      const st = sortedShort[i];
+      let matchedIdx = -1;
+      for (let j = 0; j < longToks.length; j++) {
+        if (!used[j] && tokenMatches(st, longToks[j], false)) { matchedIdx = j; fullWordMatched++; break; }
+      }
+      if (matchedIdx === -1 && allowInitial) {
+        for (let j = 0; j < longToks.length; j++) {
+          if (!used[j] && tokenMatches(st, longToks[j], true)) { matchedIdx = j; break; }
+        }
+      }
+      if (matchedIdx === -1) return false;
+      used[matchedIdx] = true;
+    }
+    return fullWordMatched >= 1;
+  }
+  function isNameMatch(inputRaw, targetRaw) {
+    const inNorm = normalizeName(inputRaw), tgNorm = normalizeName(targetRaw);
+    if (!inNorm || !tgNorm) return false;
+    const inCompact = squeezeRepeats(inNorm.replace(/\s+/g, ''));
+    const tgCompact = squeezeRepeats(tgNorm.replace(/\s+/g, ''));
+    if (inCompact === tgCompact) return true;
+    const minCompact = Math.min(inCompact.length, tgCompact.length);
+    const allowedCompact = minCompact <= 5 ? 0 : (minCompact <= 10 ? 1 : 2);
+    if (allowedCompact > 0 && Math.abs(inCompact.length - tgCompact.length) <= allowedCompact && levenshtein(inCompact, tgCompact) <= allowedCompact) return true;
+    const inToks = inNorm.split(' ').filter(Boolean), tgToks = tgNorm.split(' ').filter(Boolean);
+    if (inToks.length <= tgToks.length && inToks.some(t => t.length >= 2) && isSubsetTokens(inToks, tgToks)) return true;
+    if (tgToks.length < inToks.length && tgToks.some(t => t.length >= 3)) {
+      const isCommonSingle = tgToks.length === 1 && COMMON_PREFIX_WORDS.has(squeezeRepeats(tgToks[0]));
+      if (!isCommonSingle && isSubsetTokens(tgToks, inToks)) return true;
+    }
+    return false;
+  }
+  function mergeViolationLogs(a, b) {
+    const out = [], seen = new Set();
+    [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])].forEach(it => {
+      if (!it || typeof it !== 'object') return;
+      const k = `${it.ke || ''}|${it.alasan || ''}|${it.waktu || ''}`;
+      if (!seen.has(k)) { seen.add(k); out.push(it); }
+    });
+    return out;
+  }
+  function getStudentIdentityFromAnswers() {
+    const fields = (quiz && Array.isArray(quiz.identitas)) ? quiz.identitas : [];
+    if (!fields.length) return null;
+    let nameField = fields.find(f => isNameField(f)) || fields.find(f => f.type === 'TEXT' && !f.tokenHash && !isClassField(f));
+    const classField = fields.find(f => isClassField(f));
+    const nama = nameField ? String(answers[nameField.entryId] || '').replace(/\s+/g, ' ').trim() : '';
+    const kelas = classField ? String(answers[classField.entryId] || '').replace(/\s+/g, ' ').trim() : 'UMUM';
+    if (!nama) return null;
+    return { nama, kelas: kelas || 'UMUM', kelasKey: makeFirebaseKey(kelas || 'UMUM', 'umum'), studentKey: makeFirebaseKey(nama, 'peserta') };
+  }
+  async function syncRemoteStudentStatus(meta, status, extra) {
+    if (!meta || !meta.studentKey || !currentSoalFile) return false;
+    const mapelKey = getFirebaseMapelKey(currentSoalFile);
+    const url = `${FIREBASE_DB_URL}/peserta/${encodeURIComponent(mapelKey)}/${encodeURIComponent(meta.kelasKey)}/${encodeURIComponent(meta.studentKey)}.json`;
+    const payload = Object.assign({
+      nama: meta.nama, kelas: meta.kelas, status: status,
+      violations: totalViolations, resets: resetCount, violationLogs: violationLogs, updatedAt: Date.now()
+    }, extra || {});
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const res = await fetchWithTimeout(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }, 4500);
+        if (res.ok) return true;
+      } catch (e) {}
+      if (attempt < 2) await delayMs(700);
+    }
+    return false;
+  }
+  async function unlockRemoteStudent(kelasKey, studentKey, fallbackName) {
+    if (!kelasKey || !studentKey || !currentSoalFile) return;
+    const mapelKey = getFirebaseMapelKey(currentSoalFile);
+    const url = `${FIREBASE_DB_URL}/peserta/${encodeURIComponent(mapelKey)}/${encodeURIComponent(kelasKey)}/${encodeURIComponent(studentKey)}.json`;
+    const patchBody = { status: 'ACTIVE', unlockedAt: Date.now(), updatedAt: Date.now() };
+    if (fallbackName) patchBody.nama = fallbackName;
+    try {
+      await fetchWithTimeout(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patchBody) }, 4500);
+    } catch (e) {}
+  }
+  async function checkRemoteParticipantBeforeStart(meta) {
+    if (!meta || !currentSoalFile || !isGuardEnabled()) return { blocked: false };
+    const mapelKey = getFirebaseMapelKey(currentSoalFile);
+    const url = `${FIREBASE_DB_URL}/peserta/${encodeURIComponent(mapelKey)}/${encodeURIComponent(meta.kelasKey)}.json?t=${Date.now()}`;
+    try {
+      const res = await fetchWithTimeout(url, { method: 'GET' }, 4500);
+      if (!res.ok) return { blocked: false };
+      const records = await res.json();
+      if (!records || typeof records !== 'object') return { blocked: false };
+      const entries = Object.keys(records).map(k => ({ key: k, data: records[k] })).filter(e => e.data && typeof e.data === 'object' && e.data.nama);
+      const myNorm = normalizeName(meta.nama);
+      const myExact = entries.find(e => e.key === meta.studentKey || normalizeName(e.data.nama) === myNorm);
+
+      if (myExact) {
+        const d = myExact.data;
+        if (d.status === 'LOCKED') {
+          if (guardConfig.pinHash) {
+            return { blocked: true, matchedKey: myExact.key, matchedName: d.nama, kelasKey: meta.kelasKey, violations: Number(d.violations) || 0, resets: Number(d.resets) || 0, violationLogs: Array.isArray(d.violationLogs) ? d.violationLogs : [], lastReason: String(d.lastReason || '') };
+          }
+          unlockRemoteStudent(meta.kelasKey, myExact.key, d.nama);
+        }
+        return { blocked: false, carryViolations: Number(d.violations) || 0, carryResets: Number(d.resets) || 0, carryLogs: Array.isArray(d.violationLogs) ? d.violationLogs : [] };
+      }
+
+      const lockedMatch = entries.find(e => e.data.status === 'LOCKED' && isNameMatch(meta.nama, e.data.nama));
+      if (lockedMatch) {
+        const d = lockedMatch.data;
+        if (guardConfig.pinHash) {
+          return { blocked: true, matchedKey: lockedMatch.key, matchedName: d.nama, kelasKey: meta.kelasKey, violations: Number(d.violations) || 0, resets: Number(d.resets) || 0, violationLogs: Array.isArray(d.violationLogs) ? d.violationLogs : [], lastReason: String(d.lastReason || '') };
+        }
+        unlockRemoteStudent(meta.kelasKey, lockedMatch.key, d.nama);
+        return { blocked: false, carryViolations: Number(d.violations) || 0, carryResets: Number(d.resets) || 0, carryLogs: Array.isArray(d.violationLogs) ? d.violationLogs : [] };
+      }
+
+      const resetHistoryMatch = entries.find(e => (Number(e.data.resets) > 0 || Number(e.data.violations) > 0) && isNameMatch(meta.nama, e.data.nama));
+      if (resetHistoryMatch) {
+        const d = resetHistoryMatch.data;
+        return { blocked: false, carryViolations: Number(d.violations) || 0, carryResets: Number(d.resets) || 0, carryLogs: Array.isArray(d.violationLogs) ? d.violationLogs : [] };
+      }
+      return { blocked: false };
+    } catch (e) { return { blocked: false }; }
+  }
+
+  /* === MODUL PENGAMAN BROWSER (POTRET AMAN, FULLSCREEN, RESET & PIN) === */
   async function loadDynamicGuardConfig() {
     try {
       const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/config/pengaman.json?t=${Date.now()}`, { method: 'GET' }, 4500);
@@ -795,48 +540,32 @@
       const cfg = await res.json();
       if (cfg && typeof cfg === 'object') {
         const maxV = Number(cfg.maxViolations);
-        if (!isNaN(maxV) && maxV >= 0) {
-          guardConfig.maxViolations = Math.floor(maxV);
-        }
+        if (!isNaN(maxV) && maxV >= 0) guardConfig.maxViolations = Math.floor(maxV);
         guardConfig.pinHash = String(cfg.pinHash || '').trim();
       }
     } catch (e) {}
   }
-
   function saveGuardState() {
     if (!guardStorageKey) return;
     try {
       localStorage.setItem(guardStorageKey, JSON.stringify({
-        totalViolations,
-        resetCount,
-        violationLogs,
-        pendingPinReset,
-        pendingFreeReset,
-        lastViolationReason
+        totalViolations, resetCount, violationLogs, pendingPinReset, pendingFreeReset,
+        lastViolationReason, remoteLockKey, remoteLockKelasKey, remoteLockName
       }));
     } catch (e) {}
   }
-
   function clearGuardState() {
     if (!guardStorageKey) return;
     try { localStorage.removeItem(guardStorageKey); } catch (e) {}
   }
-
-  function isGuardEnabled() {
-    return guardConfig.maxViolations > 0;
-  }
-
+  function isGuardEnabled() { return guardConfig.maxViolations > 0; }
   function isFullscreenActive() {
-    return Boolean(
-      document.fullscreenElement ||
-      document.webkitFullscreenElement ||
-      document.mozFullScreenElement ||
-      document.msFullscreenElement
-    );
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
   }
-
   async function requestExamFullscreen() {
-    ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1200);
+    if (skipFullscreen) return;
+    const wasPortrait = window.innerHeight > window.innerWidth;
+    ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1500);
     const el = document.documentElement;
     try {
       if (!isFullscreenActive()) {
@@ -846,13 +575,28 @@
       }
       if (isFullscreenActive()) {
         fullscreenWasActive = true;
+        if (wasPortrait) {
+          try {
+            if (window.screen && window.screen.orientation && typeof window.screen.orientation.lock === 'function') {
+              await window.screen.orientation.lock('portrait').catch(() => {});
+            }
+          } catch (e) {}
+          const guardPortrait = () => {
+            if (isFullscreenActive() && window.innerWidth > window.innerHeight) {
+              skipFullscreen = true;
+              exitExamFullscreenSafe();
+            }
+          };
+          setTimeout(guardPortrait, 350);
+          setTimeout(guardPortrait, 800);
+        }
       }
     } catch (e) {}
   }
-
   function exitExamFullscreenSafe() {
     ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1500);
     fullscreenWasActive = false;
+    try { if (window.screen && window.screen.orientation && typeof window.screen.orientation.unlock === 'function') window.screen.orientation.unlock(); } catch (e) {}
     try {
       if (isFullscreenActive()) {
         if (document.exitFullscreen) document.exitFullscreen();
@@ -860,44 +604,21 @@
       }
     } catch (e) {}
   }
-
   function isMonitoringActive() {
-    return Boolean(
-      isGuardEnabled() &&
-      quiz &&
-      orderedSoal.length > 0 &&
-      examActive &&
-      !isSubmitting &&
-      !isExamDone &&
-      !pendingPinReset &&
-      !pendingFreeReset
-    );
+    return Boolean(isGuardEnabled() && quiz && orderedSoal.length > 0 && examActive && !isSubmitting && !isExamDone && !pendingPinReset && !pendingFreeReset);
   }
-
   function closeAllNonCheatModals() {
     ['gridSheet', 'navModal', 'submitModal', 'zoomModal', 'notifModal'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('open');
+      const el = document.getElementById(id); if (el) el.classList.remove('open');
     });
-    const zImg = document.getElementById('zoomImg');
-    if (zImg) zImg.src = '';
+    const zImg = document.getElementById('zoomImg'); if (zImg) zImg.src = '';
   }
-
   function wipeAttemptAndReturnToStart() {
     closeAllNonCheatModals();
-    answers = {};
-    ragu = {};
-    orderIndices = [];
-    entryUnlocked = false;
-    exitUnlocked = false;
-    violationCount = 0;
-    examActive = false;
-    resetCount++;
-    step = -1;
-    fullscreenWasActive = false;
+    answers = {}; ragu = {}; orderIndices = []; entryUnlocked = false; exitUnlocked = false;
+    violationCount = 0; examActive = false; activeStudentMeta = null; resetCount++; step = -1; fullscreenWasActive = false;
     setupOrder();
   }
-
   function triggerViolation(reason) {
     if (!isMonitoringActive()) return;
     const now = Date.now();
@@ -906,67 +627,52 @@
       if (isCheatLocked || pendingPinReset || pendingFreeReset) showCheatModal();
       return;
     }
-
-    lastViolationTs = now;
-    violationCount++;
-    totalViolations++;
-    lastViolationReason = reason;
-
-    const waktuWib = new Date().toLocaleTimeString('id-ID', { hour12: false });
-    violationLogs.push({ ke: totalViolations, alasan: reason, waktu: waktuWib });
+    lastViolationTs = now; violationCount++; totalViolations++; lastViolationReason = reason;
+    violationLogs.push({ ke: totalViolations, alasan: reason, waktu: new Date().toLocaleTimeString('id-ID', { hour12: false }) });
 
     if (violationCount >= guardConfig.maxViolations) {
+      const culpritMeta = activeStudentMeta || getStudentIdentityFromAnswers();
       wipeAttemptAndReturnToStart();
       isCheatLocked = false;
       if (guardConfig.pinHash) {
-        pendingPinReset = true;
-        pendingFreeReset = false;
+        pendingPinReset = true; pendingFreeReset = false;
+        if (culpritMeta) { remoteLockKey = culpritMeta.studentKey; remoteLockKelasKey = culpritMeta.kelasKey; remoteLockName = culpritMeta.nama; }
       } else {
-        pendingPinReset = false;
-        pendingFreeReset = true;
+        pendingPinReset = false; pendingFreeReset = true;
       }
+      if (culpritMeta) syncRemoteStudentStatus(culpritMeta, guardConfig.pinHash ? 'LOCKED' : 'ACTIVE', { lastReason: reason });
       exitExamFullscreenSafe();
-      saveGuardState();
-      saveSession(true);
-      render();
-      showCheatModal();
+      saveGuardState(); saveSession(true); render(); showCheatModal();
     } else {
-      isCheatLocked = true;
-      saveGuardState();
-      saveSession(true);
-      showCheatModal();
+      isCheatLocked = true; saveGuardState(); saveSession(true); showCheatModal();
     }
   }
-
   function showCheatModal() {
     dismissActiveInput();
     document.body.classList.add('exam-blurred');
-
-    const modal   = document.getElementById('cheatModal');
-    const badge   = document.getElementById('cheatBadge');
-    const title   = document.getElementById('cheatTitle');
-    const desc    = document.getElementById('cheatDesc');
-    const rsn     = document.getElementById('cheatReason');
-    const pinWrap = document.getElementById('cheatPinWrap');
-    const btn     = document.getElementById('cheatActionBtn');
-    const errEl   = document.getElementById('cheatPinErr');
-
+    const modal = document.getElementById('cheatModal'), badge = document.getElementById('cheatBadge'),
+          title = document.getElementById('cheatTitle'), desc = document.getElementById('cheatDesc'),
+          rsn = document.getElementById('cheatReason'), pinWrap = document.getElementById('cheatPinWrap'),
+          btn = document.getElementById('cheatActionBtn'), errEl = document.getElementById('cheatPinErr');
     if (errEl) errEl.style.display = 'none';
-    rsn.textContent = 'Terdeteksi: ' + (lastViolationReason || 'Keluar dari layar ujian');
+    btn.disabled = false;
 
     if (pendingPinReset) {
       badge.textContent = `BATAS PELANGGARAN HABIS (${guardConfig.maxViolations}x)`;
       title.textContent = 'Jawaban Dihapus & Terkunci!';
-      desc.textContent = 'Anda telah melanggar batas maksimal. Seluruh jawaban dihapus dan harus mengulang dari awal. Minta guru pengawas memasukkan PIN untuk membuka akses.';
+      desc.textContent = 'Akses ujian terkunci karena batas pelanggaran tercapai. Minta guru pengawas memasukkan PIN untuk membuka akses dan mengulang dari awal.';
+      rsn.textContent = remoteLockName
+        ? `Terkunci atas nama: ${remoteLockName}` + (lastViolationReason ? ` — ${lastViolationReason}` : '')
+        : 'Terdeteksi: ' + (lastViolationReason || 'Keluar dari layar ujian');
       pinWrap.style.display = 'block';
-      const inp = document.getElementById('cheatPinInput');
-      if (inp) inp.value = '';
+      const inp = document.getElementById('cheatPinInput'); if (inp) inp.value = '';
       btn.textContent = 'Buka Kunci & Ulang dari Awal 🔓';
       btn.classList.remove('resume');
     } else if (pendingFreeReset) {
       badge.textContent = `BATAS PELANGGARAN HABIS (${guardConfig.maxViolations}x)`;
       title.textContent = 'Jawaban Dihapus — Ulang dari Awal';
       desc.textContent = 'Anda telah mencapai batas maksimal pelanggaran. Seluruh jawaban sebelumnya telah dihapus. Silakan isi kembali dari awal.';
+      rsn.textContent = 'Terdeteksi: ' + (lastViolationReason || 'Keluar dari layar ujian');
       pinWrap.style.display = 'none';
       btn.textContent = 'Mulai Ulang dari Awal';
       btn.classList.remove('resume');
@@ -975,559 +681,314 @@
       badge.textContent = `PERINGATAN KE-${violationCount} DARI ${guardConfig.maxViolations}`;
       title.textContent = 'Dilarang Keluar Layar Ujian!';
       desc.textContent = `Pelanggaran tercatat otomatis. Sisa toleransi: ${sisa} kali lagi. Jika batas habis, seluruh jawaban akan dihapus dan ujian diulang dari awal.`;
+      rsn.textContent = 'Terdeteksi: ' + (lastViolationReason || 'Keluar dari layar ujian');
       pinWrap.style.display = 'none';
-      btn.textContent = 'Kembali ke Ujian (Layar Penuh)';
+      btn.textContent = skipFullscreen ? 'Kembali ke Ujian' : 'Kembali ke Ujian (Layar Penuh)';
       btn.classList.add('resume');
     }
-
     modal.classList.add('open');
     syncModalBodyLock();
   }
-
   function hideCheatModal() {
-    isCheatLocked = false;
-    pendingPinReset = false;
-    pendingFreeReset = false;
+    isCheatLocked = false; pendingPinReset = false; pendingFreeReset = false;
+    remoteLockKey = ''; remoteLockKelasKey = ''; remoteLockName = '';
     document.body.classList.remove('exam-blurred');
     document.getElementById('cheatModal').classList.remove('open');
-    syncModalBodyLock();
-    saveGuardState();
-    saveSession(true);
+    syncModalBodyLock(); saveGuardState(); saveSession(true);
   }
-
   async function handleCheatAction() {
+    if (isUnlockingPin) return;
     if (pendingPinReset) {
-      const inp = document.getElementById('cheatPinInput');
-      const errEl = document.getElementById('cheatPinErr');
+      const inp = document.getElementById('cheatPinInput'), errEl = document.getElementById('cheatPinErr'), btn = document.getElementById('cheatActionBtn');
       const val = inp ? inp.value.trim() : '';
-
-      if (!val) {
-        errEl.textContent = 'Masukkan PIN Pengawas terlebih dahulu.';
-        errEl.style.display = 'block';
-        return;
-      }
-
+      if (!val) { errEl.textContent = 'Masukkan PIN Pengawas terlebih dahulu.'; errEl.style.display = 'block'; return; }
       let valid = isMasterToken(val, MASTER_ENTRY_CODES);
-      if (!valid && guardConfig.pinHash) {
-        const matched = await matchTokenHash(val, guardConfig.pinHash);
-        if (matched !== null) valid = true;
-      }
-
-      if (!valid) {
-        errEl.textContent = 'PIN salah. Hubungi guru pengawas.';
-        errEl.style.display = 'block';
-        return;
-      }
-
-      hideCheatModal();
-      render();
-      return;
+      if (!valid && guardConfig.pinHash && (await matchTokenHash(val, guardConfig.pinHash)) !== null) valid = true;
+      if (!valid) { errEl.textContent = 'PIN salah. Hubungi guru pengawas.'; errEl.style.display = 'block'; return; }
+      isUnlockingPin = true; btn.disabled = true; btn.textContent = 'Membuka kunci...';
+      try {
+        if (remoteLockKelasKey && remoteLockKey) await unlockRemoteStudent(remoteLockKelasKey, remoteLockKey, remoteLockName);
+      } finally { isUnlockingPin = false; btn.disabled = false; }
+      hideCheatModal(); render(); return;
     }
-
-    if (pendingFreeReset) {
-      hideCheatModal();
-      render();
-      return;
-    }
-
+    if (pendingFreeReset) { hideCheatModal(); render(); return; }
     hideCheatModal();
     await requestExamFullscreen();
   }
-
   function checkSplitScreen() {
     if (!isMonitoringActive() || isCheatLocked) return;
     const now = Date.now();
     if (now < ignoreGuardUntil) return;
-
-    const active = document.activeElement;
-    const typing = document.body.classList.contains('kb-open') ||
-      (now - kbClosedAt < 1200) ||
-      (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA'));
-    if (typing) return;
-
-    const sw = window.screen ? Number(window.screen.width) || 0 : 0;
-    const sh = window.screen ? Number(window.screen.height) || 0 : 0;
+    const a = document.activeElement;
+    if (document.body.classList.contains('kb-open') || (now - kbClosedAt < 1200) || (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'))) return;
+    const sw = window.screen ? Number(window.screen.width) || 0 : 0, sh = window.screen ? Number(window.screen.height) || 0 : 0;
     if (sw <= 0 || sh <= 0) return;
-
-    const shortScreen = Math.min(sw, sh);
-    const longScreen  = Math.max(sw, sh);
-    const shortWin    = Math.min(window.innerWidth, window.innerHeight);
-    const longWin     = Math.max(window.innerWidth, window.innerHeight);
-
-    // Bandingkan sisi pendek vs sisi pendek dan sisi panjang vs sisi panjang agar aman saat HP diputar (landscape)
-    if (shortScreen <= 1024) {
-      if (longWin < longScreen * 0.60 || shortWin < shortScreen * 0.58) {
-        triggerViolation('Layar terbelah (Split Screen) atau jendela mengambang');
-      }
+    const shortScreen = Math.min(sw, sh), longScreen = Math.max(sw, sh);
+    const shortWin = Math.min(window.innerWidth, window.innerHeight), longWin = Math.max(window.innerWidth, window.innerHeight);
+    if (shortScreen <= 1024 && (longWin < longScreen * 0.60 || shortWin < shortScreen * 0.58)) {
+      triggerViolation('Layar terbelah (Split Screen) atau jendela mengambang');
     }
   }
-
-  // 1. Pindah tab / tombol Home / buka aplikasi lain
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && isMonitoringActive()) {
-      triggerViolation('Pindah tab atau membuka aplikasi lain');
-    }
-  });
-
-  // 2. Sentuh jendela mengambang (Floating Window / PiP) / panel notifikasi / fokus keluar
+  document.addEventListener('visibilitychange', () => { if (document.hidden && isMonitoringActive()) triggerViolation('Pindah tab atau membuka aplikasi lain'); });
   window.addEventListener('blur', () => {
-    if (!isMonitoringActive()) return;
-    if (Date.now() < ignoreGuardUntil) return;
+    if (!isMonitoringActive() || Date.now() < ignoreGuardUntil) return;
     setTimeout(() => {
-      if (!isMonitoringActive()) return;
-      if (Date.now() < ignoreGuardUntil) return;
-      if (document.hidden || !document.hasFocus()) {
+      if (isMonitoringActive() && Date.now() >= ignoreGuardUntil && (document.hidden || !document.hasFocus())) {
         triggerViolation('Fokus keluar layar (jendela mengambang / aplikasi lain)');
       }
     }, 300);
   });
-
-  // 3. Keluar dari mode Fullscreen (tidak menghitung ganda jika layar peringatan sudah tampil)
   ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(evt => {
     document.addEventListener(evt, () => {
       if (!isMonitoringActive()) return;
-      if (isFullscreenActive()) {
-        fullscreenWasActive = true;
-      } else if (fullscreenWasActive) {
+      if (isFullscreenActive()) { fullscreenWasActive = true; }
+      else if (fullscreenWasActive) {
         fullscreenWasActive = false;
-        if (!isCheatLocked && Date.now() >= ignoreGuardUntil) {
-          triggerViolation('Keluar dari mode layar penuh (Fullscreen)');
-        }
+        if (!isCheatLocked && Date.now() >= ignoreGuardUntil) triggerViolation('Keluar dari mode layar penuh (Fullscreen)');
       }
     });
   });
-
-  // 4. Beri jeda saat siswa memutar HP (Portrait <-> Landscape) agar tidak salah deteksi
-  window.addEventListener('orientationchange', () => {
-    ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1200);
-    setTimeout(fitHeaderTitle, 350);
-  });
+  window.addEventListener('orientationchange', () => { ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1200); setTimeout(fitHeaderTitle, 350); });
   if (window.screen && window.screen.orientation && typeof window.screen.orientation.addEventListener === 'function') {
-    window.screen.orientation.addEventListener('change', () => {
-      ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1200);
-      setTimeout(fitHeaderTitle, 350);
-    });
+    window.screen.orientation.addEventListener('change', () => { ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 1200); setTimeout(fitHeaderTitle, 350); });
   }
-
-  // 5. Deteksi Layar Belah (Split Screen) / Multi-Window
   window.addEventListener('resize', checkSplitScreen);
 
-  function syncModalBodyLock() {
-    document.body.classList.toggle('modal-open', Boolean(document.querySelector('.modal-bg.open')));
-  }
-
-  function showNotif(msg) {
-    dismissActiveInput();
-    document.getElementById('notifMsg').textContent = msg;
-    document.getElementById('notifModal').classList.add('open');
-    syncModalBodyLock();
-  }
-
-  function closeNotif() {
-    document.getElementById('notifModal').classList.remove('open');
-    syncModalBodyLock();
-  }
-
+  /* === UTILITAS MODAL, ZOOM, HASH & JARINGAN === */
+  function syncModalBodyLock() { document.body.classList.toggle('modal-open', Boolean(document.querySelector('.modal-bg.open'))); }
+  function showNotif(msg) { dismissActiveInput(); document.getElementById('notifMsg').textContent = msg; document.getElementById('notifModal').classList.add('open'); syncModalBodyLock(); }
+  function closeNotif() { document.getElementById('notifModal').classList.remove('open'); syncModalBodyLock(); }
   function openZoom(url) {
-    dismissActiveInput();
-    zoomLevel = 0;
-    const img = document.getElementById('zoomImg');
-    img.src = url;
-    img.style.width = ZOOM_WIDTHS[zoomLevel];
-    const stage = document.getElementById('zoomStage');
-    if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
-    document.getElementById('zoomModal').classList.add('open');
-    syncModalBodyLock();
+    dismissActiveInput(); zoomLevel = 0;
+    const img = document.getElementById('zoomImg'); img.src = url; img.style.width = ZOOM_WIDTHS[0];
+    const st = document.getElementById('zoomStage'); if (st) { st.scrollTop = 0; st.scrollLeft = 0; }
+    document.getElementById('zoomModal').classList.add('open'); syncModalBodyLock();
   }
-
-  function stepZoom(delta) {
-    zoomLevel = Math.max(0, Math.min(ZOOM_WIDTHS.length - 1, zoomLevel + delta));
-    document.getElementById('zoomImg').style.width = ZOOM_WIDTHS[zoomLevel];
-  }
-
-  function closeZoom() {
-    document.getElementById('zoomModal').classList.remove('open');
-    document.getElementById('zoomImg').src = '';
-    syncModalBodyLock();
-  }
-
+  function stepZoom(delta) { zoomLevel = Math.max(0, Math.min(ZOOM_WIDTHS.length - 1, zoomLevel + delta)); document.getElementById('zoomImg').style.width = ZOOM_WIDTHS[zoomLevel]; }
+  function closeZoom() { document.getElementById('zoomModal').classList.remove('open'); document.getElementById('zoomImg').src = ''; syncModalBodyLock(); }
   function toggleWacana(idx) {
-    const body = document.getElementById('wacanaBody_' + idx);
-    const btn = document.getElementById('wacanaBtn_' + idx);
+    const body = document.getElementById('wacanaBody_' + idx), btn = document.getElementById('wacanaBtn_' + idx);
     if (!body || !btn) return;
     const hidden = body.style.display === 'none';
     body.style.display = hidden ? 'block' : 'none';
     btn.textContent = hidden ? 'Sembunyikan ▴' : 'Tampilkan ▾';
   }
-
   function cycleFontSize() {
     fontStep = (fontStep + 1) % FONT_PRESETS.length;
     document.documentElement.style.setProperty('--q-size', FONT_PRESETS[fontStep].q);
     document.documentElement.style.setProperty('--opt-size', FONT_PRESETS[fontStep].opt);
   }
-
   async function sha256(str) {
     try {
       if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-        const buf = new TextEncoder().encode(str);
-        const hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+        const hashBuf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
         return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
       }
     } catch (e) {}
     return sha256Fallback(str);
   }
-
   async function matchTokenHash(rawVal, targetHash) {
     if (!targetHash) return rawVal;
-    const candidates = [rawVal, rawVal.toUpperCase(), rawVal.toLowerCase()];
-    for (const c of candidates) {
-      if ((await sha256(c)) === targetHash) return c;
-    }
+    for (const c of [rawVal, rawVal.toUpperCase(), rawVal.toLowerCase()]) { if ((await sha256(c)) === targetHash) return c; }
     return null;
   }
-
-  function decodeMasterToken(codes) {
-    return codes.map((n, i) => String.fromCharCode(n - 17 - i * 3)).join('');
-  }
-
-  function isMasterToken(rawVal, codes) {
-    return String(rawVal || '').trim().toUpperCase() === decodeMasterToken(codes);
-  }
-
-  function getFirebaseMapelKey(pathJson) {
-    return String(pathJson || '')
-      .replace(/^soal\//i, '')
-      .replace(/\.json$/i, '')
-      .replace(/[^a-zA-Z0-9_-]/g, '_') || 'ujian';
-  }
-
-  function sanitizeAnswersForFirebase(srcAnswers) {
+  function decodeMasterToken(codes) { return codes.map((n, i) => String.fromCharCode(n - 17 - i * 3)).join(''); }
+  function isMasterToken(rawVal, codes) { return String(rawVal || '').trim().toUpperCase() === decodeMasterToken(codes); }
+  function getFirebaseMapelKey(pathJson) { return String(pathJson || '').replace(/^soal\//i, '').replace(/\.json$/i, '').replace(/[^a-zA-Z0-9_-]/g, '_') || 'ujian'; }
+  function sanitizeAnswersForFirebase(src) {
     const out = {};
-    Object.keys(srcAnswers || {}).forEach(k => {
-      const val = srcAnswers[k];
-      if (val === undefined || val === '') return;
-      if (Array.isArray(val) && val.length === 0) return;
-      const safeKey = String(k).replace(/[.#$\[\]\/]/g, '_');
-      out[safeKey] = val;
+    Object.keys(src || {}).forEach(k => {
+      const v = src[k];
+      if (v === undefined || v === '' || (Array.isArray(v) && v.length === 0)) return;
+      out[String(k).replace(/[.#$\[\]\/]/g, '_')] = v;
     });
     return out;
   }
-
-  function delayMs(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-
+  function delayMs(ms) { return new Promise(r => setTimeout(r, ms)); }
   function fetchWithTimeout(url, opts, timeoutMs) {
     if (typeof AbortController !== 'undefined') {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      const finalOpts = Object.assign({}, opts, { signal: controller.signal });
-      return fetch(url, finalOpts).then(
-        res => { clearTimeout(timer); return res; },
-        err => { clearTimeout(timer); throw err; }
-      );
+      const c = new AbortController(), t = setTimeout(() => c.abort(), timeoutMs);
+      return fetch(url, Object.assign({}, opts, { signal: c.signal })).then(r => { clearTimeout(t); return r; }, e => { clearTimeout(t); throw e; });
     }
     return new Promise((resolve, reject) => {
-      let settled = false;
-      const timer = setTimeout(() => {
-        if (!settled) {
-          settled = true;
-          const err = new Error('Timeout');
-          err.name = 'AbortError';
-          reject(err);
-        }
-      }, timeoutMs);
-      fetch(url, opts).then(
-        res => { if (!settled) { settled = true; clearTimeout(timer); resolve(res); } },
-        err => { if (!settled) { settled = true; clearTimeout(timer); reject(err); } }
-      );
+      let done = false;
+      const t = setTimeout(() => { if (!done) { done = true; const e = new Error('Timeout'); e.name = 'AbortError'; reject(e); } }, timeoutMs);
+      fetch(url, opts).then(r => { if (!done) { done = true; clearTimeout(t); resolve(r); } }, e => { if (!done) { done = true; clearTimeout(t); reject(e); } });
     });
   }
-
   async function sendToFirebaseWithRetry(mapelKey, payload, onProgress) {
     const endpoint = `${FIREBASE_DB_URL}/jawaban/${encodeURIComponent(mapelKey)}.json`;
     const bodyStr = JSON.stringify(payload);
-    const maxAttempts = 5;
-
     await delayMs(Math.floor(Math.random() * 4000));
-
     let lastErr = 'Gagal terhubung ke server.';
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    for (let attempt = 1; attempt <= 5; attempt++) {
       if (attempt > 1) {
         if (onProgress) onProgress('Mengirim...');
-        const baseDelay = 1200 * (attempt - 1);
-        await delayMs(baseDelay + Math.floor(Math.random() * 2500));
+        await delayMs(1200 * (attempt - 1) + Math.floor(Math.random() * 2500));
       }
-
       try {
-        const res = await fetchWithTimeout(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: bodyStr
-        }, 12000);
-
+        const res = await fetchWithTimeout(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: bodyStr }, 12000);
         if (res.ok) {
-          const resData = await res.json().catch(() => null);
-          if (resData && resData.name) {
-            return resData.name;
-          }
+          const d = await res.json().catch(() => null);
+          if (d && d.name) return d.name;
           lastErr = 'Respon server tidak lengkap.';
         } else {
           lastErr = `Server menolak (${res.status}).`;
-          if (res.status === 400 || res.status === 401 || res.status === 403) {
-            break;
-          }
+          if (res.status === 400 || res.status === 401 || res.status === 403) break;
         }
       } catch (err) {
-        lastErr = (err && err.name === 'AbortError')
-          ? 'Koneksi terlalu lambat (timeout).'
-          : 'Koneksi jaringan terganggu.';
+        lastErr = (err && err.name === 'AbortError') ? 'Koneksi terlalu lambat (timeout).' : 'Koneksi jaringan terganggu.';
       }
     }
     throw new Error(lastErr);
   }
-
   function sha256Fallback(ascii) {
-    const rightRotate = (val, amt) => (val >>> amt) | (val << (32 - amt));
-    const mathPow = Math.pow, maxWord = mathPow(2, 32);
-    let result = '', words = [], asciiBitLength = ascii.length * 8;
-    const hash = [], k = [];
-    let primeCounter = 0;
-    const isComposite = {};
-    for (let candidate = 2; primeCounter < 64; candidate++) {
-      if (!isComposite[candidate]) {
-        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
-        hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
-        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    const rr = (v, a) => (v >>> a) | (v << (32 - a)), mp = Math.pow, mw = mp(2, 32);
+    let res = '', words = [], abl = ascii.length * 8, hash = [], k = [], pc = 0, ic = {};
+    for (let c = 2; pc < 64; c++) {
+      if (!ic[c]) {
+        for (let i = 0; i < 313; i += c) ic[i] = c;
+        hash[pc] = (mp(c, .5) * mw) | 0; k[pc++] = (mp(c, 1 / 3) * mw) | 0;
       }
     }
-    ascii += '\x80';
-    while (ascii.length % 64 - 56) ascii += '\x00';
-    for (let i = 0; i < ascii.length; i++) {
-      const j = ascii.charCodeAt(i);
-      words[i >> 2] |= j << ((3 - i) % 4) * 8;
-    }
-    words[words.length] = ((asciiBitLength / maxWord) | 0);
-    words[words.length] = (asciiBitLength);
+    ascii += '\x80'; while (ascii.length % 64 - 56) ascii += '\x00';
+    for (let i = 0; i < ascii.length; i++) words[i >> 2] |= ascii.charCodeAt(i) << ((3 - i) % 4) * 8;
+    words[words.length] = (abl / mw) | 0; words[words.length] = abl;
     for (let j = 0; j < words.length;) {
-      const w = words.slice(j, j += 16), oldHash = hash.slice(0);
+      const w = words.slice(j, j += 16), oh = hash.slice(0);
       for (let i = 0; i < 64; i++) {
-        const w15 = w[i - 15], w2 = w[i - 2];
-        const a = hash[0], e = hash[4];
-        const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
-          + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
-          + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
-          + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
-        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-        hash.unshift((temp1 + temp2) | 0);
-        hash[4] = (hash[4] + temp1) | 0;
-        hash.pop();
+        const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+        const t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+          + (w[i] = i < 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash.unshift((t1 + t2) | 0); hash[4] = (hash[4] + t1) | 0; hash.pop();
       }
-      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oh[i]) | 0;
     }
-    for (let i = 0; i < 8; i++) {
-      for (let j = 3; j + 1; j--) {
-        const b = (hash[i] >> (j * 8)) & 255;
-        result += ((b < 16) ? 0 : '') + b.toString(16);
-      }
-    }
-    return result;
+    for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (hash[i] >> (j * 8)) & 255; res += (b < 16 ? 0 : '') + b.toString(16); }
+    return res;
   }
-
   function shuffleArray(arr) {
     const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
 
+  /* === INISIALISASI & SESI === */
   async function init() {
-    const params = new URLSearchParams(location.search);
-    const soalFile = params.get('s');
+    const soalFile = new URLSearchParams(location.search).get('s');
     currentSoalFile = soalFile || '';
-
     if (!soalFile) {
-      document.getElementById('hdrTitle').textContent = 'Portal Penilaian CBT';
-      fitHeaderTitle();
+      document.getElementById('hdrTitle').textContent = 'Portal Penilaian CBT'; fitHeaderTitle();
       document.getElementById('app').innerHTML = `
-        <div class="kop-card" id="kopCard">
-          <img src="kop.png" alt="Kop Sekolah" class="kop-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='kop.jpg';}else{document.getElementById('kopCard').style.display='none';}">
-        </div>
-        <div class="card center-msg">
-          <h2 style="margin:0 0 8px; font-size:20px;">Portal Penilaian Siap</h2>
-          <p style="color:var(--text-sec); max-width:420px; margin:0 auto;">Silakan buka tautan ujian yang dibagikan oleh guru atau panitia ujian.</p>
-        </div>`;
+        <div class="kop-card" id="kopCard"><img src="kop.png" alt="Kop Sekolah" class="kop-img" onerror="handleKopError(this)"></div>
+        <div class="card center-msg"><h2 style="margin:0 0 8px; font-size:20px;">Portal Penilaian Siap</h2><p style="color:var(--text-sec); max-width:420px; margin:0 auto;">Silakan buka tautan ujian yang dibagikan oleh guru atau panitia ujian.</p></div>`;
       return;
     }
-
     storageKey = 'cbt_session_' + soalFile;
     guardStorageKey = 'cbt_guard_' + soalFile;
     try { localStorage.removeItem('cbt_save_' + soalFile); } catch (e) {}
-
     try {
-      const [res] = await Promise.all([
-        fetch(soalFile + '?t=' + Date.now()),
-        loadDynamicGuardConfig()
-      ]);
+      const [res] = await Promise.all([fetch(soalFile + '?t=' + Date.now()), loadDynamicGuardConfig()]);
       if (!res.ok) throw new Error('File soal tidak ditemukan (' + res.status + ')');
       quiz = await res.json();
-      loadSaved();
-      reconcileGuardState();
-      setupOrder();
-      startQuiz();
+      loadSaved(); reconcileGuardState(); setupOrder(); startQuiz();
     } catch (e) {
-      document.getElementById('hdrTitle').textContent = 'Gagal Memuat';
-      fitHeaderTitle();
-      document.getElementById('app').innerHTML = `
-        <div class="card center-msg">
-          <h3 style="color:var(--danger); margin-top:0;">Gagal Memuat Soal</h3>
-          <p style="color:var(--text-sec);">${esc(e.message)}</p>
-          <button type="button" class="btn btn-primary" onclick="location.reload()">Muat Ulang</button>
-        </div>`;
+      document.getElementById('hdrTitle').textContent = 'Gagal Memuat'; fitHeaderTitle();
+      document.getElementById('app').innerHTML = `<div class="card center-msg"><h3 style="color:var(--danger); margin-top:0;">Gagal Memuat Soal</h3><p style="color:var(--text-sec);">${esc(e.message)}</p><button type="button" class="btn btn-primary" onclick="location.reload()">Muat Ulang</button></div>`;
     }
   }
-
   function reconcileGuardState() {
     if (!isGuardEnabled()) {
-      isCheatLocked = false;
-      pendingPinReset = false;
-      pendingFreeReset = false;
-      saveGuardState();
+      if (remoteLockKelasKey && remoteLockKey) unlockRemoteStudent(remoteLockKelasKey, remoteLockKey, remoteLockName);
+      isCheatLocked = false; pendingPinReset = false; pendingFreeReset = false;
+      remoteLockKey = ''; remoteLockKelasKey = ''; remoteLockName = ''; saveGuardState();
     } else if (pendingPinReset && !guardConfig.pinHash) {
-      // Jika pengawas mematikan PIN di Sheet saat siswa sedang terkunci, ubah jadi mode tanpa PIN
-      pendingPinReset = false;
-      pendingFreeReset = true;
-      saveGuardState();
+      if (remoteLockKelasKey && remoteLockKey) unlockRemoteStudent(remoteLockKelasKey, remoteLockKey, remoteLockName);
+      pendingPinReset = false; pendingFreeReset = true;
+      remoteLockKey = ''; remoteLockKelasKey = ''; remoteLockName = ''; saveGuardState();
     }
   }
-
   function setupOrder() {
     const total = quiz.soal.length;
-    const validSavedOrder = Array.isArray(orderIndices) &&
-      orderIndices.length === total &&
-      orderIndices.every(i => Number.isInteger(i) && i >= 0 && i < total);
-
-    if (!validSavedOrder) {
+    const valid = Array.isArray(orderIndices) && orderIndices.length === total && orderIndices.every(i => Number.isInteger(i) && i >= 0 && i < total);
+    if (!valid) {
       if (!quiz.shuffleQuestions) {
         orderIndices = Array.from({ length: total }, (_, i) => i);
       } else {
-        const groups = [];
-        const groupMap = {};
+        const groups = [], gm = {};
         quiz.soal.forEach((q, i) => {
-          const key = (q.sectionId !== undefined && q.sectionId !== null) ? String(q.sectionId) : 'all';
-          if (!groupMap[key]) {
-            groupMap[key] = [];
-            groups.push(groupMap[key]);
-          }
-          groupMap[key].push(i);
+          const k = (q.sectionId !== undefined && q.sectionId !== null) ? String(q.sectionId) : 'all';
+          if (!gm[k]) { gm[k] = []; groups.push(gm[k]); }
+          gm[k].push(i);
         });
         orderIndices = [];
-        groups.forEach(g => {
-          orderIndices = orderIndices.concat(shuffleArray(g));
-        });
+        groups.forEach(g => { orderIndices = orderIndices.concat(shuffleArray(g)); });
       }
       saveSession(true);
     }
     orderedSoal = orderIndices.map(i => quiz.soal[i]);
   }
-
   function startQuiz() {
     document.title = quiz.title || 'Penilaian CBT';
     document.getElementById('hdrTitle').textContent = quiz.title || 'Penilaian CBT';
-    const hasIdentitas = quiz.identitas && quiz.identitas.length > 0;
-    const needsIntro = hasIdentitas || Boolean(quiz.entryTokenHash) || isGuardEnabled();
-
-    if (pendingPinReset || pendingFreeReset) {
-      step = -1;
-      examActive = false;
-    } else if (typeof savedStep === 'number' && savedStep >= 0 && savedStep < orderedSoal.length) {
-      if (!quiz.entryTokenHash || entryUnlocked) {
-        step = savedStep;
-        examActive = true;
-      } else {
-        step = -1;
-        examActive = false;
-      }
-    } else if (savedStep === -1 && examActive) {
-      step = -1;
-    } else {
-      step = needsIntro ? -1 : 0;
-      examActive = !needsIntro;
-    }
-
-    if (examActive && !examStartedAt) {
-      examStartedAt = Date.now();
-    }
-
+    const hasId = quiz.identitas && quiz.identitas.length > 0;
+    const needsIntro = hasId || Boolean(quiz.entryTokenHash) || isGuardEnabled();
+    if (pendingPinReset || pendingFreeReset) { step = -1; examActive = false; }
+    else if (typeof savedStep === 'number' && savedStep >= 0 && savedStep < orderedSoal.length) {
+      if (!quiz.entryTokenHash || entryUnlocked) { step = savedStep; examActive = true; }
+      else { step = -1; examActive = false; }
+    } else if (savedStep === -1 && examActive) { step = -1; }
+    else { step = needsIntro ? -1 : 0; examActive = !needsIntro; }
+    if (examActive && !examStartedAt) examStartedAt = Date.now();
     render();
-
-    if (pendingPinReset || pendingFreeReset || (examActive && isCheatLocked)) {
-      showCheatModal();
-    }
+    if (pendingPinReset || pendingFreeReset || (examActive && isCheatLocked)) showCheatModal();
   }
-
   function saveSession(immediate = true) {
     if (!storageKey) return;
     const write = () => {
       try {
         sessionStorage.setItem(storageKey, JSON.stringify({
-          answers,
-          ragu,
-          order: orderIndices,
-          step,
-          entryUnlocked,
-          exitUnlocked,
-          examActive,
-          examStartedAt,
-          violationCount,
-          isCheatLocked
+          answers, ragu, order: orderIndices, step, entryUnlocked, exitUnlocked,
+          examActive, examStartedAt, violationCount, isCheatLocked, activeStudentMeta
         }));
       } catch (e) {}
     };
     if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
-    if (immediate) write();
-    else saveTimer = setTimeout(write, 250);
+    if (immediate) write(); else saveTimer = setTimeout(write, 250);
   }
-
   function loadSaved() {
     try {
       const raw = sessionStorage.getItem(storageKey);
       if (raw) {
-        const parsed = JSON.parse(raw);
-        answers = parsed.answers || {};
-        ragu = parsed.ragu || {};
-        orderIndices = parsed.order || [];
-        entryUnlocked = Boolean(parsed.entryUnlocked);
-        exitUnlocked = Boolean(parsed.exitUnlocked);
-        savedStep = typeof parsed.step === 'number' ? parsed.step : null;
-        examActive = Boolean(parsed.examActive);
-        examStartedAt = Number(parsed.examStartedAt) || 0;
-        violationCount = Number(parsed.violationCount) || 0;
-        isCheatLocked = Boolean(parsed.isCheatLocked);
+        const p = JSON.parse(raw);
+        answers = p.answers || {}; ragu = p.ragu || {}; orderIndices = p.order || [];
+        entryUnlocked = Boolean(p.entryUnlocked); exitUnlocked = Boolean(p.exitUnlocked);
+        savedStep = typeof p.step === 'number' ? p.step : null;
+        examActive = Boolean(p.examActive); examStartedAt = Number(p.examStartedAt) || 0;
+        violationCount = Number(p.violationCount) || 0; isCheatLocked = Boolean(p.isCheatLocked);
+        activeStudentMeta = p.activeStudentMeta || null;
       }
     } catch (e) {}
-
     try {
-      const rawGuard = localStorage.getItem(guardStorageKey);
-      if (rawGuard) {
-        const g = JSON.parse(rawGuard);
-        totalViolations = Number(g.totalViolations) || 0;
-        resetCount = Number(g.resetCount) || 0;
+      const rg = localStorage.getItem(guardStorageKey);
+      if (rg) {
+        const g = JSON.parse(rg);
+        totalViolations = Number(g.totalViolations) || 0; resetCount = Number(g.resetCount) || 0;
         violationLogs = Array.isArray(g.violationLogs) ? g.violationLogs : [];
-        pendingPinReset = Boolean(g.pendingPinReset);
-        pendingFreeReset = Boolean(g.pendingFreeReset);
+        pendingPinReset = Boolean(g.pendingPinReset); pendingFreeReset = Boolean(g.pendingFreeReset);
         lastViolationReason = String(g.lastViolationReason || '');
+        remoteLockKey = String(g.remoteLockKey || ''); remoteLockKelasKey = String(g.remoteLockKelasKey || ''); remoteLockName = String(g.remoteLockName || '');
       }
     } catch (e) {}
   }
 
+  /* === VALIDASI & RENDER SOAL === */
   function getRuleValidationError(q, allowEmpty = false) {
     const v = q.validation || {};
     if (q.type === 'CHECKBOX') {
       const arr = Array.isArray(answers[q.entryId]) ? answers[q.entryId] : [];
-      if (allowEmpty && arr.length === 0) return null;
+      if (allowEmpty && !arr.length) return null;
       if (v.exact && arr.length !== v.exact) return `Pilih tepat ${v.exact} jawaban (baru ${arr.length}).`;
       if (v.min && arr.length < v.min) return `Pilih minimal ${v.min} jawaban (baru ${arr.length}).`;
       if (v.max && arr.length > v.max) return `Maksimal ${v.max} jawaban (saat ini ${arr.length}).`;
@@ -1546,8 +1007,7 @@
       if (v.onePerCol) {
         const seen = new Set();
         for (const r of q.rows) {
-          const arr = Array.isArray(answers[r.entryId]) ? answers[r.entryId] : [];
-          for (const col of arr) {
+          for (const col of (Array.isArray(answers[r.entryId]) ? answers[r.entryId] : [])) {
             if (seen.has(col)) return 'Setiap kolom hanya boleh dipilih satu kali.';
             seen.add(col);
           }
@@ -1556,16 +1016,11 @@
     }
     return null;
   }
-
   function getQuestionValidationError(q) {
     if (q.type === 'CHECKBOX') {
       const arr = Array.isArray(answers[q.entryId]) ? answers[q.entryId] : [];
-      if (q.required && arr.length === 0) return 'Wajib dijawab.';
-      if (arr.length > 0 || q.required) {
-        const ruleErr = getRuleValidationError(q, false);
-        if (ruleErr) return ruleErr;
-      }
-      return null;
+      if (q.required && !arr.length) return 'Wajib dijawab.';
+      return (arr.length || q.required) ? getRuleValidationError(q, false) : null;
     }
     if (q.type === 'GRID') {
       const filled = q.rows.filter(r => answers[r.entryId] && answers[r.entryId].length > 0).length;
@@ -1578,212 +1033,105 @@
       return getRuleValidationError(q, false);
     }
     const val = answers[q.entryId];
-    if (q.required && (val === undefined || String(val).trim() === '')) return 'Wajib dijawab.';
-    return null;
+    return (q.required && (val === undefined || String(val).trim() === '')) ? 'Wajib dijawab.' : null;
   }
-
   function isQuestionComplete(q) {
     if (getQuestionValidationError(q) !== null) return false;
     if (q.type === 'GRID') return q.rows.every(r => answers[r.entryId] && answers[r.entryId].length > 0);
     if (q.type === 'CHECKBOX_GRID') return q.rows.every(r => Array.isArray(answers[r.entryId]) && answers[r.entryId].length > 0);
     const val = answers[q.entryId];
-    if (Array.isArray(val)) return val.length > 0;
-    return val !== undefined && String(val).trim() !== '';
+    return Array.isArray(val) ? val.length > 0 : (val !== undefined && String(val).trim() !== '');
   }
-
   function updateProgressUI() {
     if (!orderedSoal.length) return;
-    const total = orderedSoal.length;
-    const done = orderedSoal.filter(q => isQuestionComplete(q)).length;
-    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-    document.getElementById('progressFill').style.width = pct + '%';
+    const total = orderedSoal.length, done = orderedSoal.filter(q => isQuestionComplete(q)).length;
+    document.getElementById('progressFill').style.width = (total > 0 ? Math.round((done / total) * 100) : 0) + '%';
     document.getElementById('hdrProgressText').textContent = `${done}/${total}`;
   }
-
   function isInlineGrid(q) {
     if (q.columns.length <= 2) return q.columns.every(c => String(c).trim().length <= 14);
     if (q.columns.length === 3) return q.columns.every(c => String(c).trim().length <= 8);
     return false;
   }
-
   function getCBHintState(q) {
-    const cur = Array.isArray(answers[q.entryId]) ? answers[q.entryId] : [];
-    const v = q.validation || {};
-    let ruleTxt = 'Boleh memilih lebih dari satu jawaban.';
-    let cls = 'grid-hint';
-    if (v.exact) {
-      ruleTxt = `Pilih tepat ${v.exact} jawaban.`;
-      cls += cur.length === v.exact ? ' ok' : ' warn';
-    } else if (v.min && v.max) {
-      ruleTxt = `Pilih ${v.min} sampai ${v.max} jawaban.`;
-      cls += (cur.length >= v.min && cur.length <= v.max) ? ' ok' : ' warn';
-    } else if (v.min) {
-      ruleTxt = `Pilih minimal ${v.min} jawaban.`;
-      cls += cur.length >= v.min ? ' ok' : ' warn';
-    } else if (v.max) {
-      ruleTxt = `Pilih maksimal ${v.max} jawaban.`;
-      cls += (cur.length > 0 && cur.length <= v.max) ? ' ok' : ' warn';
-    }
+    const cur = Array.isArray(answers[q.entryId]) ? answers[q.entryId] : [], v = q.validation || {};
+    let ruleTxt = 'Boleh memilih lebih dari satu jawaban.', cls = 'grid-hint';
+    if (v.exact) { ruleTxt = `Pilih tepat ${v.exact} jawaban.`; cls += cur.length === v.exact ? ' ok' : ' warn'; }
+    else if (v.min && v.max) { ruleTxt = `Pilih ${v.min} sampai ${v.max} jawaban.`; cls += (cur.length >= v.min && cur.length <= v.max) ? ' ok' : ' warn'; }
+    else if (v.min) { ruleTxt = `Pilih minimal ${v.min} jawaban.`; cls += cur.length >= v.min ? ' ok' : ' warn'; }
+    else if (v.max) { ruleTxt = `Pilih maksimal ${v.max} jawaban.`; cls += (cur.length > 0 && cur.length <= v.max) ? ' ok' : ' warn'; }
     return { cls, ruleTxt, count: cur.length };
   }
-
   function getGridConflictInfo(q) {
-    const onePerCol = Boolean(q.validation && q.validation.onePerCol);
-    const colOwner = {};
-    const colCounts = {};
-    if (q.type === 'GRID') {
-      q.rows.forEach((r, ri) => {
-        const val = answers[r.entryId];
-        if (val) {
-          colCounts[val] = (colCounts[val] || 0) + 1;
-          if (colOwner[val] === undefined) colOwner[val] = ri;
-        }
-      });
-    } else if (q.type === 'CHECKBOX_GRID') {
-      q.rows.forEach((r, ri) => {
-        const arr = Array.isArray(answers[r.entryId]) ? answers[r.entryId] : [];
-        arr.forEach(val => {
-          colCounts[val] = (colCounts[val] || 0) + 1;
-          if (colOwner[val] === undefined) colOwner[val] = ri;
-        });
-      });
-    }
+    const onePerCol = Boolean(q.validation && q.validation.onePerCol), colOwner = {}, colCounts = {};
+    q.rows.forEach((r, ri) => {
+      const vals = q.type === 'GRID' ? (answers[r.entryId] ? [answers[r.entryId]] : []) : (Array.isArray(answers[r.entryId]) ? answers[r.entryId] : []);
+      vals.forEach(val => { colCounts[val] = (colCounts[val] || 0) + 1; if (colOwner[val] === undefined) colOwner[val] = ri; });
+    });
     const dupCols = new Set();
-    if (onePerCol) {
-      Object.keys(colCounts).forEach(k => { if (colCounts[k] > 1) dupCols.add(k); });
-    }
+    if (onePerCol) Object.keys(colCounts).forEach(k => { if (colCounts[k] > 1) dupCols.add(k); });
     return { onePerCol, dupCols, hasDup: dupCols.size > 0, colOwner };
   }
-
   function getGridHintState(q) {
     const { onePerCol, hasDup } = getGridConflictInfo(q);
-    let cls = 'grid-hint';
-    let html = '';
-
-    if (q.type === 'GRID') {
-      const inlineMode = isInlineGrid(q);
-      const filled = q.rows.filter(r => answers[r.entryId]).length;
-      html = inlineMode ? 'Pilih satu jawaban di setiap baris.' : 'Tap <strong>"Pilih Pasangan"</strong> di tiap baris.';
-      if (onePerCol) {
-        if (hasDup) { cls += ' warn'; html = 'Setiap kolom hanya boleh dipilih satu kali.'; }
-        else { html += ' (1 jawaban per kolom)'; if (filled === q.rows.length && filled > 0) cls += ' ok'; }
-      } else if (filled === q.rows.length && filled > 0) {
-        cls += ' ok';
-      }
-    } else {
-      const filled = q.rows.filter(r => Array.isArray(answers[r.entryId]) && answers[r.entryId].length > 0).length;
-      html = 'Pilih satu atau beberapa jawaban di tiap baris.';
-      if (onePerCol) {
-        if (hasDup) { cls += ' warn'; html = 'Setiap kolom hanya boleh dipilih satu kali.'; }
-        else { html += ' (1 jawaban per kolom)'; if (filled === q.rows.length && filled > 0) cls += ' ok'; }
-      } else if (filled === q.rows.length && filled > 0) {
-        cls += ' ok';
-      }
-    }
+    let cls = 'grid-hint', html = '';
+    const filled = q.type === 'GRID' ? q.rows.filter(r => answers[r.entryId]).length : q.rows.filter(r => Array.isArray(answers[r.entryId]) && answers[r.entryId].length > 0).length;
+    html = q.type === 'GRID' ? (isInlineGrid(q) ? 'Pilih satu jawaban di setiap baris.' : 'Tap <strong>"Pilih Pasangan"</strong> di tiap baris.') : 'Pilih satu atau beberapa jawaban di tiap baris.';
+    if (onePerCol) {
+      if (hasDup) { cls += ' warn'; html = 'Setiap kolom hanya boleh dipilih satu kali.'; }
+      else { html += ' (1 jawaban per kolom)'; if (filled === q.rows.length && filled > 0) cls += ' ok'; }
+    } else if (filled === q.rows.length && filled > 0) cls += ' ok';
     return { cls, html };
   }
-
   function renderWacana(q) {
-    let html = '';
+    let html = '', boxIdx = 0;
     const sec = (quiz.sections && q.sectionId !== undefined) ? quiz.sections[q.sectionId] : null;
-    const secTitle = (sec && sec.title) || q.sectionTitle || '';
-    const secDesc = (sec && sec.desc) || q.sectionDesc || '';
-
-    let boxIdx = 0;
+    const secTitle = (sec && sec.title) || q.sectionTitle || '', secDesc = (sec && sec.desc) || q.sectionDesc || '';
     if (secDesc) {
-      html += `<div class="wacana-box">
-        <div class="wacana-head" onclick="toggleWacana(${boxIdx})">
-          <span class="wacana-title">${esc(secTitle || 'Wacana / Bacaan')}</span>
-          <button type="button" id="wacanaBtn_${boxIdx}" class="wacana-toggle">Sembunyikan ▴</button>
-        </div>
-        <div class="wacana-body" id="wacanaBody_${boxIdx}">${esc(secDesc)}</div>
-      </div>`;
+      html += `<div class="wacana-box"><div class="wacana-head" onclick="toggleWacana(${boxIdx})"><span class="wacana-title">${esc(secTitle || 'Wacana / Bacaan')}</span><button type="button" id="wacanaBtn_${boxIdx}" class="wacana-toggle">Sembunyikan ▴</button></div><div class="wacana-body" id="wacanaBody_${boxIdx}">${esc(secDesc)}</div></div>`;
       boxIdx++;
-    } else if (secTitle) {
-      html += `<div class="sec-banner">${esc(secTitle)}</div>`;
-    }
-
-    if (Array.isArray(q.passages) && q.passages.length > 0) {
+    } else if (secTitle) html += `<div class="sec-banner">${esc(secTitle)}</div>`;
+    if (Array.isArray(q.passages)) {
       q.passages.forEach(p => {
         if (p.desc) {
-          html += `<div class="wacana-box">
-            <div class="wacana-head" onclick="toggleWacana(${boxIdx})">
-              <span class="wacana-title">${esc(p.title || 'Wacana / Bacaan')}</span>
-              <button type="button" id="wacanaBtn_${boxIdx}" class="wacana-toggle">Sembunyikan ▴</button>
-            </div>
-            <div class="wacana-body" id="wacanaBody_${boxIdx}">${esc(p.desc)}</div>
-          </div>`;
+          html += `<div class="wacana-box"><div class="wacana-head" onclick="toggleWacana(${boxIdx})"><span class="wacana-title">${esc(p.title || 'Wacana / Bacaan')}</span><button type="button" id="wacanaBtn_${boxIdx}" class="wacana-toggle">Sembunyikan ▴</button></div><div class="wacana-body" id="wacanaBody_${boxIdx}">${esc(p.desc)}</div></div>`;
           boxIdx++;
-        } else if (p.title) {
-          html += `<div class="sec-banner">${esc(p.title)}</div>`;
-        }
+        } else if (p.title) html += `<div class="sec-banner">${esc(p.title)}</div>`;
       });
     }
-
     return html;
   }
-
   function renderQuestionImages(q) {
     const imgs = [];
-    if (Array.isArray(q.images)) {
-      q.images.forEach(item => {
-        if (typeof item === 'string' && item) imgs.push({ url: item, caption: '' });
-        else if (item && item.url) imgs.push({ url: item.url, caption: item.caption || '' });
-      });
-    } else if (q.image) {
-      imgs.push({ url: q.image, caption: '' });
-    }
-    if (!imgs.length) return '';
-
-    return imgs.map(im => `
-      <div class="q-img-wrap" onclick="openZoom('${escPlain(im.url)}')">
-        ${im.caption ? `<div class="q-img-cap">${esc(im.caption)}</div>` : ''}
-        <img class="q-img" loading="lazy" decoding="async" src="${escPlain(im.url)}" alt="Gambar Soal">
-        <span class="img-zoom-hint">Ketuk gambar untuk memperbesar</span>
-      </div>`).join('');
+    if (Array.isArray(q.images)) q.images.forEach(im => { if (typeof im === 'string' && im) imgs.push({ url: im, caption: '' }); else if (im && im.url) imgs.push({ url: im.url, caption: im.caption || '' }); });
+    else if (q.image) imgs.push({ url: q.image, caption: '' });
+    return imgs.map(im => `<div class="q-img-wrap" onclick="openZoom('${escPlain(im.url)}')">${im.caption ? `<div class="q-img-cap">${esc(im.caption)}</div>` : ''}<img class="q-img" loading="lazy" decoding="async" src="${escPlain(im.url)}" alt="Gambar Soal"><span class="img-zoom-hint">Ketuk gambar untuk memperbesar</span></div>`).join('');
   }
 
   function render() {
     document.body.classList.remove('kb-open');
-    const app = document.getElementById('app');
-    const footer = document.getElementById('footerBar');
-    const footerInner = document.getElementById('footerInner');
-    const btnList = document.getElementById('btnList');
-
+    const app = document.getElementById('app'), footer = document.getElementById('footerBar'), footerInner = document.getElementById('footerInner'), btnList = document.getElementById('btnList');
     updateProgressUI();
 
     if (step === -1) {
-      btnList.style.display = 'none';
-      footer.style.display = 'none';
-      const hasIdentitas = quiz.identitas && quiz.identitas.length > 0;
-      document.getElementById('hdrSub').textContent = hasIdentitas ? 'DATA PESERTA' : 'MULAI UJIAN';
-      fitHeaderTitle();
-
+      btnList.style.display = 'none'; footer.style.display = 'none';
+      const hasId = quiz.identitas && quiz.identitas.length > 0;
+      document.getElementById('hdrSub').textContent = hasId ? 'DATA PESERTA' : 'MULAI UJIAN'; fitHeaderTitle();
       const infoGuardHtml = isGuardEnabled()
-        ? `<div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:10px 12px; font-size:12.5px; margin-top:10px;">
-            <strong>Perhatian Mode Ujian:</strong> Setelah mulai, dilarang keluar layar penuh, berpindah tab, layar belah, atau membuka aplikasi lain. Jika melanggar <strong>${guardConfig.maxViolations} kali</strong>, seluruh jawaban akan dihapus otomatis dan ujian diulang dari awal.
-          </div>`
-        : '';
+        ? `<div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:10px 12px; font-size:12.5px; margin-top:10px;"><strong>Perhatian Mode Ujian:</strong> Setelah mulai, dilarang keluar dari layar ujian, berpindah tab, layar belah, atau membuka aplikasi lain. Jika melanggar <strong>${guardConfig.maxViolations} kali</strong>, seluruh jawaban akan dihapus otomatis dan ujian diulang dari awal.</div>` : '';
 
-      let html = `<div class="kop-card" id="kopCard">
-        <img src="kop.png" alt="Kop Sekolah" class="kop-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='kop.jpg';}else{document.getElementById('kopCard').style.display='none';}">
-      </div>
-      <div class="card">
-        <div class="badge-num" style="display:inline-block; margin-bottom:10px;">${hasIdentitas ? 'IDENTITAS PESERTA' : 'KONFIRMASI UJIAN'}</div>
-        <h2 style="margin:0 0 6px; font-size:20px;">${esc(quiz.title)}</h2>
-        ${quiz.description ? `<p class="q-desc" style="margin-top:4px;">${esc(quiz.description)}</p>` : ''}
-        ${infoGuardHtml}
-        <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;">`;
+      let html = `<div class="kop-card" id="kopCard"><img src="kop.png" alt="Kop Sekolah" class="kop-img" onerror="handleKopError(this)"></div>
+      <div class="card"><div class="badge-num" style="display:inline-block; margin-bottom:10px;">${hasId ? 'IDENTITAS PESERTA' : 'KONFIRMASI UJIAN'}</div>
+      <h2 style="margin:0 0 6px; font-size:20px;">${esc(quiz.title)}</h2>${quiz.description ? `<p class="q-desc" style="margin-top:4px;">${esc(quiz.description)}</p>` : ''}${infoGuardHtml}
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;">`;
 
       (quiz.identitas || []).forEach((f, idx) => {
         const val = answers[f.entryId] || '';
-        html += `<div class="field-group">
-          <label class="field-label">${esc(f.title)}${f.required ? '<span class="req">*</span>' : ''}</label>`;
+        html += `<div class="field-group"><label class="field-label">${esc(f.title)}${f.required ? '<span class="req">*</span>' : ''}</label>`;
         if (f.type === 'LIST' || f.type === 'MULTIPLE_CHOICE') {
-          html += `<button type="button" id="idTrig_${idx}" class="match-trigger select-style ${val ? 'filled' : ''}" onclick="openSelectSheet('id', ${idx})">
-            <span id="idTrigTxt_${idx}">${val ? esc(val) : '-- Pilih ' + esc(f.title) + ' --'}</span>
-            <span id="idTrigBadge_${idx}" class="match-trigger-badge">${val ? 'Ubah ▾' : 'Pilih ▾'}</span>
-          </button>`;
+          html += `<button type="button" id="idTrig_${idx}" class="match-trigger select-style ${val ? 'filled' : ''}" onclick="openSelectSheet('id', ${idx})"><span id="idTrigTxt_${idx}">${val ? esc(val) : '-- Pilih ' + esc(f.title) + ' --'}</span><span id="idTrigBadge_${idx}" class="match-trigger-badge">${val ? 'Ubah ▾' : 'Pilih ▾'}</span></button>`;
+        } else if (isNameField(f)) {
+          html += `<input type="text" class="name-upper-input" autocapitalize="characters" value="${escPlain(String(val).toUpperCase())}" placeholder="Masukkan ${escPlain(f.title)}..." oninput="setIdentityName(${idx}, this)" onblur="finalizeIdentityName(${idx}, this)">`;
         } else {
           html += `<input type="text" value="${escPlain(val)}" placeholder="Masukkan ${escPlain(f.title)}..." oninput="setIdentity(${idx}, this.value, false)" onblur="saveSession(true)">`;
         }
@@ -1791,224 +1139,99 @@
       });
 
       if (quiz.entryTokenHash) {
-        if (entryUnlocked) {
-          html += `<div class="token-verified">✓ Token masuk sudah terverifikasi.</div>`;
-        } else {
-          html += `<div class="token-box">
-            <label class="field-label" style="color:var(--primary-dark);">Token Masuk<span class="req">*</span></label>
-            <div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">Masukkan token dari pengawas untuk mulai mengerjakan soal.</div>
-            <input type="text" id="entryTokenInput" class="token-input" placeholder="Ketik Token Masuk" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') finishIdentity()">
-          </div>`;
-        }
+        html += entryUnlocked
+          ? `<div class="token-verified">✓ Token masuk sudah terverifikasi.</div>`
+          : `<div class="token-box"><label class="field-label" style="color:var(--primary-dark);">Token Masuk<span class="req">*</span></label><div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">Masukkan token dari pengawas untuk mulai mengerjakan soal.</div><input type="text" id="entryTokenInput" class="token-input" placeholder="Ketik Token Masuk" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') finishIdentity()"></div>`;
       }
-
-      const btnStartLabel = examActive ? 'Lanjut Kembali ke Soal →' : 'Mulai Mengerjakan Soal →';
-      html += `<button type="button" class="btn btn-primary" style="width:100%; padding:14px; font-size:15px; margin-top:8px;" onclick="finishIdentity()">${btnStartLabel}</button></div>`;
-      app.innerHTML = html;
-      window.scrollTo(0, 0);
-      return;
+      html += `<button type="button" id="btnStartExam" class="btn btn-primary" style="width:100%; padding:14px; font-size:15px; margin-top:8px;" onclick="finishIdentity()">${examActive ? 'Lanjut Kembali ke Soal →' : 'Mulai Mengerjakan Soal →'}</button></div>`;
+      app.innerHTML = html; window.scrollTo(0, 0); return;
     }
 
-    btnList.style.display = 'inline-flex';
-    footer.style.display = 'block';
-    const q = orderedSoal[step];
-    const total = orderedSoal.length;
-    document.getElementById('hdrSub').textContent = `SOAL ${step + 1} DARI ${total}`;
-    fitHeaderTitle();
+    btnList.style.display = 'inline-flex'; footer.style.display = 'block';
+    const q = orderedSoal[step], total = orderedSoal.length;
+    document.getElementById('hdrSub').textContent = `SOAL ${step + 1} DARI ${total}`; fitHeaderTitle();
 
-    let html = `<div class="card">
-      <div class="card-top-bar">
-        <span class="badge-num">Nomor ${step + 1} / ${total}</span>
-        <span class="badge-type">${TYPE_LABELS[q.type] || 'Soal'}</span>
-      </div>
-      ${renderWacana(q)}
-      ${renderQuestionImages(q)}
-      <div class="q-title">${esc(q.title)}${q.required ? '<span class="req">*</span>' : ''}</div>
-      ${q.description ? `<div class="q-desc">${esc(q.description)}</div>` : ''}`;
+    let html = `<div class="card"><div class="card-top-bar"><span class="badge-num">Nomor ${step + 1} / ${total}</span><span class="badge-type">${TYPE_LABELS[q.type] || 'Soal'}</span></div>${renderWacana(q)}${renderQuestionImages(q)}<div class="q-title">${esc(q.title)}${q.required ? '<span class="req">*</span>' : ''}</div>${q.description ? `<div class="q-desc">${esc(q.description)}</div>` : ''}`;
 
-    if (q.type === 'MULTIPLE_CHOICE') {
-      const cur = answers[q.entryId] || '';
+    if (q.type === 'MULTIPLE_CHOICE' || q.type === 'CHECKBOX') {
+      const isCB = q.type === 'CHECKBOX';
+      const cur = isCB ? (Array.isArray(answers[q.entryId]) ? answers[q.entryId] : []) : (answers[q.entryId] || '');
       const cImgs = Array.isArray(q.choiceImages) ? q.choiceImages : [];
+      if (isCB) { const hs = getCBHintState(q); html += `<div id="cbHint" class="${hs.cls}"><span>${hs.ruleTxt}</span><strong id="cbCount">Terpilih: ${hs.count}</strong></div>`; }
       html += `<div id="qOptions">`;
       q.choices.forEach((c, i) => {
-        const sel = cur === c ? 'selected' : '';
-        const optImg = cImgs[i] || '';
-        html += `<div class="opt-item ${sel}" data-idx="${i}" onclick="pickMC(${step}, ${i})">
-          <div class="opt-marker">${HURUF[i] || (i+1)}</div>
-          <div class="opt-body">
-            <div class="opt-text">${esc(c)}</div>
-            ${optImg ? `<div class="opt-img-wrap">
-              <img class="opt-img" loading="lazy" decoding="async" src="${escPlain(optImg)}" alt="Gambar Opsi">
-              <button type="button" class="opt-zoom-btn" onclick="event.stopPropagation(); openZoom('${escPlain(optImg)}')">Perbesar Gambar</button>
-            </div>` : ''}
-          </div>
-        </div>`;
-      });
-      html += `</div>`;
-    } else if (q.type === 'CHECKBOX') {
-      const cur = Array.isArray(answers[q.entryId]) ? answers[q.entryId] : [];
-      const cImgs = Array.isArray(q.choiceImages) ? q.choiceImages : [];
-      const hState = getCBHintState(q);
-      html += `<div id="cbHint" class="${hState.cls}">
-        <span>${hState.ruleTxt}</span>
-        <strong id="cbCount">Terpilih: ${hState.count}</strong>
-      </div><div id="qOptions">`;
-      q.choices.forEach((c, i) => {
-        const sel = cur.includes(c) ? 'selected' : '';
-        const optImg = cImgs[i] || '';
-        html += `<div class="opt-item ${sel}" data-idx="${i}" onclick="pickCB(${step}, ${i})">
-          <div class="opt-marker">${sel ? '✓' : ''}</div>
-          <div class="opt-body">
-            <div class="opt-text">${esc(c)}</div>
-            ${optImg ? `<div class="opt-img-wrap">
-              <img class="opt-img" loading="lazy" decoding="async" src="${escPlain(optImg)}" alt="Gambar Opsi">
-              <button type="button" class="opt-zoom-btn" onclick="event.stopPropagation(); openZoom('${escPlain(optImg)}')">Perbesar Gambar</button>
-            </div>` : ''}
-          </div>
-        </div>`;
+        const sel = isCB ? cur.includes(c) : cur === c, optImg = cImgs[i] || '';
+        html += `<div class="opt-item ${sel ? 'selected' : ''}" data-idx="${i}" onclick="${isCB ? 'pickCB' : 'pickMC'}(${step}, ${i})"><div class="opt-marker">${isCB ? (sel ? '✓' : '') : (HURUF[i] || (i + 1))}</div><div class="opt-body"><div class="opt-text">${esc(c)}</div>${optImg ? `<div class="opt-img-wrap"><img class="opt-img" loading="lazy" decoding="async" src="${escPlain(optImg)}" alt="Gambar Opsi"><button type="button" class="opt-zoom-btn" onclick="event.stopPropagation(); openZoom('${escPlain(optImg)}')">Perbesar Gambar</button></div>` : ''}</div></div>`;
       });
       html += `</div>`;
     } else if (q.type === 'LIST') {
       const cur = answers[q.entryId] || '';
-      html += `<button type="button" id="listTrig" class="match-trigger select-style ${cur ? 'filled' : ''}" onclick="openSelectSheet('q', ${step})">
-        <span id="listTrigTxt">${cur ? esc(cur) : '-- Pilih Jawaban --'}</span>
-        <span id="listTrigBadge" class="match-trigger-badge">${cur ? 'Ubah ▾' : 'Pilih ▾'}</span>
-      </button>`;
+      html += `<button type="button" id="listTrig" class="match-trigger select-style ${cur ? 'filled' : ''}" onclick="openSelectSheet('q', ${step})"><span id="listTrigTxt">${cur ? esc(cur) : '-- Pilih Jawaban --'}</span><span id="listTrigBadge" class="match-trigger-badge">${cur ? 'Ubah ▾' : 'Pilih ▾'}</span></button>`;
     } else if (q.type === 'TEXT') {
-      const cur = answers[q.entryId] || '';
-      html += `<input type="text" value="${escPlain(cur)}" placeholder="Ketik jawaban singkat Anda..." oninput="pickText(${step}, this.value, false)" onblur="saveSession(true)">`;
+      html += `<input type="text" value="${escPlain(answers[q.entryId] || '')}" placeholder="Ketik jawaban singkat Anda..." oninput="pickText(${step}, this.value, false)" onblur="saveSession(true)">`;
     } else if (q.type === 'PARAGRAPH_TEXT') {
-      const cur = answers[q.entryId] || '';
-      html += `<textarea rows="5" placeholder="Ketik jawaban uraian Anda..." oninput="pickText(${step}, this.value, false)" onblur="saveSession(true)">${escPlain(cur)}</textarea>`;
-    } else if (q.type === 'GRID') {
-      const inlineMode = isInlineGrid(q);
-      const hint = getGridHintState(q);
-      const { onePerCol, dupCols, colOwner } = getGridConflictInfo(q);
+      html += `<textarea rows="5" placeholder="Ketik jawaban uraian Anda..." oninput="pickText(${step}, this.value, false)" onblur="saveSession(true)">${escPlain(answers[q.entryId] || '')}</textarea>`;
+    } else if (q.type === 'GRID' || q.type === 'CHECKBOX_GRID') {
+      const isCBG = q.type === 'CHECKBOX_GRID', inlineMode = !isCBG && isInlineGrid(q);
+      const hint = getGridHintState(q), { onePerCol, dupCols, colOwner } = getGridConflictInfo(q);
       html += `<div id="gridHint" class="${hint.cls}"><span>${hint.html}</span></div>`;
-
       q.rows.forEach((r, ri) => {
-        const cur = answers[r.entryId] || '';
-        const isConflict = cur && dupCols.has(cur);
-        const cardCls = `grid-card${cur ? ' answered' : ''}${isConflict ? ' conflict' : ''}`;
-        html += `<div id="gridCard_${ri}" class="${cardCls}">
-          <div class="grid-row-head">
-            <div class="grid-row-num">${ri + 1}</div>
-            <div class="grid-row-label">${esc(r.label)}</div>
-          </div>`;
-
-        if (inlineMode) {
-          html += `<div class="inline-pills">
-            ${q.columns.map((col, ci) => {
-              const isSel = cur === col;
-              const isLocked = onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri;
-              return `<div class="inline-pill ${isSel ? 'selected' : ''} ${isLocked ? 'locked' : ''}" data-ci="${ci}" onclick="pickGridOption(${step}, ${ri}, ${ci}, true)">${esc(col)}</div>`;
-            }).join('')}
-          </div>`;
+        const cur = isCBG ? (Array.isArray(answers[r.entryId]) ? answers[r.entryId] : []) : (answers[r.entryId] || '');
+        const hasVal = isCBG ? cur.length > 0 : Boolean(cur);
+        const isConflict = isCBG ? cur.some(v => dupCols.has(v)) : Boolean(cur && dupCols.has(cur));
+        html += `<div id="gridCard_${ri}" class="grid-card${hasVal ? ' answered' : ''}${isConflict ? ' conflict' : ''}"><div class="grid-row-head"><div class="grid-row-num">${ri + 1}</div><div class="grid-row-label">${esc(r.label)}</div></div>`;
+        if (isCBG) {
+          html += `<div class="cb-grid-opts">${q.columns.map((col, ci) => {
+            const isSel = cur.includes(col), isLocked = onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri;
+            return `<div class="cb-pill ${isSel ? 'selected' : ''} ${isLocked ? 'locked' : ''}" data-ci="${ci}" onclick="toggleCBGrid(${step}, ${ri}, ${ci})"><span class="cb-tick">✓</span><span>${esc(col)}</span></div>`;
+          }).join('')}</div>`;
+        } else if (inlineMode) {
+          html += `<div class="inline-pills">${q.columns.map((col, ci) => {
+            const isSel = cur === col, isLocked = onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri;
+            return `<div class="inline-pill ${isSel ? 'selected' : ''} ${isLocked ? 'locked' : ''}" data-ci="${ci}" onclick="pickGridOption(${step}, ${ri}, ${ci}, true)">${esc(col)}</div>`;
+          }).join('')}</div>`;
         } else {
           const colIdx = cur ? q.columns.indexOf(cur) : -1;
-          const badgeTxt = colIdx >= 0 ? `Opsi ${HURUF[colIdx] || (colIdx + 1)}` : 'Pilih ▾';
-          html += `<button type="button" id="gridTrig_${ri}" class="match-trigger ${cur ? 'filled' : ''}" onclick="openGridSheet(${step}, ${ri})">
-            <span id="gridTrigTxt_${ri}">${cur ? esc(cur) : 'Pilih pasangan jawaban...'}</span>
-            <span id="gridTrigBadge_${ri}" class="match-trigger-badge">${badgeTxt}</span>
-          </button>`;
+          html += `<button type="button" id="gridTrig_${ri}" class="match-trigger ${cur ? 'filled' : ''}" onclick="openGridSheet(${step}, ${ri})"><span id="gridTrigTxt_${ri}">${cur ? esc(cur) : 'Pilih pasangan jawaban...'}</span><span id="gridTrigBadge_${ri}" class="match-trigger-badge">${colIdx >= 0 ? `Opsi ${HURUF[colIdx] || (colIdx + 1)}` : 'Pilih ▾'}</span></button>`;
         }
         html += `</div>`;
       });
-    } else if (q.type === 'CHECKBOX_GRID') {
-      const hint = getGridHintState(q);
-      const { onePerCol, dupCols, colOwner } = getGridConflictInfo(q);
-      html += `<div id="gridHint" class="${hint.cls}"><span>${hint.html}</span></div>`;
-
-      q.rows.forEach((r, ri) => {
-        const curArr = Array.isArray(answers[r.entryId]) ? answers[r.entryId] : [];
-        const isConflict = curArr.some(v => dupCols.has(v));
-        const cardCls = `grid-card${curArr.length ? ' answered' : ''}${isConflict ? ' conflict' : ''}`;
-        html += `<div id="gridCard_${ri}" class="${cardCls}">
-          <div class="grid-row-head">
-            <div class="grid-row-num">${ri + 1}</div>
-            <div class="grid-row-label">${esc(r.label)}</div>
-          </div>
-          <div class="cb-grid-opts">
-            ${q.columns.map((col, ci) => {
-              const isSel = curArr.includes(col);
-              const isLocked = onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri;
-              return `<div class="cb-pill ${isSel ? 'selected' : ''} ${isLocked ? 'locked' : ''}" data-ci="${ci}" onclick="toggleCBGrid(${step}, ${ri}, ${ci})"><span class="cb-tick">✓</span><span>${esc(col)}</span></div>`;
-            }).join('')}
-          </div>
-        </div>`;
-      });
     }
-
     html += `</div>`;
     app.innerHTML = html;
 
-    const isRagu = !!ragu[step];
-    const isLast = step === total - 1;
-    footerInner.innerHTML = `
-      <button type="button" class="btn btn-outline" onclick="prevStep()" ${step === 0 && !(quiz.identitas && quiz.identitas.length) ? 'disabled' : ''}>← Kembali</button>
-      <button type="button" id="btnRagu" class="btn btn-warning ${isRagu ? 'active' : ''}" onclick="toggleRagu()">⚑ Ragu</button>
-      ${isLast
-        ? `<button type="button" class="btn btn-success" onclick="confirmSubmit()">Selesai ✓</button>`
-        : `<button type="button" class="btn btn-primary" onclick="nextStep()">Lanjut →</button>`
-      }`;
+    const isRagu = !!ragu[step], isLast = step === total - 1;
+    footerInner.innerHTML = `<button type="button" class="btn btn-outline" onclick="prevStep()" ${step === 0 && !(quiz.identitas && quiz.identitas.length) ? 'disabled' : ''}>← Kembali</button><button type="button" id="btnRagu" class="btn btn-warning ${isRagu ? 'active' : ''}" onclick="toggleRagu()">⚑ Ragu</button>${isLast ? `<button type="button" class="btn btn-success" onclick="confirmSubmit()">Selesai ✓</button>` : `<button type="button" class="btn btn-primary" onclick="nextStep()">Lanjut →</button>`}`;
     window.scrollTo(0, 0);
   }
 
-  /* Update DOM terarah */
+  /* === INTERAKSI OPSI, SHEET & IDENTITAS === */
   function updateMCUI(q) {
     const cur = answers[q.entryId] || '';
-    const opts = document.querySelectorAll('#qOptions .opt-item');
-    opts.forEach((el, i) => el.classList.toggle('selected', cur === q.choices[i]));
+    document.querySelectorAll('#qOptions .opt-item').forEach((el, i) => el.classList.toggle('selected', cur === q.choices[i]));
   }
-
   function updateCBUI(q) {
     const cur = Array.isArray(answers[q.entryId]) ? answers[q.entryId] : [];
-    const opts = document.querySelectorAll('#qOptions .opt-item');
-    opts.forEach((el, i) => {
-      const sel = cur.includes(q.choices[i]);
-      el.classList.toggle('selected', sel);
-      const marker = el.querySelector('.opt-marker');
-      if (marker) marker.textContent = sel ? '✓' : '';
+    document.querySelectorAll('#qOptions .opt-item').forEach((el, i) => {
+      const sel = cur.includes(q.choices[i]); el.classList.toggle('selected', sel);
+      const m = el.querySelector('.opt-marker'); if (m) m.textContent = sel ? '✓' : '';
     });
-    const hState = getCBHintState(q);
-    const hintEl = document.getElementById('cbHint');
-    const countEl = document.getElementById('cbCount');
-    if (hintEl) hintEl.className = hState.cls;
-    if (countEl) countEl.textContent = 'Terpilih: ' + hState.count;
+    const hs = getCBHintState(q), hEl = document.getElementById('cbHint'), cEl = document.getElementById('cbCount');
+    if (hEl) hEl.className = hs.cls; if (cEl) cEl.textContent = 'Terpilih: ' + hs.count;
   }
-
   function updateGridUI(q) {
-    const inlineMode = isInlineGrid(q);
-    const hint = getGridHintState(q);
-    const { onePerCol, dupCols, colOwner } = getGridConflictInfo(q);
-
-    const hintEl = document.getElementById('gridHint');
-    if (hintEl) {
-      hintEl.className = hint.cls;
-      hintEl.innerHTML = `<span>${hint.html}</span>`;
-    }
-
+    const inlineMode = isInlineGrid(q), hint = getGridHintState(q), { onePerCol, dupCols, colOwner } = getGridConflictInfo(q);
+    const hEl = document.getElementById('gridHint'); if (hEl) { hEl.className = hint.cls; hEl.innerHTML = `<span>${hint.html}</span>`; }
     q.rows.forEach((r, ri) => {
-      const cur = answers[r.entryId] || '';
-      const isConflict = Boolean(cur && dupCols.has(cur));
-      const card = document.getElementById('gridCard_' + ri);
-      if (!card) return;
-      card.classList.toggle('answered', Boolean(cur));
-      card.classList.toggle('conflict', isConflict);
-
+      const cur = answers[r.entryId] || '', card = document.getElementById('gridCard_' + ri); if (!card) return;
+      card.classList.toggle('answered', Boolean(cur)); card.classList.toggle('conflict', Boolean(cur && dupCols.has(cur)));
       if (inlineMode) {
-        const pills = card.querySelectorAll('.inline-pill');
-        pills.forEach((p, ci) => {
-          const col = q.columns[ci];
-          const isSel = cur === col;
-          const isLocked = onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri;
-          p.classList.toggle('selected', isSel);
-          p.classList.toggle('locked', isLocked);
+        card.querySelectorAll('.inline-pill').forEach((p, ci) => {
+          const col = q.columns[ci], isSel = cur === col;
+          p.classList.toggle('selected', isSel); p.classList.toggle('locked', onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri);
         });
       } else {
-        const trig = document.getElementById('gridTrig_' + ri);
-        const txt = document.getElementById('gridTrigTxt_' + ri);
-        const badge = document.getElementById('gridTrigBadge_' + ri);
+        const trig = document.getElementById('gridTrig_' + ri), txt = document.getElementById('gridTrigTxt_' + ri), badge = document.getElementById('gridTrigBadge_' + ri);
         const colIdx = cur ? q.columns.indexOf(cur) : -1;
         if (trig) trig.classList.toggle('filled', Boolean(cur));
         if (txt) txt.innerHTML = cur ? esc(cur) : 'Pilih pasangan jawaban...';
@@ -2016,463 +1239,228 @@
       }
     });
   }
-
   function updateCBGridUI(q) {
-    const hint = getGridHintState(q);
-    const { onePerCol, dupCols, colOwner } = getGridConflictInfo(q);
-
-    const hintEl = document.getElementById('gridHint');
-    if (hintEl) {
-      hintEl.className = hint.cls;
-      hintEl.innerHTML = `<span>${hint.html}</span>`;
-    }
-
+    const hint = getGridHintState(q), { onePerCol, dupCols, colOwner } = getGridConflictInfo(q);
+    const hEl = document.getElementById('gridHint'); if (hEl) { hEl.className = hint.cls; hEl.innerHTML = `<span>${hint.html}</span>`; }
     q.rows.forEach((r, ri) => {
-      const curArr = Array.isArray(answers[r.entryId]) ? answers[r.entryId] : [];
-      const isConflict = curArr.some(v => dupCols.has(v));
-      const card = document.getElementById('gridCard_' + ri);
-      if (!card) return;
-      card.classList.toggle('answered', curArr.length > 0);
-      card.classList.toggle('conflict', isConflict);
-
-      const pills = card.querySelectorAll('.cb-pill');
-      pills.forEach((p, ci) => {
-        const col = q.columns[ci];
-        const isSel = curArr.includes(col);
-        const isLocked = onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri;
-        p.classList.toggle('selected', isSel);
-        p.classList.toggle('locked', isLocked);
+      const curArr = Array.isArray(answers[r.entryId]) ? answers[r.entryId] : [], card = document.getElementById('gridCard_' + ri); if (!card) return;
+      card.classList.toggle('answered', curArr.length > 0); card.classList.toggle('conflict', curArr.some(v => dupCols.has(v)));
+      card.querySelectorAll('.cb-pill').forEach((p, ci) => {
+        const col = q.columns[ci], isSel = curArr.includes(col);
+        p.classList.toggle('selected', isSel); p.classList.toggle('locked', onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri);
       });
     });
   }
-
-  /* Bottom Sheet Pengganti Dropdown Native */
   function openSelectSheet(mode, idx) {
     dismissActiveInput();
-    const item = mode === 'id' ? quiz.identitas[idx] : orderedSoal[idx];
-    const cur = answers[item.entryId] || '';
-    const choices = item.choices || [];
-    const titleStr = String(item.title || '').trim();
-
-    const titleEl = document.getElementById('sheetTitle');
-    const ctxEl = document.getElementById('sheetContext');
-
-    if (mode === 'id' && titleStr && titleStr.length <= 28) {
-      titleEl.textContent = 'Pilih ' + titleStr;
-      ctxEl.style.display = 'none';
-    } else {
-      titleEl.textContent = 'Pilih Jawaban';
-      ctxEl.style.display = 'block';
-      ctxEl.innerHTML = esc(titleStr);
-    }
-
-    const optsHtml = choices.map((c, ci) => {
-      const sel = cur === c;
-      return `<div class="sheet-opt ${sel ? 'selected' : ''}" onclick="pickSelectOption('${mode}', ${idx}, ${ci}); closeGridSheet();">
-        <div class="sheet-opt-key">${sel ? '✓' : (ci + 1)}</div>
-        <div class="sheet-opt-body"><div>${esc(c)}</div></div>
-      </div>`;
-    }).join('');
-
-    const optContainer = document.getElementById('sheetOptions');
-    optContainer.innerHTML = optsHtml;
-    optContainer.scrollTop = 0;
-    document.getElementById('gridSheet').classList.add('open');
-    syncModalBodyLock();
+    const item = mode === 'id' ? quiz.identitas[idx] : orderedSoal[idx], cur = answers[item.entryId] || '', titleStr = String(item.title || '').trim();
+    const tEl = document.getElementById('sheetTitle'), cEl = document.getElementById('sheetContext');
+    if (mode === 'id' && titleStr && titleStr.length <= 28) { tEl.textContent = 'Pilih ' + titleStr; cEl.style.display = 'none'; }
+    else { tEl.textContent = 'Pilih Jawaban'; cEl.style.display = 'block'; cEl.innerHTML = esc(titleStr); }
+    const optC = document.getElementById('sheetOptions');
+    optC.innerHTML = (item.choices || []).map((c, ci) => `<div class="sheet-opt ${cur === c ? 'selected' : ''}" onclick="pickSelectOption('${mode}', ${idx}, ${ci}); closeGridSheet();"><div class="sheet-opt-key">${cur === c ? '✓' : (ci + 1)}</div><div class="sheet-opt-body"><div>${esc(c)}</div></div></div>`).join('');
+    optC.scrollTop = 0; document.getElementById('gridSheet').classList.add('open'); syncModalBodyLock();
   }
-
   function pickSelectOption(mode, idx, cIdx) {
     if (mode === 'id') {
-      const f = quiz.identitas[idx];
-      const val = (f.choices || [])[cIdx] || '';
-      answers[f.entryId] = val;
-      saveSession(true);
-
-      const trig = document.getElementById('idTrig_' + idx);
-      const txt = document.getElementById('idTrigTxt_' + idx);
-      const badge = document.getElementById('idTrigBadge_' + idx);
-      if (trig) trig.classList.toggle('filled', Boolean(val));
-      if (txt) txt.innerHTML = val ? esc(val) : '-- Pilih ' + esc(f.title) + ' --';
-      if (badge) badge.textContent = val ? 'Ubah ▾' : 'Pilih ▾';
+      const f = quiz.identitas[idx], val = (f.choices || [])[cIdx] || '';
+      answers[f.entryId] = val; saveSession(true);
+      const t = document.getElementById('idTrig_' + idx), tx = document.getElementById('idTrigTxt_' + idx), b = document.getElementById('idTrigBadge_' + idx);
+      if (t) t.classList.toggle('filled', Boolean(val));
+      if (tx) tx.innerHTML = val ? esc(val) : '-- Pilih ' + esc(f.title) + ' --';
+      if (b) b.textContent = val ? 'Ubah ▾' : 'Pilih ▾';
     } else {
-      const q = orderedSoal[idx];
-      const val = (q.choices || [])[cIdx] || '';
-      answers[q.entryId] = val;
-      updateProgressUI();
-      saveSession(true);
-
-      const trig = document.getElementById('listTrig');
-      const txt = document.getElementById('listTrigTxt');
-      const badge = document.getElementById('listTrigBadge');
-      if (trig) trig.classList.toggle('filled', Boolean(val));
-      if (txt) txt.innerHTML = val ? esc(val) : '-- Pilih Jawaban --';
-      if (badge) badge.textContent = val ? 'Ubah ▾' : 'Pilih ▾';
+      const q = orderedSoal[idx], val = (q.choices || [])[cIdx] || '';
+      answers[q.entryId] = val; updateProgressUI(); saveSession(true);
+      const t = document.getElementById('listTrig'), tx = document.getElementById('listTrigTxt'), b = document.getElementById('listTrigBadge');
+      if (t) t.classList.toggle('filled', Boolean(val));
+      if (tx) tx.innerHTML = val ? esc(val) : '-- Pilih Jawaban --';
+      if (b) b.textContent = val ? 'Ubah ▾' : 'Pilih ▾';
     }
   }
-
-  /* Bottom Sheet Menjodohkan */
   function openGridSheet(qIdx, rIdx) {
     dismissActiveInput();
-    const q = orderedSoal[qIdx];
-    const row = q.rows[rIdx];
-    const cur = answers[row.entryId] || '';
-    const onePerCol = Boolean(q.validation && q.validation.onePerCol);
-
-    const usedByRow = {};
-    q.rows.forEach((otherRow, idx) => {
-      if (idx !== rIdx && answers[otherRow.entryId]) {
-        usedByRow[answers[otherRow.entryId]] = idx + 1;
-      }
-    });
-
+    const q = orderedSoal[qIdx], row = q.rows[rIdx], cur = answers[row.entryId] || '', onePerCol = Boolean(q.validation && q.validation.onePerCol);
+    const usedByRow = {}; q.rows.forEach((or, i) => { if (i !== rIdx && answers[or.entryId]) usedByRow[answers[or.entryId]] = i + 1; });
     document.getElementById('sheetTitle').textContent = 'Pilih Pasangan Jawaban';
-    const ctxEl = document.getElementById('sheetContext');
-    ctxEl.style.display = 'block';
-    ctxEl.innerHTML = `<span style="color:var(--muted); font-size:12px; display:block;">Pernyataan ${rIdx + 1}:</span>${esc(row.label)}`;
-
-    let optsHtml = q.columns.map((col, ci) => {
-      const sel = cur === col;
-      const usedRowNum = usedByRow[col];
-      const locked = onePerCol && !sel && usedRowNum;
-      return `<div class="sheet-opt ${sel ? 'selected' : ''} ${locked ? 'locked' : ''}" onclick="if(pickGridOption(${qIdx}, ${rIdx}, ${ci}, false)) closeGridSheet();">
-        <div class="sheet-opt-key">${sel ? '✓' : (HURUF[ci] || (ci + 1))}</div>
-        <div class="sheet-opt-body">
-          <div>${esc(col)}</div>
-          ${usedRowNum && !sel
-            ? `<span class="used-tag ${onePerCol ? 'strict' : ''}">${onePerCol ? 'Sudah dipakai baris ' + usedRowNum : 'Dipilih di baris ' + usedRowNum}</span>`
-            : ''}
-        </div>
-      </div>`;
+    const cEl = document.getElementById('sheetContext'); cEl.style.display = 'block';
+    cEl.innerHTML = `<span style="color:var(--muted); font-size:12px; display:block;">Pernyataan ${rIdx + 1}:</span>${esc(row.label)}`;
+    let html = q.columns.map((col, ci) => {
+      const sel = cur === col, urn = usedByRow[col], locked = onePerCol && !sel && urn;
+      return `<div class="sheet-opt ${sel ? 'selected' : ''} ${locked ? 'locked' : ''}" onclick="if(pickGridOption(${qIdx}, ${rIdx}, ${ci}, false)) closeGridSheet();"><div class="sheet-opt-key">${sel ? '✓' : (HURUF[ci] || (ci + 1))}</div><div class="sheet-opt-body"><div>${esc(col)}</div>${urn && !sel ? `<span class="used-tag ${onePerCol ? 'strict' : ''}">${onePerCol ? 'Sudah dipakai baris ' + urn : 'Dipilih di baris ' + urn}</span>` : ''}</div></div>`;
     }).join('');
-
-    if (cur) {
-      optsHtml += `<button type="button" class="btn btn-outline" style="width:100%; margin-top:6px; color:var(--danger); border-color:#fecaca;" onclick="clearGridOption(${qIdx}, ${rIdx}); closeGridSheet();">Kosongkan Baris Ini</button>`;
-    }
-
-    const optContainer = document.getElementById('sheetOptions');
-    optContainer.innerHTML = optsHtml;
-    optContainer.scrollTop = 0;
-    document.getElementById('gridSheet').classList.add('open');
-    syncModalBodyLock();
+    if (cur) html += `<button type="button" class="btn btn-outline" style="width:100%; margin-top:6px; color:var(--danger); border-color:#fecaca;" onclick="clearGridOption(${qIdx}, ${rIdx}); closeGridSheet();">Kosongkan Baris Ini</button>`;
+    const optC = document.getElementById('sheetOptions'); optC.innerHTML = html; optC.scrollTop = 0;
+    document.getElementById('gridSheet').classList.add('open'); syncModalBodyLock();
   }
-
-  function closeGridSheet() {
-    document.getElementById('gridSheet').classList.remove('open');
-    syncModalBodyLock();
-  }
-
+  function closeGridSheet() { document.getElementById('gridSheet').classList.remove('open'); syncModalBodyLock(); }
   function pickGridOption(qIdx, rIdx, cIdx, allowToggleOff = false) {
-    const q = orderedSoal[qIdx];
-    const row = q.rows[rIdx];
-    const colVal = q.columns[cIdx];
-
-    if (allowToggleOff && answers[row.entryId] === colVal) {
-      delete answers[row.entryId];
-      updateGridUI(q);
-      updateProgressUI();
-      saveSession(true);
-      return true;
-    }
-
+    const q = orderedSoal[qIdx], row = q.rows[rIdx], colVal = q.columns[cIdx];
+    if (allowToggleOff && answers[row.entryId] === colVal) { delete answers[row.entryId]; updateGridUI(q); updateProgressUI(); saveSession(true); return true; }
     if (q.validation && q.validation.onePerCol) {
-      for (let i = 0; i < q.rows.length; i++) {
-        if (i !== rIdx && answers[q.rows[i].entryId] === colVal) {
-          showNotif(`Kolom ini sudah dipakai di baris ${i + 1}.`);
-          return false;
-        }
-      }
+      for (let i = 0; i < q.rows.length; i++) if (i !== rIdx && answers[q.rows[i].entryId] === colVal) { showNotif(`Kolom ini sudah dipakai di baris ${i + 1}.`); return false; }
     }
-
-    answers[row.entryId] = colVal;
-    updateGridUI(q);
-    updateProgressUI();
-    saveSession(true);
-    return true;
+    answers[row.entryId] = colVal; updateGridUI(q); updateProgressUI(); saveSession(true); return true;
   }
-
-  function clearGridOption(qIdx, rIdx) {
-    const q = orderedSoal[qIdx];
-    delete answers[q.rows[rIdx].entryId];
-    updateGridUI(q);
-    updateProgressUI();
-    saveSession(true);
+  function clearGridOption(qIdx, rIdx) { const q = orderedSoal[qIdx]; delete answers[q.rows[rIdx].entryId]; updateGridUI(q); updateProgressUI(); saveSession(true); }
+  function setIdentity(idx, val, immediate) { answers[quiz.identitas[idx].entryId] = val; saveSession(immediate); }
+  function setIdentityName(idx, el) {
+    const s = el.selectionStart, e = el.selectionEnd, u = el.value.toUpperCase();
+    if (el.value !== u) { el.value = u; try { if (typeof s === 'number' && typeof e === 'number') el.setSelectionRange(s, e); } catch (err) {} }
+    answers[quiz.identitas[idx].entryId] = u; saveSession(false);
   }
-
-  function setIdentity(idx, val, immediate) {
-    answers[quiz.identitas[idx].entryId] = val;
-    saveSession(immediate);
+  function finalizeIdentityName(idx, el) {
+    const c = el.value.toUpperCase().replace(/\s+/g, ' ').trim();
+    el.value = c; answers[quiz.identitas[idx].entryId] = c; saveSession(true);
   }
 
   async function finishIdentity() {
+    if (isCheckingStart) return;
     for (const f of (quiz.identitas || [])) {
-      const val = String(answers[f.entryId] || '').trim();
-      if (f.required && !val) {
-        showNotif(`Isi ${f.title} terlebih dahulu.`);
-        return;
-      }
+      const isManualName = isNameField(f) && f.type !== 'LIST' && f.type !== 'MULTIPLE_CHOICE';
+      let val = String(answers[f.entryId] || '').replace(/\s+/g, ' ').trim();
+      if (isManualName && val) { val = val.toUpperCase(); answers[f.entryId] = val; }
+      if (f.required && !val) { showNotif(`Isi ${f.title} terlebih dahulu.`); return; }
+      if (isManualName && val && isCommonSinglePrefixName(val)) { showNotif('Tulis nama lengkap agar tidak tertukar dengan teman sekelas.'); return; }
       if (f.tokenHash && val) {
-        const matched = isMasterToken(val, MASTER_ENTRY_CODES)
-          ? val
-          : await matchTokenHash(val, f.tokenHash);
-        if (matched === null) {
-          showNotif('Token salah.');
-          return;
-        }
+        const matched = isMasterToken(val, MASTER_ENTRY_CODES) ? val : await matchTokenHash(val, f.tokenHash);
+        if (matched === null) { showNotif('Token salah.'); return; }
         answers[f.entryId] = matched;
       }
     }
-
     if (quiz.entryTokenHash && !entryUnlocked) {
-      const inp = document.getElementById('entryTokenInput');
-      const tokenVal = inp ? inp.value.trim() : '';
-      if (!tokenVal) {
-        showNotif('Isi Token Masuk terlebih dahulu.');
-        return;
-      }
-      const matched = isMasterToken(tokenVal, MASTER_ENTRY_CODES)
-        ? tokenVal
-        : await matchTokenHash(tokenVal, quiz.entryTokenHash);
-      if (matched === null) {
-        showNotif('Token masuk salah.');
-        return;
-      }
+      const inp = document.getElementById('entryTokenInput'), tokenVal = inp ? inp.value.trim() : '';
+      if (!tokenVal) { showNotif('Isi Token Masuk terlebih dahulu.'); return; }
+      const matched = isMasterToken(tokenVal, MASTER_ENTRY_CODES) ? tokenVal : await matchTokenHash(tokenVal, quiz.entryTokenHash);
+      if (matched === null) { showNotif('Token masuk salah.'); return; }
       entryUnlocked = true;
     }
 
-    examActive = true;
-    if (!examStartedAt) examStartedAt = Date.now();
-    if (isGuardEnabled()) {
-      await requestExamFullscreen();
-      setTimeout(checkSplitScreen, 1300);
-    }
-    step = 0;
-    saveSession(true);
-    render();
-  }
-
-  function pickMC(qIdx, cIdx) {
-    const q = orderedSoal[qIdx];
-    answers[q.entryId] = q.choices[cIdx];
-    updateMCUI(q);
-    updateProgressUI();
-    saveSession(true);
-  }
-
-  function pickCB(qIdx, cIdx) {
-    const q = orderedSoal[qIdx];
-    const val = q.choices[cIdx];
-    let arr = Array.isArray(answers[q.entryId]) ? [...answers[q.entryId]] : [];
-    if (arr.includes(val)) arr = arr.filter(x => x !== val);
-    else arr.push(val);
-    answers[q.entryId] = arr;
-    updateCBUI(q);
-    updateProgressUI();
-    saveSession(true);
-  }
-
-  function pickText(qIdx, val, immediate) {
-    answers[orderedSoal[qIdx].entryId] = val;
-    updateProgressUI();
-    saveSession(immediate);
-  }
-
-  function toggleCBGrid(qIdx, rIdx, cIdx) {
-    const q = orderedSoal[qIdx];
-    const row = q.rows[rIdx];
-    const colVal = q.columns[cIdx];
-    let arr = Array.isArray(answers[row.entryId]) ? [...answers[row.entryId]] : [];
-
-    if (!arr.includes(colVal) && q.validation && q.validation.onePerCol) {
-      for (let i = 0; i < q.rows.length; i++) {
-        if (i !== rIdx) {
-          const otherArr = Array.isArray(answers[q.rows[i].entryId]) ? answers[q.rows[i].entryId] : [];
-          if (otherArr.includes(colVal)) {
-            showNotif(`Kolom ini sudah dipakai di baris ${i + 1}.`);
-            return;
-          }
+    const studentMeta = getStudentIdentityFromAnswers();
+    if (!examActive && isGuardEnabled() && studentMeta) {
+      const btnStart = document.getElementById('btnStartExam'), origLabel = btnStart ? btnStart.textContent : 'Mulai Mengerjakan Soal →';
+      isCheckingStart = true;
+      if (btnStart) { btnStart.disabled = true; btnStart.textContent = 'Memeriksa data peserta...'; }
+      try {
+        const check = await checkRemoteParticipantBeforeStart(studentMeta);
+        if (check.blocked) {
+          totalViolations = Math.max(totalViolations, check.violations || 0);
+          resetCount = Math.max(resetCount, check.resets || 0);
+          violationLogs = mergeViolationLogs(violationLogs, check.violationLogs);
+          remoteLockKey = check.matchedKey || ''; remoteLockKelasKey = check.kelasKey || studentMeta.kelasKey;
+          remoteLockName = check.matchedName || studentMeta.nama;
+          lastViolationReason = check.lastReason || 'Terkunci dari sesi sebelumnya';
+          pendingPinReset = true; pendingFreeReset = false;
+          saveGuardState(); saveSession(true); showCheatModal(); return;
         }
+        if (check.carryViolations || check.carryResets) {
+          totalViolations = Math.max(totalViolations, check.carryViolations || 0);
+          resetCount = Math.max(resetCount, check.carryResets || 0);
+          violationLogs = mergeViolationLogs(violationLogs, check.carryLogs);
+          saveGuardState();
+        }
+      } finally {
+        isCheckingStart = false;
+        if (btnStart) { btnStart.disabled = false; btnStart.textContent = origLabel; }
       }
     }
 
-    if (arr.includes(colVal)) arr = arr.filter(x => x !== colVal);
-    else arr.push(colVal);
-    answers[row.entryId] = arr;
-    updateCBGridUI(q);
-    updateProgressUI();
-    saveSession(true);
+    activeStudentMeta = studentMeta || activeStudentMeta;
+    if (isGuardEnabled() && activeStudentMeta) syncRemoteStudentStatus(activeStudentMeta, 'ACTIVE');
+    examActive = true;
+    if (!examStartedAt) examStartedAt = Date.now();
+    if (isGuardEnabled()) { await requestExamFullscreen(); setTimeout(checkSplitScreen, 1300); }
+    step = 0; saveSession(true); render();
   }
 
-  function toggleRagu() {
-    ragu[step] = !ragu[step];
-    const btn = document.getElementById('btnRagu');
-    if (btn) btn.classList.toggle('active', !!ragu[step]);
-    saveSession(true);
+  function pickMC(qIdx, cIdx) { const q = orderedSoal[qIdx]; answers[q.entryId] = q.choices[cIdx]; updateMCUI(q); updateProgressUI(); saveSession(true); }
+  function pickCB(qIdx, cIdx) {
+    const q = orderedSoal[qIdx], val = q.choices[cIdx];
+    let arr = Array.isArray(answers[q.entryId]) ? [...answers[q.entryId]] : [];
+    arr = arr.includes(val) ? arr.filter(x => x !== val) : [...arr, val];
+    answers[q.entryId] = arr; updateCBUI(q); updateProgressUI(); saveSession(true);
   }
-
-  function prevStep() {
-    if (step > 0) {
-      step--;
-      saveSession(true);
-      render();
-    } else if (quiz.identitas && quiz.identitas.length) {
-      // Kembali ke halaman identitas tanpa mematikan pengawasan layar
-      step = -1;
-      saveSession(true);
-      render();
+  function pickText(qIdx, val, immediate) { answers[orderedSoal[qIdx].entryId] = val; updateProgressUI(); saveSession(immediate); }
+  function toggleCBGrid(qIdx, rIdx, cIdx) {
+    const q = orderedSoal[qIdx], row = q.rows[rIdx], colVal = q.columns[cIdx];
+    let arr = Array.isArray(answers[row.entryId]) ? [...answers[row.entryId]] : [];
+    if (!arr.includes(colVal) && q.validation && q.validation.onePerCol) {
+      for (let i = 0; i < q.rows.length; i++) {
+        if (i !== rIdx && Array.isArray(answers[q.rows[i].entryId]) && answers[q.rows[i].entryId].includes(colVal)) {
+          showNotif(`Kolom ini sudah dipakai di baris ${i + 1}.`); return;
+        }
+      }
     }
+    arr = arr.includes(colVal) ? arr.filter(x => x !== colVal) : [...arr, colVal];
+    answers[row.entryId] = arr; updateCBGridUI(q); updateProgressUI(); saveSession(true);
   }
-
+  function toggleRagu() { ragu[step] = !ragu[step]; const b = document.getElementById('btnRagu'); if (b) b.classList.toggle('active', !!ragu[step]); saveSession(true); }
+  function prevStep() { if (step > 0) { step--; saveSession(true); render(); } else if (quiz.identitas && quiz.identitas.length) { step = -1; saveSession(true); render(); } }
   function nextStep() {
-    const q = orderedSoal[step];
-    const ruleErr = getRuleValidationError(q, true);
-    if (ruleErr) {
-      showNotif(ruleErr);
-      return;
-    }
+    const err = getRuleValidationError(orderedSoal[step], true);
+    if (err) { showNotif(err); return; }
     if (step < orderedSoal.length - 1) { step++; saveSession(true); render(); }
   }
-
-  function jumpTo(idx) {
-    step = idx;
-    saveSession(true);
-    closeNavModal();
-    render();
-  }
+  function jumpTo(idx) { step = idx; saveSession(true); closeNavModal(); render(); }
 
   function openNavModal() {
     dismissActiveInput();
     let terjawab = 0, jumRagu = 0, belum = 0;
-    const grid = document.getElementById('numGrid');
-    grid.innerHTML = orderedSoal.map((q, i) => {
+    document.getElementById('numGrid').innerHTML = orderedSoal.map((q, i) => {
       let cls = 'num-btn';
       if (ragu[i]) { cls += ' ragu'; jumRagu++; }
       else if (isQuestionComplete(q)) { cls += ' answered'; terjawab++; }
-      else { belum++; }
+      else belum++;
       if (i === step) cls += ' current';
       return `<button type="button" class="${cls}" onclick="jumpTo(${i})">${i + 1}</button>`;
     }).join('');
-
-    document.getElementById('navStats').innerHTML = `
-      <div class="stat-box"><div class="stat-num" style="color:var(--success);">${terjawab}</div><div class="stat-lbl">Terjawab</div></div>
-      <div class="stat-box"><div class="stat-num" style="color:var(--warning);">${jumRagu}</div><div class="stat-lbl">Ragu-ragu</div></div>
-      <div class="stat-box"><div class="stat-num" style="color:var(--muted);">${belum}</div><div class="stat-lbl">Belum</div></div>
-    `;
-    document.getElementById('navModal').classList.add('open');
-    syncModalBodyLock();
+    document.getElementById('navStats').innerHTML = `<div class="stat-box"><div class="stat-num" style="color:var(--success);">${terjawab}</div><div class="stat-lbl">Terjawab</div></div><div class="stat-box"><div class="stat-num" style="color:var(--warning);">${jumRagu}</div><div class="stat-lbl">Ragu-ragu</div></div><div class="stat-box"><div class="stat-num" style="color:var(--muted);">${belum}</div><div class="stat-lbl">Belum</div></div>`;
+    document.getElementById('navModal').classList.add('open'); syncModalBodyLock();
   }
-  function closeNavModal() {
-    document.getElementById('navModal').classList.remove('open');
-    syncModalBodyLock();
-  }
+  function closeNavModal() { document.getElementById('navModal').classList.remove('open'); syncModalBodyLock(); }
 
   function confirmSubmit() {
     dismissActiveInput();
     let terjawab = 0;
     for (let i = 0; i < orderedSoal.length; i++) {
-      const q = orderedSoal[i];
-      const err = getQuestionValidationError(q);
-      if (err) {
-        step = i;
-        saveSession(true);
-        render();
-        showNotif(`Nomor ${i + 1}: ${err}`);
-        return;
-      }
-      if (isQuestionComplete(q)) terjawab++;
+      const err = getQuestionValidationError(orderedSoal[i]);
+      if (err) { step = i; saveSession(true); render(); showNotif(`Nomor ${i + 1}: ${err}`); return; }
+      if (isQuestionComplete(orderedSoal[i])) terjawab++;
     }
-
-    const btn = document.getElementById('btnConfirmSend');
-    btn.disabled = false;
-    btn.textContent = 'Kirim Jawaban ✓';
-
-    document.getElementById('submitSummary').textContent =
-      `Terjawab ${terjawab} dari ${orderedSoal.length} soal. Pastikan semua jawaban sudah dicek kembali sebelum dikirim.`;
-
-    const tokenContainer = document.getElementById('tokenContainer');
+    const btn = document.getElementById('btnConfirmSend'); btn.disabled = false; btn.textContent = 'Kirim Jawaban ✓';
+    document.getElementById('submitSummary').textContent = `Terjawab ${terjawab} dari ${orderedSoal.length} soal. Pastikan semua jawaban sudah dicek kembali sebelum dikirim.`;
+    const tc = document.getElementById('tokenContainer');
     if (quiz.exitTokenHash) {
-      if (exitUnlocked) {
-        tokenContainer.innerHTML = `
-          <div class="token-verified">✓ Token selesai sudah terverifikasi.</div>
-          <div id="tokenErr" class="err-msg" style="display:none;"></div>`;
-      } else {
-        tokenContainer.innerHTML = `
-          <div class="token-box">
-            <label class="field-label" style="color:var(--primary-dark);">Token Selesai<span class="req">*</span></label>
-            <div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">Masukkan token selesai dari pengawas untuk mengirim jawaban.</div>
-            <input type="text" id="examTokenInput" class="token-input" placeholder="Ketik Token Selesai" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') doSubmit()">
-            <div id="tokenErr" class="err-msg" style="display:none;"></div>
-          </div>`;
-      }
+      tc.innerHTML = exitUnlocked
+        ? `<div class="token-verified">✓ Token selesai sudah terverifikasi.</div><div id="tokenErr" class="err-msg" style="display:none;"></div>`
+        : `<div class="token-box"><label class="field-label" style="color:var(--primary-dark);">Token Selesai<span class="req">*</span></label><div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">Masukkan token selesai dari pengawas untuk mengirim jawaban.</div><input type="text" id="examTokenInput" class="token-input" placeholder="Ketik Token Selesai" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') doSubmit()"><div id="tokenErr" class="err-msg" style="display:none;"></div></div>`;
     } else if (quiz.tokenField) {
-      tokenContainer.innerHTML = `
-        <div class="token-box">
-          <label class="field-label" style="color:var(--primary-dark);">${esc(quiz.tokenField.title)}<span class="req">*</span></label>
-          <div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">${esc(quiz.tokenField.description)}</div>
-          <input type="text" id="examTokenInput" class="token-input" placeholder="Ketik Token" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') doSubmit()">
-          <div id="tokenErr" class="err-msg" style="display:none;"></div>
-        </div>`;
+      tc.innerHTML = `<div class="token-box"><label class="field-label" style="color:var(--primary-dark);">${esc(quiz.tokenField.title)}<span class="req">*</span></label><div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">${esc(quiz.tokenField.description)}</div><input type="text" id="examTokenInput" class="token-input" placeholder="Ketik Token" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') doSubmit()"><div id="tokenErr" class="err-msg" style="display:none;"></div></div>`;
     } else {
-      tokenContainer.innerHTML = `<div id="tokenErr" class="err-msg" style="display:none;"></div>`;
+      tc.innerHTML = `<div id="tokenErr" class="err-msg" style="display:none;"></div>`;
     }
-
-    document.getElementById('submitModal').classList.add('open');
-    syncModalBodyLock();
+    document.getElementById('submitModal').classList.add('open'); syncModalBodyLock();
   }
-  function closeSubmitModal() {
-    if (isSubmitting) return;
-    document.getElementById('submitModal').classList.remove('open');
-    syncModalBodyLock();
-  }
+  function closeSubmitModal() { if (isSubmitting) return; document.getElementById('submitModal').classList.remove('open'); syncModalBodyLock(); }
 
   async function doSubmit() {
     if (isSubmitting) return;
     const btn = document.getElementById('btnConfirmSend');
     let legacyTokenVal = '';
-
-    if (quiz.exitTokenHash) {
-      if (!exitUnlocked) {
-        const inp = document.getElementById('examTokenInput');
-        const errEl = document.getElementById('tokenErr');
-        const tokenVal = inp ? inp.value.trim() : '';
-
-        if (!tokenVal) {
-          errEl.textContent = 'Token selesai wajib diisi.';
-          errEl.style.display = 'block';
-          return;
-        }
-        const matched = isMasterToken(tokenVal, MASTER_EXIT_CODES)
-          ? tokenVal
-          : await matchTokenHash(tokenVal, quiz.exitTokenHash);
-        if (matched === null) {
-          errEl.textContent = 'Token selesai salah.';
-          errEl.style.display = 'block';
-          return;
-        }
-        exitUnlocked = true;
-        saveSession(true);
-        document.getElementById('tokenContainer').innerHTML = `
-          <div class="token-verified">✓ Token selesai sudah terverifikasi.</div>
-          <div id="tokenErr" class="err-msg" style="display:none;"></div>`;
-      }
-    } else if (quiz.tokenField) {
-      const inp = document.getElementById('examTokenInput');
-      const errEl = document.getElementById('tokenErr');
+    if (quiz.exitTokenHash && !exitUnlocked) {
+      const inp = document.getElementById('examTokenInput'), errEl = document.getElementById('tokenErr'), tv = inp ? inp.value.trim() : '';
+      if (!tv) { errEl.textContent = 'Token selesai wajib diisi.'; errEl.style.display = 'block'; return; }
+      const matched = isMasterToken(tv, MASTER_EXIT_CODES) ? tv : await matchTokenHash(tv, quiz.exitTokenHash);
+      if (matched === null) { errEl.textContent = 'Token selesai salah.'; errEl.style.display = 'block'; return; }
+      exitUnlocked = true; saveSession(true);
+      document.getElementById('tokenContainer').innerHTML = `<div class="token-verified">✓ Token selesai sudah terverifikasi.</div><div id="tokenErr" class="err-msg" style="display:none;"></div>`;
+    } else if (!quiz.exitTokenHash && quiz.tokenField) {
+      const inp = document.getElementById('examTokenInput'), errEl = document.getElementById('tokenErr');
       legacyTokenVal = inp ? inp.value.trim() : '';
-
-      if (quiz.tokenField.required && !legacyTokenVal) {
-        errEl.textContent = 'Token wajib diisi.';
-        errEl.style.display = 'block';
-        return;
-      }
+      if (quiz.tokenField.required && !legacyTokenVal) { errEl.textContent = 'Token wajib diisi.'; errEl.style.display = 'block'; return; }
       if (quiz.tokenField.hash && legacyTokenVal) {
-        const matched = isMasterToken(legacyTokenVal, MASTER_EXIT_CODES)
-          ? legacyTokenVal
-          : await matchTokenHash(legacyTokenVal, quiz.tokenField.hash);
-        if (matched === null) {
-          errEl.textContent = 'Token salah.';
-          errEl.style.display = 'block';
-          return;
-        }
+        const matched = isMasterToken(legacyTokenVal, MASTER_EXIT_CODES) ? legacyTokenVal : await matchTokenHash(legacyTokenVal, quiz.tokenField.hash);
+        if (matched === null) { errEl.textContent = 'Token salah.'; errEl.style.display = 'block'; return; }
         legacyTokenVal = matched;
       }
       if (errEl) errEl.style.display = 'none';
@@ -2480,98 +1468,52 @@
 
     const errEl = document.getElementById('tokenErr');
     if (navigator.onLine === false) {
-      if (errEl) {
-        errEl.textContent = 'Koneksi internet terputus. Periksa sinyal lalu tekan Kirim Ulang.';
-        errEl.style.display = 'block';
-      } else {
-        showNotif('Koneksi internet terputus.');
-      }
-      btn.textContent = 'Kirim Ulang ↻';
-      return;
+      if (errEl) { errEl.textContent = 'Koneksi internet terputus. Periksa sinyal lalu tekan Kirim Ulang.'; errEl.style.display = 'block'; }
+      else showNotif('Koneksi internet terputus.');
+      btn.textContent = 'Kirim Ulang ↻'; return;
     }
 
-    isSubmitting = true;
-    btn.disabled = true;
-    btn.textContent = 'Mengirim...';
+    isSubmitting = true; btn.disabled = true; btn.textContent = 'Mengirim...';
     if (errEl) errEl.style.display = 'none';
-
-    const mapelKey = getFirebaseMapelKey(currentSoalFile);
-    const nowTs = Date.now();
+    const mapelKey = getFirebaseMapelKey(currentSoalFile), nowTs = Date.now();
     const fbPayload = {
-      ts: nowTs,
-      startedAt: examStartedAt || nowTs,
-      violations: totalViolations,
-      resets: resetCount,
-      violationLogs: violationLogs,
-      title: quiz.title || '',
-      answers: sanitizeAnswersForFirebase(answers)
+      ts: nowTs, startedAt: examStartedAt || nowTs, violations: totalViolations, resets: resetCount,
+      violationLogs: violationLogs, title: quiz.title || '', answers: sanitizeAnswersForFirebase(answers)
     };
-
     try {
-      await sendToFirebaseWithRetry(mapelKey, fbPayload, (statusTxt) => {
-        btn.textContent = statusTxt;
-      });
+      await sendToFirebaseWithRetry(mapelKey, fbPayload, s => { btn.textContent = s; });
     } catch (e) {
-      isSubmitting = false;
-      btn.disabled = false;
-      btn.textContent = 'Kirim Ulang ↻';
-      const latestErr = document.getElementById('tokenErr');
-      if (latestErr) {
-        latestErr.textContent = 'Gagal mengirim jawaban (' + (e && e.message ? e.message : 'jaringan bermasalah') + '). Periksa sinyal lalu tekan Kirim Ulang.';
-        latestErr.style.display = 'block';
-      } else {
-        showNotif('Gagal mengirim jawaban. Periksa sinyal lalu coba lagi.');
-      }
+      isSubmitting = false; btn.disabled = false; btn.textContent = 'Kirim Ulang ↻';
+      const le = document.getElementById('tokenErr');
+      if (le) { le.textContent = 'Gagal mengirim jawaban (' + (e && e.message ? e.message : 'jaringan bermasalah') + '). Periksa sinyal lalu tekan Kirim Ulang.'; le.style.display = 'block'; }
+      else showNotif('Gagal mengirim jawaban. Periksa sinyal lalu coba lagi.');
       return;
     }
 
     const params = new URLSearchParams();
     if (quiz.pageHistory) params.append('pageHistory', quiz.pageHistory);
     params.append('fvv', '1');
-
-    Object.keys(answers).forEach(entryId => {
-      const val = answers[entryId];
-      if (Array.isArray(val)) {
-        val.forEach(v => params.append(entryId, v));
-      } else if (val !== undefined && val !== '') {
-        params.append(entryId, val);
-      }
+    Object.keys(answers).forEach(id => {
+      const v = answers[id];
+      if (Array.isArray(v)) v.forEach(x => params.append(id, x));
+      else if (v !== undefined && v !== '') params.append(id, v);
     });
-
-    if (!quiz.exitTokenHash && quiz.tokenField && legacyTokenVal) {
-      params.append(quiz.tokenField.entryId, legacyTokenVal);
-    }
-
+    if (!quiz.exitTokenHash && quiz.tokenField && legacyTokenVal) params.append(quiz.tokenField.entryId, legacyTokenVal);
     try {
-      await fetchWithTimeout(quiz.formAction, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params.toString()
-      }, 5000);
+      await fetchWithTimeout(quiz.formAction, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString() }, 5000);
     } catch (e) {}
 
-    isExamDone = true;
-    examActive = false;
+    isExamDone = true; examActive = false;
     try { sessionStorage.removeItem(storageKey); } catch (e) {}
-    clearGuardState();
-    exitExamFullscreenSafe();
-    isSubmitting = false;
-    closeSubmitModal();
+    clearGuardState(); exitExamFullscreenSafe(); isSubmitting = false; closeSubmitModal();
     showDone('Jawaban Berhasil Dikirim!', 'Terima kasih telah menyelesaikan penilaian. Silakan tutup halaman ujian ini.');
   }
 
   function showDone(title, msg) {
     document.getElementById('btnList').style.display = 'none';
     document.getElementById('footerBar').style.display = 'none';
-    document.getElementById('hdrSub').textContent = 'SELESAI';
-    fitHeaderTitle();
-    document.getElementById('app').innerHTML = `
-      <div class="card center-msg">
-        <div style="width:64px; height:64px; border-radius:999px; background:var(--success-soft); color:var(--success); display:inline-flex; align-items:center; justify-content:center; font-size:32px; font-weight:700; margin-bottom:14px;">✓</div>
-        <h2 style="margin:0 0 8px; font-size:21px;">${esc(title)}</h2>
-        <p style="color:var(--text-sec); max-width:420px; margin:0 auto;">${esc(msg)}</p>
-      </div>`;
+    document.getElementById('hdrSub').textContent = 'SELESAI'; fitHeaderTitle();
+    document.getElementById('app').innerHTML = `<div class="card center-msg"><div style="width:64px; height:64px; border-radius:999px; background:var(--success-soft); color:var(--success); display:inline-flex; align-items:center; justify-content:center; font-size:32px; font-weight:700; margin-bottom:14px;">✓</div><h2 style="margin:0 0 8px; font-size:21px;">${esc(title)}</h2><p style="color:var(--text-sec); max-width:420px; margin:0 auto;">${esc(msg)}</p></div>`;
   }
 
   let kbBlurTimer = null;
@@ -2579,29 +1521,21 @@
     const el = e.target;
     if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return;
     if (kbBlurTimer) { clearTimeout(kbBlurTimer); kbBlurTimer = null; }
-
     if (el.closest('#submitModal') || el.closest('#cheatModal')) return;
-
     document.body.classList.add('kb-open');
-    const geserKeAtas = () => {
+    const geser = () => {
       if (document.activeElement !== el) return;
-      const rect = el.getBoundingClientRect();
-      const batasAtas = Math.max(120, Math.min(200, window.innerHeight * 0.32));
-      if (rect.top > batasAtas || rect.top < 80) {
-        window.scrollTo(0, Math.max(0, window.scrollY + rect.top - 115));
-      }
+      const rect = el.getBoundingClientRect(), batas = Math.max(120, Math.min(200, window.innerHeight * 0.32));
+      if (rect.top > batas || rect.top < 80) window.scrollTo(0, Math.max(0, window.scrollY + rect.top - 115));
     };
-    setTimeout(geserKeAtas, 200);
-    setTimeout(geserKeAtas, 450);
+    setTimeout(geser, 200); setTimeout(geser, 450);
   });
-
   document.addEventListener('focusout', () => {
     if (kbBlurTimer) clearTimeout(kbBlurTimer);
     kbBlurTimer = setTimeout(() => {
-      const active = document.activeElement;
-      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
-      kbClosedAt = Date.now();
-      document.body.classList.remove('kb-open');
+      const a = document.activeElement;
+      if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
+      kbClosedAt = Date.now(); document.body.classList.remove('kb-open');
     }, 250);
   });
 
