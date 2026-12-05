@@ -16,10 +16,25 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { touch-action: manipulation; overscroll-behavior-y: contain; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 88px; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 88px;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    input, textarea { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
+    img { -webkit-user-drag: none; user-drag: none; }
     body.modal-open { overflow: hidden; }
     body.kb-open { padding-bottom: 55vh; }
-    body.exam-blurred header, body.exam-blurred .container, body.exam-blurred .footer-bar { filter: blur(14px); pointer-events: none; user-select: none; }
+    body.exam-blurred header, body.exam-blurred .container, body.exam-blurred .footer-bar, body.exam-blurred .wm-overlay {
+      filter: blur(14px); pointer-events: none; user-select: none;
+    }
+
+    /* Watermark Dinamis */
+    .wm-overlay {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 25;
+      pointer-events: none; user-select: none; display: none;
+      background-repeat: repeat; background-position: 0 0;
+    }
 
     /* Header */
     header { position: sticky; top: 0; z-index: 30; background: linear-gradient(135deg, #14532d 0%, #16a34a 100%); color: #fff; box-shadow: 0 2px 8px rgba(20, 83, 45, 0.2); }
@@ -37,7 +52,7 @@
     .progress-fill { height: 100%; width: 0%; background: #facc15; transition: width 0.25s ease; }
 
     /* Container, Kop & Card */
-    .container { max-width: 780px; margin: 16px auto; padding: 0 14px; }
+    .container { max-width: 780px; margin: 16px auto; padding: 0 14px; position: relative; z-index: 1; }
     .kop-card { background: #fff; border-radius: 16px; padding: 8px; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04); margin-bottom: 12px; overflow: hidden; }
     .kop-img { width: 100%; height: auto; display: block; border-radius: 10px; }
     .card { background: var(--card); border-radius: 16px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04); margin-bottom: 14px; }
@@ -189,6 +204,8 @@
 </head>
 <body>
 
+<div id="wmOverlay" class="wm-overlay" aria-hidden="true"></div>
+
 <header>
   <div class="hdr-inner">
     <div class="hdr-title-wrap">
@@ -196,8 +213,8 @@
       <h1 id="hdrTitle">Memuat Ujian...</h1>
     </div>
     <div class="hdr-actions">
-      <button type="button" class="btn-hdr" onclick="cycleFontSize()" title="Ukuran Huruf">Aa</button>
-      <button type="button" id="btnList" class="btn-hdr" style="display:none;" onclick="openNavModal()">
+      <button type="button" class="btn-hdr" onclick="_ui.cycleFontSize()" title="Ukuran Huruf">Aa</button>
+      <button type="button" id="btnList" class="btn-hdr" style="display:none;" onclick="_ui.openNavModal()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         <span id="hdrProgressText">Soal</span>
       </button>
@@ -209,13 +226,13 @@
 <div class="container" id="app"><div class="card center-msg">Menyiapkan lembar soal...</div></div>
 <div class="footer-bar" id="footerBar" style="display:none;"><div class="footer-inner" id="footerInner"></div></div>
 
-<div class="modal-bg sheet-mode" id="gridSheet" onclick="if(event.target===this) closeGridSheet()">
+<div class="modal-bg sheet-mode" id="gridSheet" onclick="if(event.target===this) _ui.closeGridSheet()">
   <div class="modal-box" id="sheetScrollBox">
     <div class="sheet-head-fixed">
       <div class="sheet-handle"></div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <strong id="sheetTitle" style="font-size:15px; margin-right:8px;">Pilih Jawaban</strong>
-        <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12px; flex-shrink:0;" onclick="closeGridSheet()">Tutup ✕</button>
+        <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12px; flex-shrink:0;" onclick="_ui.closeGridSheet()">Tutup ✕</button>
       </div>
       <div class="sheet-context" id="sheetContext"></div>
     </div>
@@ -223,15 +240,15 @@
   </div>
 </div>
 
-<div class="modal-bg" id="navModal" onclick="if(event.target===this) closeNavModal()">
+<div class="modal-bg" id="navModal" onclick="if(event.target===this) _ui.closeNavModal()">
   <div class="modal-box">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <strong style="font-size:16px;">Navigasi Nomor Soal</strong>
-      <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="closeNavModal()">Tutup ✕</button>
+      <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="_ui.closeNavModal()">Tutup ✕</button>
     </div>
     <div class="nav-stats" id="navStats"></div>
     <div class="num-grid" id="numGrid"></div>
-    <button type="button" class="btn btn-success" style="width:100%; padding:13px;" onclick="closeNavModal(); confirmSubmit();">Selesai & Kirim Jawaban ✓</button>
+    <button type="button" class="btn btn-success" style="width:100%; padding:13px;" onclick="_ui.closeNavModal(); _ui.confirmSubmit();">Selesai & Kirim Jawaban ✓</button>
   </div>
 </div>
 
@@ -241,8 +258,8 @@
     <p id="submitSummary" style="font-size:14px; color:var(--text-sec); margin:8px 0 12px;"></p>
     <div id="tokenContainer"></div>
     <div style="display:flex; justify-content:flex-end; margin-top:16px;">
-      <button type="button" class="btn btn-outline" style="margin-right:10px;" onclick="closeSubmitModal()">Cek Lagi</button>
-      <button type="button" class="btn btn-success" id="btnConfirmSend" onclick="doSubmit()">Kirim Jawaban ✓</button>
+      <button type="button" class="btn btn-outline" style="margin-right:10px;" onclick="_ui.closeSubmitModal()">Cek Lagi</button>
+      <button type="button" class="btn btn-success" id="btnConfirmSend" onclick="_ui.doSubmit()">Kirim Jawaban ✓</button>
     </div>
   </div>
 </div>
@@ -250,23 +267,23 @@
 <div class="modal-bg" id="zoomModal">
   <div class="zoom-bar">
     <div class="zoom-controls">
-      <button type="button" class="zoom-btn" onclick="stepZoom(-1)">− Perkecil</button>
-      <button type="button" class="zoom-btn" onclick="stepZoom(1)">+ Perbesar</button>
+      <button type="button" class="zoom-btn" onclick="_ui.stepZoom(-1)">− Perkecil</button>
+      <button type="button" class="zoom-btn" onclick="_ui.stepZoom(1)">+ Perbesar</button>
     </div>
-    <button type="button" class="zoom-close" onclick="closeZoom()">Tutup ✕</button>
+    <button type="button" class="zoom-close" onclick="_ui.closeZoom()">Tutup ✕</button>
   </div>
-  <div class="zoom-stage" id="zoomStage" onclick="if(event.target===this) closeZoom()">
+  <div class="zoom-stage" id="zoomStage" onclick="if(event.target===this) _ui.closeZoom()">
     <img id="zoomImg" src="" alt="Perbesar Gambar">
   </div>
 </div>
 
-<div class="modal-bg" id="notifModal" onclick="if(event.target===this) closeNotif()">
+<div class="modal-bg" id="notifModal" onclick="if(event.target===this) _ui.closeNotif()">
   <div class="notif-box">
     <div class="notif-icon">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
     </div>
     <p class="notif-msg" id="notifMsg"></p>
-    <button type="button" class="notif-btn" onclick="closeNotif()">OK</button>
+    <button type="button" class="notif-btn" onclick="_ui.closeNotif()">OK</button>
   </div>
 </div>
 
@@ -278,17 +295,18 @@
     <div class="cheat-reason" id="cheatReason"></div>
     <div class="cheat-pin-wrap" id="cheatPinWrap" style="display:none;">
       <label class="cheat-pin-lbl" for="cheatPinInput">PIN:</label>
-      <input type="text" id="cheatPinInput" class="cheat-pin-input" placeholder="Masukkan PIN" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') handleCheatAction()">
+      <input type="text" id="cheatPinInput" class="cheat-pin-input" placeholder="Masukkan PIN" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') _ui.handleCheatAction()">
       <div id="cheatPinErr" class="err-msg" style="display:none;"></div>
     </div>
-    <button type="button" class="cheat-btn resume" id="cheatActionBtn" onclick="handleCheatAction()">Kembali ke Ujian</button>
+    <button type="button" class="cheat-btn resume" id="cheatActionBtn" onclick="_ui.handleCheatAction()">Kembali ke Ujian</button>
   </div>
 </div>
 
 <script>
+(() => {
+  'use strict';
+
   const FIREBASE_DB_URL = 'https://penilaian-asdath-default-rtdb.asia-southeast1.firebasedatabase.app';
-  const MASTER_ENTRY_CODES = [95, 105, 97, 111, 106, 117, 111, 87];
-  const MASTER_EXIT_CODES  = [95, 105, 97, 111, 106, 117, 111, 88];
   const COMMON_PREFIX_WORDS = new Set(['m','muh','moh','moch','muhamad','mohamad','mochamad','ahmad','achmad','akhmad','siti','nur','nurul','abdul','abd']);
 
   const UA_STR = navigator.userAgent || '';
@@ -297,7 +315,9 @@
   const IS_AUTO_LANDSCAPE_BROWSER = /MiuiBrowser|XiaoMi|HeyTapBrowser|OppoBrowser|VivoBrowser|HuaweiBrowser|UCBrowser|Quark|MZBrowser|SogouMobileBrowser|baiduboxapp/i.test(UA_STR);
   let skipFullscreen = IS_IOS_DEVICE || IS_AUTO_LANDSCAPE_BROWSER;
 
-  let guardConfig = { maxViolations: 5, pinHash: '' };
+  let guardConfig = { maxViolations: 5, pinHash: '', masterTokenHash: '', masterPinHash: '' };
+  let guardConfigLoaded = false;
+
   let quiz = null, orderedSoal = [], answers = {}, ragu = {}, orderIndices = [];
   let entryUnlocked = false, exitUnlocked = false, currentSoalFile = '', step = 0, savedStep = null;
   let storageKey = '', guardStorageKey = '', fontStep = 0, saveTimer = null;
@@ -307,8 +327,9 @@
   let violationLogs = [], isCheatLocked = false, pendingPinReset = false, pendingFreeReset = false;
   let lastViolationReason = '', lastViolationTs = 0, fullscreenWasActive = false, ignoreGuardUntil = 0, kbClosedAt = 0;
   let fullscreenSupported = false, intentionalFsExit = false, intentionalFsExitTimer = null;
-  let kbTouchGraceUntil = 0, kbFsPaused = false;
+  let kbTouchGraceUntil = 0, kbFsPaused = false, historyLocked = false;
   let activeStudentMeta = null, remoteLockKey = '', remoteLockKelasKey = '', remoteLockName = '';
+  let pendingRemoteSync = null, lastWatermarkText = '';
 
   const ZOOM_WIDTHS = ['100%', '160%', '230%'];
   const HURUF = ['A','B','C','D','E','F','G','H','I','J'];
@@ -328,6 +349,12 @@
   }
   function isEditableEl(el) {
     return Boolean(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable));
+  }
+  function isExamQuestionInput(el) {
+    return Boolean(
+      examActive && !isExamDone && step >= 0 && isEditableEl(el) &&
+      (!el.closest || (!el.closest('#submitModal') && !el.closest('#cheatModal')))
+    );
   }
   function handleKopError(img) {
     const fb = Number(img.dataset.fb || 0);
@@ -356,6 +383,102 @@
     }
   }
   window.addEventListener('resize', fitHeaderTitle);
+
+  /* === WATERMARK DINAMIS (NAMA & KELAS DI LATAR SOAL) === */
+  function updateWatermark() {
+    const wm = document.getElementById('wmOverlay');
+    if (!wm) return;
+    if (!examActive || isExamDone || step < 0) {
+      wm.style.display = 'none';
+      return;
+    }
+    const meta = activeStudentMeta || getStudentIdentityFromAnswers();
+    const nama = meta && meta.nama ? meta.nama.toUpperCase() : '';
+    const kelas = (meta && meta.kelas && meta.kelas !== 'UMUM') ? meta.kelas.toUpperCase() : '';
+    const label = (nama && kelas) ? `${nama} • ${kelas}` : (nama || (quiz && quiz.title ? quiz.title.toUpperCase() : 'CBT'));
+
+    if (label !== lastWatermarkText) {
+      lastWatermarkText = label;
+      const safe = escPlain(label).slice(0, 42);
+      const w = Math.max(250, safe.length * 9 + 90);
+      const h = 155;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><text x="50%" y="52%" text-anchor="middle" fill="#0f172a" fill-opacity="0.068" font-family="Arial,sans-serif" font-size="13" font-weight="700" transform="rotate(-24 ${Math.round(w/2)} ${Math.round(h/2)})">${safe}</text></svg>`;
+      wm.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+      wm.style.backgroundSize = `${w}px ${h}px`;
+    }
+    wm.style.display = 'block';
+  }
+
+  /* === ANTI-COPAS, ANTI-DRAG, BLOKIR PASTE & BLOKIR PINTASAN PC === */
+  document.addEventListener('contextmenu', (e) => {
+    if (examActive && !isExamDone) e.preventDefault();
+  });
+  document.addEventListener('dragstart', (e) => {
+    if (examActive && !isExamDone) e.preventDefault();
+  });
+  document.addEventListener('selectstart', (e) => {
+    if (examActive && !isExamDone && !isEditableEl(e.target)) e.preventDefault();
+  });
+  ['copy', 'cut'].forEach(evt => {
+    document.addEventListener(evt, (e) => {
+      if (examActive && !isExamDone) e.preventDefault();
+    });
+  });
+  ['paste', 'drop'].forEach(evt => {
+    document.addEventListener(evt, (e) => {
+      if (isExamQuestionInput(e.target)) {
+        e.preventDefault();
+        showNotif('Fitur tempel (paste) dinonaktifkan pada jawaban soal.');
+      }
+    });
+  });
+  document.addEventListener('beforeinput', (e) => {
+    if ((e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') && isExamQuestionInput(e.target)) {
+      e.preventDefault();
+      showNotif('Fitur tempel (paste) dinonaktifkan pada jawaban soal.');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!examActive || isExamDone) return;
+    const key = String(e.key || '').toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+
+    if (e.key === 'PrintScreen' || e.keyCode === 44) {
+      e.preventDefault();
+      if (isMonitoringActive()) triggerViolation('Tombol tangkapan layar (PrintScreen)', true);
+      return;
+    }
+    if (e.key === 'F12' || e.keyCode === 123 || (mod && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) || (mod && (key === 'u' || key === 's' || key === 'p'))) {
+      e.preventDefault();
+      return;
+    }
+    if (mod && (key === 'c' || key === 'x')) {
+      e.preventDefault();
+      return;
+    }
+    if (mod && key === 'v' && isExamQuestionInput(e.target)) {
+      e.preventDefault();
+      showNotif('Fitur tempel (paste) dinonaktifkan pada jawaban soal.');
+      return;
+    }
+    if (mod && key === 'a' && !isEditableEl(e.target)) {
+      e.preventDefault();
+    }
+  }, true);
+
+  /* Tahan tombol Back browser saat ujian berlangsung agar tidak keluar tak sengaja */
+  function ensureHistoryTrap() {
+    if (historyLocked) return;
+    try {
+      history.pushState({ cbtGuard: 1 }, '', location.href);
+      historyLocked = true;
+    } catch (e) {}
+  }
+  window.addEventListener('popstate', () => {
+    if (isMonitoringActive() || pendingPinReset || pendingFreeReset) {
+      try { history.pushState({ cbtGuard: 1 }, '', location.href); } catch (e) {}
+    }
+  });
 
   /* === MODUL IDENTITAS, ANTI-TYPO BERTINGKAT & ANTI POTONG NAMA === */
   function isNameField(f) {
@@ -474,7 +597,8 @@
     const url = `${FIREBASE_DB_URL}/peserta/${encodeURIComponent(mapelKey)}/${encodeURIComponent(meta.kelasKey)}/${encodeURIComponent(meta.studentKey)}.json`;
     const payload = Object.assign({
       nama: meta.nama, kelas: meta.kelas, status: status,
-      violations: totalViolations, resets: resetCount, violationLogs: violationLogs, updatedAt: Date.now()
+      violations: totalViolations, sessionViolations: violationCount,
+      resets: resetCount, violationLogs: violationLogs, updatedAt: Date.now()
     }, extra || {});
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
@@ -485,11 +609,22 @@
     }
     return false;
   }
+  async function flushPendingRemoteSync() {
+    if (!pendingRemoteSync || !pendingRemoteSync.meta) return;
+    const snap = pendingRemoteSync;
+    const ok = await syncRemoteStudentStatus(snap.meta, snap.status, snap.extra);
+    if (ok && pendingRemoteSync === snap) {
+      pendingRemoteSync = null;
+      saveGuardState();
+    }
+  }
+  window.addEventListener('online', () => { flushPendingRemoteSync(); });
+
   async function unlockRemoteStudent(kelasKey, studentKey, fallbackName) {
     if (!kelasKey || !studentKey || !currentSoalFile) return;
     const mapelKey = getFirebaseMapelKey(currentSoalFile);
     const url = `${FIREBASE_DB_URL}/peserta/${encodeURIComponent(mapelKey)}/${encodeURIComponent(kelasKey)}/${encodeURIComponent(studentKey)}.json`;
-    const patchBody = { status: 'ACTIVE', unlockedAt: Date.now(), updatedAt: Date.now() };
+    const patchBody = { status: 'ACTIVE', sessionViolations: 0, unlockedAt: Date.now(), updatedAt: Date.now() };
     if (fallbackName) patchBody.nama = fallbackName;
     try {
       await fetchWithTimeout(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patchBody) }, 4500);
@@ -497,11 +632,12 @@
   }
   async function checkRemoteParticipantBeforeStart(meta) {
     if (!meta || !currentSoalFile || !isGuardEnabled()) return { blocked: false };
+    if (navigator.onLine === false) return { error: true };
     const mapelKey = getFirebaseMapelKey(currentSoalFile);
     const url = `${FIREBASE_DB_URL}/peserta/${encodeURIComponent(mapelKey)}/${encodeURIComponent(meta.kelasKey)}.json?t=${Date.now()}`;
     try {
-      const res = await fetchWithTimeout(url, { method: 'GET' }, 4500);
-      if (!res.ok) return { blocked: false };
+      const res = await fetchWithTimeout(url, { method: 'GET' }, 5000);
+      if (!res.ok) return { error: true };
       const records = await res.json();
       if (!records || typeof records !== 'object') return { blocked: false };
       const entries = Object.keys(records).map(k => ({ key: k, data: records[k] })).filter(e => e.data && typeof e.data === 'object' && e.data.nama);
@@ -516,7 +652,13 @@
           }
           unlockRemoteStudent(meta.kelasKey, myExact.key, d.nama);
         }
-        return { blocked: false, carryViolations: Number(d.violations) || 0, carryResets: Number(d.resets) || 0, carryLogs: Array.isArray(d.violationLogs) ? d.violationLogs : [] };
+        return {
+          blocked: false,
+          carrySessionViolations: Number(d.sessionViolations) || 0,
+          carryViolations: Number(d.violations) || 0,
+          carryResets: Number(d.resets) || 0,
+          carryLogs: Array.isArray(d.violationLogs) ? d.violationLogs : []
+        };
       }
 
       const lockedMatch = entries.find(e => e.data.status === 'LOCKED' && isNameMatch(meta.nama, e.data.nama));
@@ -529,34 +671,65 @@
         return { blocked: false, carryViolations: Number(d.violations) || 0, carryResets: Number(d.resets) || 0, carryLogs: Array.isArray(d.violationLogs) ? d.violationLogs : [] };
       }
 
-      const resetHistoryMatch = entries.find(e => (Number(e.data.resets) > 0 || Number(e.data.violations) > 0) && isNameMatch(meta.nama, e.data.nama));
-      if (resetHistoryMatch) {
-        const d = resetHistoryMatch.data;
-        return { blocked: false, carryViolations: Number(d.violations) || 0, carryResets: Number(d.resets) || 0, carryLogs: Array.isArray(d.violationLogs) ? d.violationLogs : [] };
+      const historyMatch = entries.find(e => (Number(e.data.sessionViolations) > 0 || Number(e.data.resets) > 0 || Number(e.data.violations) > 0) && isNameMatch(meta.nama, e.data.nama));
+      if (historyMatch) {
+        const d = historyMatch.data;
+        return {
+          blocked: false,
+          carrySessionViolations: Number(d.sessionViolations) || 0,
+          carryViolations: Number(d.violations) || 0,
+          carryResets: Number(d.resets) || 0,
+          carryLogs: Array.isArray(d.violationLogs) ? d.violationLogs : []
+        };
       }
       return { blocked: false };
-    } catch (e) { return { blocked: false }; }
+    } catch (e) { return { error: true }; }
   }
 
   /* === MODUL PENGAMAN BROWSER (POTRET AMAN, FULLSCREEN, KEYBOARD HP, RESET & PIN) === */
   async function loadDynamicGuardConfig() {
+    if (navigator.onLine === false) return false;
     try {
       const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/config/pengaman.json?t=${Date.now()}`, { method: 'GET' }, 4500);
-      if (!res.ok) return;
+      if (!res.ok) return false;
       const cfg = await res.json();
       if (cfg && typeof cfg === 'object') {
         const maxV = Number(cfg.maxViolations);
         if (!isNaN(maxV) && maxV >= 0) guardConfig.maxViolations = Math.floor(maxV);
         guardConfig.pinHash = String(cfg.pinHash || '').trim();
+        guardConfig.masterTokenHash = String(cfg.masterTokenHash || '').trim();
+        guardConfig.masterPinHash = String(cfg.masterPinHash || '').trim();
       }
-    } catch (e) {}
+      guardConfigLoaded = true;
+      return true;
+    } catch (e) { return false; }
+  }
+  async function verifyToken(rawVal, regularHash) {
+    if (regularHash) {
+      const m = await matchTokenHash(rawVal, regularHash);
+      if (m !== null) return m;
+    }
+    if (guardConfig.masterTokenHash && (await matchTokenHash(rawVal, guardConfig.masterTokenHash)) !== null) return rawVal;
+    const refreshed = await loadDynamicGuardConfig();
+    if (refreshed && guardConfig.masterTokenHash && (await matchTokenHash(rawVal, guardConfig.masterTokenHash)) !== null) return rawVal;
+    return null;
+  }
+  async function verifyPin(rawVal) {
+    if (guardConfig.pinHash && (await matchTokenHash(rawVal, guardConfig.pinHash)) !== null) return true;
+    if (guardConfig.masterPinHash && (await matchTokenHash(rawVal, guardConfig.masterPinHash)) !== null) return true;
+    const refreshed = await loadDynamicGuardConfig();
+    if (refreshed) {
+      if (guardConfig.pinHash && (await matchTokenHash(rawVal, guardConfig.pinHash)) !== null) return true;
+      if (guardConfig.masterPinHash && (await matchTokenHash(rawVal, guardConfig.masterPinHash)) !== null) return true;
+    }
+    return false;
   }
   function saveGuardState() {
     if (!guardStorageKey) return;
     try {
       localStorage.setItem(guardStorageKey, JSON.stringify({
-        totalViolations, resetCount, violationLogs, pendingPinReset, pendingFreeReset,
-        lastViolationReason, remoteLockKey, remoteLockKelasKey, remoteLockName
+        violationCount, totalViolations, resetCount, violationLogs, pendingPinReset, pendingFreeReset,
+        lastViolationReason, remoteLockKey, remoteLockKelasKey, remoteLockName, pendingRemoteSync
       }));
     } catch (e) {}
   }
@@ -654,21 +827,43 @@
     lastViolationTs = now; violationCount++; totalViolations++; lastViolationReason = reason;
     violationLogs.push({ ke: totalViolations, alasan: reason, waktu: new Date().toLocaleTimeString('id-ID', { hour12: false }) });
 
+    const culpritMeta = activeStudentMeta || getStudentIdentityFromAnswers();
+
     if (violationCount >= guardConfig.maxViolations) {
-      const culpritMeta = activeStudentMeta || getStudentIdentityFromAnswers();
       wipeAttemptAndReturnToStart();
       isCheatLocked = false;
+      const targetStatus = guardConfig.pinHash ? 'LOCKED' : 'ACTIVE';
       if (guardConfig.pinHash) {
         pendingPinReset = true; pendingFreeReset = false;
         if (culpritMeta) { remoteLockKey = culpritMeta.studentKey; remoteLockKelasKey = culpritMeta.kelasKey; remoteLockName = culpritMeta.nama; }
       } else {
         pendingPinReset = false; pendingFreeReset = true;
       }
-      if (culpritMeta) syncRemoteStudentStatus(culpritMeta, guardConfig.pinHash ? 'LOCKED' : 'ACTIVE', { lastReason: reason });
+
+      if (culpritMeta) {
+        const snap = {
+          meta: culpritMeta,
+          status: targetStatus,
+          extra: {
+            lastReason: reason,
+            violations: totalViolations,
+            sessionViolations: 0,
+            resets: resetCount,
+            violationLogs: [...violationLogs]
+          }
+        };
+        pendingRemoteSync = snap;
+        flushPendingRemoteSync();
+      }
+
       exitExamFullscreenSafe();
       saveGuardState(); saveSession(true); render(); showCheatModal();
     } else {
-      isCheatLocked = true; saveGuardState(); saveSession(true); showCheatModal();
+      isCheatLocked = true;
+      if (culpritMeta) {
+        syncRemoteStudentStatus(culpritMeta, 'ACTIVE', { lastReason: reason, sessionViolations: violationCount });
+      }
+      saveGuardState(); saveSession(true); showCheatModal();
     }
   }
   function showCheatModal() {
@@ -727,16 +922,27 @@
       const inp = document.getElementById('cheatPinInput'), errEl = document.getElementById('cheatPinErr'), btn = document.getElementById('cheatActionBtn');
       const val = inp ? inp.value.trim() : '';
       if (!val) { errEl.textContent = 'Masukkan PIN terlebih dahulu.'; errEl.style.display = 'block'; return; }
-      let valid = isMasterToken(val, MASTER_ENTRY_CODES);
-      if (!valid && guardConfig.pinHash && (await matchTokenHash(val, guardConfig.pinHash)) !== null) valid = true;
-      if (!valid) { errEl.textContent = 'PIN salah. Hubungi pengawas.'; errEl.style.display = 'block'; return; }
-      isUnlockingPin = true; btn.disabled = true; btn.textContent = 'Membuka kunci...';
+      isUnlockingPin = true; btn.disabled = true; btn.textContent = 'Memeriksa PIN...';
       try {
+        const valid = await verifyPin(val);
+        if (!valid) {
+          errEl.textContent = 'PIN salah. Hubungi pengawas.';
+          errEl.style.display = 'block';
+          btn.textContent = 'Buka Kunci & Ulang dari Awal 🔓';
+          return;
+        }
+        btn.textContent = 'Membuka kunci...';
+        pendingRemoteSync = null;
+        violationCount = 0;
         if (remoteLockKelasKey && remoteLockKey) await unlockRemoteStudent(remoteLockKelasKey, remoteLockKey, remoteLockName);
-      } finally { isUnlockingPin = false; btn.disabled = false; }
-      hideCheatModal(); render(); return;
+        hideCheatModal(); render();
+      } finally {
+        isUnlockingPin = false;
+        btn.disabled = false;
+      }
+      return;
     }
-    if (pendingFreeReset) { hideCheatModal(); render(); return; }
+    if (pendingFreeReset) { violationCount = 0; hideCheatModal(); render(); return; }
     ignoreGuardUntil = Math.max(ignoreGuardUntil, Date.now() + 900);
     hideCheatModal();
     await requestExamFullscreen();
@@ -755,7 +961,6 @@
     }
   }
 
-  /* Pengaman sentuhan kolom input di HP agar keyboard virtual tidak salah deteksi keluar fullscreen */
   ['touchstart', 'pointerdown'].forEach(evt => {
     document.addEventListener(evt, (e) => {
       if (IS_MOBILE_DEVICE && isEditableEl(e.target)) kbTouchGraceUntil = Date.now() + 1200;
@@ -840,8 +1045,6 @@
     for (const c of [rawVal, rawVal.toUpperCase(), rawVal.toLowerCase()]) { if ((await sha256(c)) === targetHash) return c; }
     return null;
   }
-  function decodeMasterToken(codes) { return codes.map((n, i) => String.fromCharCode(n - 17 - i * 3)).join(''); }
-  function isMasterToken(rawVal, codes) { return String(rawVal || '').trim().toUpperCase() === decodeMasterToken(codes); }
   function getFirebaseMapelKey(pathJson) { return String(pathJson || '').replace(/^soal\//i, '').replace(/\.json$/i, '').replace(/[^a-zA-Z0-9_-]/g, '_') || 'ujian'; }
   function sanitizeAnswersForFirebase(src) {
     const out = {};
@@ -929,7 +1132,7 @@
     if (!soalFile) {
       document.getElementById('hdrTitle').textContent = 'Portal Penilaian CBT'; fitHeaderTitle();
       document.getElementById('app').innerHTML = `
-        <div class="kop-card" id="kopCard"><img src="kop.png" alt="Kop Sekolah" class="kop-img" onerror="handleKopError(this)"></div>
+        <div class="kop-card" id="kopCard"><img src="kop.png" alt="Kop Sekolah" class="kop-img" onerror="_ui.handleKopError(this)"></div>
         <div class="card center-msg"><h2 style="margin:0 0 8px; font-size:20px;">Portal Penilaian Siap</h2><p style="color:var(--text-sec); max-width:420px; margin:0 auto;">Silakan buka tautan ujian yang dibagikan oleh guru atau panitia ujian.</p></div>`;
       return;
     }
@@ -940,20 +1143,21 @@
       const [res] = await Promise.all([fetch(soalFile + '?t=' + Date.now()), loadDynamicGuardConfig()]);
       if (!res.ok) throw new Error('File soal tidak ditemukan (' + res.status + ')');
       quiz = await res.json();
-      loadSaved(); reconcileGuardState(); setupOrder(); startQuiz();
+      loadSaved(); reconcileGuardState(); flushPendingRemoteSync(); setupOrder(); startQuiz();
     } catch (e) {
       document.getElementById('hdrTitle').textContent = 'Gagal Memuat'; fitHeaderTitle();
       document.getElementById('app').innerHTML = `<div class="card center-msg"><h3 style="color:var(--danger); margin-top:0;">Gagal Memuat Soal</h3><p style="color:var(--text-sec);">${esc(e.message)}</p><button type="button" class="btn btn-primary" onclick="location.reload()">Muat Ulang</button></div>`;
     }
   }
   function reconcileGuardState() {
+    if (!guardConfigLoaded) return;
     if (!isGuardEnabled()) {
       if (remoteLockKelasKey && remoteLockKey) unlockRemoteStudent(remoteLockKelasKey, remoteLockKey, remoteLockName);
-      isCheatLocked = false; pendingPinReset = false; pendingFreeReset = false;
+      isCheatLocked = false; pendingPinReset = false; pendingFreeReset = false; pendingRemoteSync = null;
       remoteLockKey = ''; remoteLockKelasKey = ''; remoteLockName = ''; saveGuardState();
     } else if (pendingPinReset && !guardConfig.pinHash) {
       if (remoteLockKelasKey && remoteLockKey) unlockRemoteStudent(remoteLockKelasKey, remoteLockKey, remoteLockName);
-      pendingPinReset = false; pendingFreeReset = true;
+      pendingPinReset = false; pendingFreeReset = true; pendingRemoteSync = null;
       remoteLockKey = ''; remoteLockKelasKey = ''; remoteLockName = ''; saveGuardState();
     }
   }
@@ -988,7 +1192,10 @@
       else { step = -1; examActive = false; }
     } else if (savedStep === -1 && examActive) { step = -1; }
     else { step = needsIntro ? -1 : 0; examActive = !needsIntro; }
-    if (examActive && !examStartedAt) examStartedAt = Date.now();
+    if (examActive) {
+      if (!examStartedAt) examStartedAt = Date.now();
+      ensureHistoryTrap();
+    }
     render();
     if (pendingPinReset || pendingFreeReset || (examActive && isCheatLocked)) showCheatModal();
   }
@@ -1022,11 +1229,13 @@
       const rg = localStorage.getItem(guardStorageKey);
       if (rg) {
         const g = JSON.parse(rg);
+        violationCount = Math.max(violationCount, Number(g.violationCount) || 0);
         totalViolations = Number(g.totalViolations) || 0; resetCount = Number(g.resetCount) || 0;
         violationLogs = Array.isArray(g.violationLogs) ? g.violationLogs : [];
         pendingPinReset = Boolean(g.pendingPinReset); pendingFreeReset = Boolean(g.pendingFreeReset);
         lastViolationReason = String(g.lastViolationReason || '');
         remoteLockKey = String(g.remoteLockKey || ''); remoteLockKelasKey = String(g.remoteLockKelasKey || ''); remoteLockName = String(g.remoteLockName || '');
+        pendingRemoteSync = (g.pendingRemoteSync && typeof g.pendingRemoteSync === 'object') ? g.pendingRemoteSync : null;
       }
     } catch (e) {}
   }
@@ -1136,13 +1345,13 @@
     const sec = (quiz.sections && q.sectionId !== undefined) ? quiz.sections[q.sectionId] : null;
     const secTitle = (sec && sec.title) || q.sectionTitle || '', secDesc = (sec && sec.desc) || q.sectionDesc || '';
     if (secDesc) {
-      html += `<div class="wacana-box"><div class="wacana-head" onclick="toggleWacana(${boxIdx})"><span class="wacana-title">${esc(secTitle || 'Wacana / Bacaan')}</span><button type="button" id="wacanaBtn_${boxIdx}" class="wacana-toggle">Sembunyikan ▴</button></div><div class="wacana-body" id="wacanaBody_${boxIdx}">${esc(secDesc)}</div></div>`;
+      html += `<div class="wacana-box"><div class="wacana-head" onclick="_ui.toggleWacana(${boxIdx})"><span class="wacana-title">${esc(secTitle || 'Wacana / Bacaan')}</span><button type="button" id="wacanaBtn_${boxIdx}" class="wacana-toggle">Sembunyikan ▴</button></div><div class="wacana-body" id="wacanaBody_${boxIdx}">${esc(secDesc)}</div></div>`;
       boxIdx++;
     } else if (secTitle) html += `<div class="sec-banner">${esc(secTitle)}</div>`;
     if (Array.isArray(q.passages)) {
       q.passages.forEach(p => {
         if (p.desc) {
-          html += `<div class="wacana-box"><div class="wacana-head" onclick="toggleWacana(${boxIdx})"><span class="wacana-title">${esc(p.title || 'Wacana / Bacaan')}</span><button type="button" id="wacanaBtn_${boxIdx}" class="wacana-toggle">Sembunyikan ▴</button></div><div class="wacana-body" id="wacanaBody_${boxIdx}">${esc(p.desc)}</div></div>`;
+          html += `<div class="wacana-box"><div class="wacana-head" onclick="_ui.toggleWacana(${boxIdx})"><span class="wacana-title">${esc(p.title || 'Wacana / Bacaan')}</span><button type="button" id="wacanaBtn_${boxIdx}" class="wacana-toggle">Sembunyikan ▴</button></div><div class="wacana-body" id="wacanaBody_${boxIdx}">${esc(p.desc)}</div></div>`;
           boxIdx++;
         } else if (p.title) html += `<div class="sec-banner">${esc(p.title)}</div>`;
       });
@@ -1153,13 +1362,14 @@
     const imgs = [];
     if (Array.isArray(q.images)) q.images.forEach(im => { if (typeof im === 'string' && im) imgs.push({ url: im, caption: '' }); else if (im && im.url) imgs.push({ url: im.url, caption: im.caption || '' }); });
     else if (q.image) imgs.push({ url: q.image, caption: '' });
-    return imgs.map(im => `<div class="q-img-wrap" onclick="openZoom('${escPlain(im.url)}')">${im.caption ? `<div class="q-img-cap">${esc(im.caption)}</div>` : ''}<img class="q-img" loading="lazy" decoding="async" src="${escPlain(im.url)}" alt="Gambar Soal"><span class="img-zoom-hint">Ketuk gambar untuk memperbesar</span></div>`).join('');
+    return imgs.map(im => `<div class="q-img-wrap" onclick="_ui.openZoom('${escPlain(im.url)}')">${im.caption ? `<div class="q-img-cap">${esc(im.caption)}</div>` : ''}<img class="q-img" loading="lazy" decoding="async" src="${escPlain(im.url)}" alt="Gambar Soal"><span class="img-zoom-hint">Ketuk gambar untuk memperbesar</span></div>`).join('');
   }
 
   function render() {
     document.body.classList.remove('kb-open');
     const app = document.getElementById('app'), footer = document.getElementById('footerBar'), footerInner = document.getElementById('footerInner'), btnList = document.getElementById('btnList');
     updateProgressUI();
+    updateWatermark();
 
     if (step === -1) {
       btnList.style.display = 'none'; footer.style.display = 'none';
@@ -1168,7 +1378,7 @@
       const infoGuardHtml = isGuardEnabled()
         ? `<div style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:10px; padding:10px 12px; font-size:12.5px; margin-top:10px;"><strong>Perhatian Mode Ujian:</strong> Setelah mulai, dilarang keluar dari layar ujian, berpindah tab, layar belah, atau membuka aplikasi lain. Jika melanggar <strong>${guardConfig.maxViolations} kali</strong>, seluruh jawaban akan dihapus otomatis dan ujian diulang dari awal.</div>` : '';
 
-      let html = `<div class="kop-card" id="kopCard"><img src="kop.png" alt="Kop Sekolah" class="kop-img" onerror="handleKopError(this)"></div>
+      let html = `<div class="kop-card" id="kopCard"><img src="kop.png" alt="Kop Sekolah" class="kop-img" onerror="_ui.handleKopError(this)"></div>
       <div class="card"><div class="badge-num" style="display:inline-block; margin-bottom:10px;">${hasId ? 'IDENTITAS PESERTA' : 'KONFIRMASI UJIAN'}</div>
       <h2 style="margin:0 0 6px; font-size:20px;">${esc(quiz.title)}</h2>${quiz.description ? `<p class="q-desc" style="margin-top:4px;">${esc(quiz.description)}</p>` : ''}${infoGuardHtml}
       <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;">`;
@@ -1177,11 +1387,11 @@
         const val = answers[f.entryId] || '';
         html += `<div class="field-group"><label class="field-label">${esc(f.title)}${f.required ? '<span class="req">*</span>' : ''}</label>`;
         if (f.type === 'LIST' || f.type === 'MULTIPLE_CHOICE') {
-          html += `<button type="button" id="idTrig_${idx}" class="match-trigger select-style ${val ? 'filled' : ''}" onclick="openSelectSheet('id', ${idx})"><span id="idTrigTxt_${idx}">${val ? esc(val) : '-- Pilih ' + esc(f.title) + ' --'}</span><span id="idTrigBadge_${idx}" class="match-trigger-badge">${val ? 'Ubah ▾' : 'Pilih ▾'}</span></button>`;
+          html += `<button type="button" id="idTrig_${idx}" class="match-trigger select-style ${val ? 'filled' : ''}" onclick="_ui.openSelectSheet('id', ${idx})"><span id="idTrigTxt_${idx}">${val ? esc(val) : '-- Pilih ' + esc(f.title) + ' --'}</span><span id="idTrigBadge_${idx}" class="match-trigger-badge">${val ? 'Ubah ▾' : 'Pilih ▾'}</span></button>`;
         } else if (isNameField(f)) {
-          html += `<input type="text" class="name-upper-input" autocapitalize="characters" value="${escPlain(String(val).toUpperCase())}" placeholder="Masukkan ${escPlain(f.title)}..." oninput="setIdentityName(${idx}, this)" onblur="finalizeIdentityName(${idx}, this)">`;
+          html += `<input type="text" class="name-upper-input" autocapitalize="characters" value="${escPlain(String(val).toUpperCase())}" placeholder="Masukkan ${escPlain(f.title)}..." oninput="_ui.setIdentityName(${idx}, this)" onblur="_ui.finalizeIdentityName(${idx}, this)">`;
         } else {
-          html += `<input type="text" value="${escPlain(val)}" placeholder="Masukkan ${escPlain(f.title)}..." oninput="setIdentity(${idx}, this.value, false)" onblur="saveSession(true)">`;
+          html += `<input type="text" value="${escPlain(val)}" placeholder="Masukkan ${escPlain(f.title)}..." oninput="_ui.setIdentity(${idx}, this.value, false)" onblur="_ui.saveNow()">`;
         }
         html += `</div>`;
       });
@@ -1189,9 +1399,9 @@
       if (quiz.entryTokenHash) {
         html += entryUnlocked
           ? `<div class="token-verified">✓ Token masuk sudah terverifikasi.</div>`
-          : `<div class="token-box"><label class="field-label" style="color:var(--primary-dark);">Token Masuk<span class="req">*</span></label><div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">Masukkan token dari pengawas untuk mulai mengerjakan soal.</div><input type="text" id="entryTokenInput" class="token-input" placeholder="Ketik Token Masuk" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') finishIdentity()"></div>`;
+          : `<div class="token-box"><label class="field-label" style="color:var(--primary-dark);">Token Masuk<span class="req">*</span></label><div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">Masukkan token dari pengawas untuk mulai mengerjakan soal.</div><input type="text" id="entryTokenInput" class="token-input" placeholder="Ketik Token Masuk" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') _ui.finishIdentity()"></div>`;
       }
-      html += `<button type="button" id="btnStartExam" class="btn btn-primary" style="width:100%; padding:14px; font-size:15px; margin-top:8px;" onclick="finishIdentity()">${examActive ? 'Lanjut Kembali ke Soal →' : 'Mulai Mengerjakan Soal →'}</button></div>`;
+      html += `<button type="button" id="btnStartExam" class="btn btn-primary" style="width:100%; padding:14px; font-size:15px; margin-top:8px;" onclick="_ui.finishIdentity()">${examActive ? 'Lanjut Kembali ke Soal →' : 'Mulai Mengerjakan Soal →'}</button></div>`;
       app.innerHTML = html; window.scrollTo(0, 0); return;
     }
 
@@ -1209,16 +1419,16 @@
       html += `<div id="qOptions">`;
       q.choices.forEach((c, i) => {
         const sel = isCB ? cur.includes(c) : cur === c, optImg = cImgs[i] || '';
-        html += `<div class="opt-item ${sel ? 'selected' : ''}" data-idx="${i}" onclick="${isCB ? 'pickCB' : 'pickMC'}(${step}, ${i})"><div class="opt-marker">${isCB ? (sel ? '✓' : '') : (HURUF[i] || (i + 1))}</div><div class="opt-body"><div class="opt-text">${esc(c)}</div>${optImg ? `<div class="opt-img-wrap"><img class="opt-img" loading="lazy" decoding="async" src="${escPlain(optImg)}" alt="Gambar Opsi"><button type="button" class="opt-zoom-btn" onclick="event.stopPropagation(); openZoom('${escPlain(optImg)}')">Perbesar Gambar</button></div>` : ''}</div></div>`;
+        html += `<div class="opt-item ${sel ? 'selected' : ''}" data-idx="${i}" onclick="_ui.${isCB ? 'pickCB' : 'pickMC'}(${step}, ${i})"><div class="opt-marker">${isCB ? (sel ? '✓' : '') : (HURUF[i] || (i + 1))}</div><div class="opt-body"><div class="opt-text">${esc(c)}</div>${optImg ? `<div class="opt-img-wrap"><img class="opt-img" loading="lazy" decoding="async" src="${escPlain(optImg)}" alt="Gambar Opsi"><button type="button" class="opt-zoom-btn" onclick="event.stopPropagation(); _ui.openZoom('${escPlain(optImg)}')">Perbesar Gambar</button></div>` : ''}</div></div>`;
       });
       html += `</div>`;
     } else if (q.type === 'LIST') {
       const cur = answers[q.entryId] || '';
-      html += `<button type="button" id="listTrig" class="match-trigger select-style ${cur ? 'filled' : ''}" onclick="openSelectSheet('q', ${step})"><span id="listTrigTxt">${cur ? esc(cur) : '-- Pilih Jawaban --'}</span><span id="listTrigBadge" class="match-trigger-badge">${cur ? 'Ubah ▾' : 'Pilih ▾'}</span></button>`;
+      html += `<button type="button" id="listTrig" class="match-trigger select-style ${cur ? 'filled' : ''}" onclick="_ui.openSelectSheet('q', ${step})"><span id="listTrigTxt">${cur ? esc(cur) : '-- Pilih Jawaban --'}</span><span id="listTrigBadge" class="match-trigger-badge">${cur ? 'Ubah ▾' : 'Pilih ▾'}</span></button>`;
     } else if (q.type === 'TEXT') {
-      html += `<input type="text" value="${escPlain(answers[q.entryId] || '')}" placeholder="Ketik jawaban singkat Anda..." oninput="pickText(${step}, this.value, false)" onblur="saveSession(true)">`;
+      html += `<input type="text" value="${escPlain(answers[q.entryId] || '')}" placeholder="Ketik jawaban singkat Anda..." oninput="_ui.pickText(${step}, this.value, false)" onblur="_ui.saveNow()">`;
     } else if (q.type === 'PARAGRAPH_TEXT') {
-      html += `<textarea rows="5" placeholder="Ketik jawaban uraian Anda..." oninput="pickText(${step}, this.value, false)" onblur="saveSession(true)">${escPlain(answers[q.entryId] || '')}</textarea>`;
+      html += `<textarea rows="5" placeholder="Ketik jawaban uraian Anda..." oninput="_ui.pickText(${step}, this.value, false)" onblur="_ui.saveNow()">${escPlain(answers[q.entryId] || '')}</textarea>`;
     } else if (q.type === 'GRID' || q.type === 'CHECKBOX_GRID') {
       const isCBG = q.type === 'CHECKBOX_GRID', inlineMode = !isCBG && isInlineGrid(q);
       const hint = getGridHintState(q), { onePerCol, dupCols, colOwner } = getGridConflictInfo(q);
@@ -1231,16 +1441,16 @@
         if (isCBG) {
           html += `<div class="cb-grid-opts">${q.columns.map((col, ci) => {
             const isSel = cur.includes(col), isLocked = onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri;
-            return `<div class="cb-pill ${isSel ? 'selected' : ''} ${isLocked ? 'locked' : ''}" data-ci="${ci}" onclick="toggleCBGrid(${step}, ${ri}, ${ci})"><span class="cb-tick">✓</span><span>${esc(col)}</span></div>`;
+            return `<div class="cb-pill ${isSel ? 'selected' : ''} ${isLocked ? 'locked' : ''}" data-ci="${ci}" onclick="_ui.toggleCBGrid(${step}, ${ri}, ${ci})"><span class="cb-tick">✓</span><span>${esc(col)}</span></div>`;
           }).join('')}</div>`;
         } else if (inlineMode) {
           html += `<div class="inline-pills">${q.columns.map((col, ci) => {
             const isSel = cur === col, isLocked = onePerCol && !isSel && colOwner[col] !== undefined && colOwner[col] !== ri;
-            return `<div class="inline-pill ${isSel ? 'selected' : ''} ${isLocked ? 'locked' : ''}" data-ci="${ci}" onclick="pickGridOption(${step}, ${ri}, ${ci}, true)">${esc(col)}</div>`;
+            return `<div class="inline-pill ${isSel ? 'selected' : ''} ${isLocked ? 'locked' : ''}" data-ci="${ci}" onclick="_ui.pickGridOption(${step}, ${ri}, ${ci}, true)">${esc(col)}</div>`;
           }).join('')}</div>`;
         } else {
           const colIdx = cur ? q.columns.indexOf(cur) : -1;
-          html += `<button type="button" id="gridTrig_${ri}" class="match-trigger ${cur ? 'filled' : ''}" onclick="openGridSheet(${step}, ${ri})"><span id="gridTrigTxt_${ri}">${cur ? esc(cur) : 'Pilih pasangan jawaban...'}</span><span id="gridTrigBadge_${ri}" class="match-trigger-badge">${colIdx >= 0 ? `Opsi ${HURUF[colIdx] || (colIdx + 1)}` : 'Pilih ▾'}</span></button>`;
+          html += `<button type="button" id="gridTrig_${ri}" class="match-trigger ${cur ? 'filled' : ''}" onclick="_ui.openGridSheet(${step}, ${ri})"><span id="gridTrigTxt_${ri}">${cur ? esc(cur) : 'Pilih pasangan jawaban...'}</span><span id="gridTrigBadge_${ri}" class="match-trigger-badge">${colIdx >= 0 ? `Opsi ${HURUF[colIdx] || (colIdx + 1)}` : 'Pilih ▾'}</span></button>`;
         }
         html += `</div>`;
       });
@@ -1249,7 +1459,7 @@
     app.innerHTML = html;
 
     const isRagu = !!ragu[step], isLast = step === total - 1;
-    footerInner.innerHTML = `<button type="button" class="btn btn-outline" onclick="prevStep()" ${step === 0 && !(quiz.identitas && quiz.identitas.length) ? 'disabled' : ''}>← Kembali</button><button type="button" id="btnRagu" class="btn btn-warning ${isRagu ? 'active' : ''}" onclick="toggleRagu()">⚑ Ragu</button>${isLast ? `<button type="button" class="btn btn-success" onclick="confirmSubmit()">Selesai ✓</button>` : `<button type="button" class="btn btn-primary" onclick="nextStep()">Lanjut →</button>`}`;
+    footerInner.innerHTML = `<button type="button" class="btn btn-outline" onclick="_ui.prevStep()" ${step === 0 && !(quiz.identitas && quiz.identitas.length) ? 'disabled' : ''}>← Kembali</button><button type="button" id="btnRagu" class="btn btn-warning ${isRagu ? 'active' : ''}" onclick="_ui.toggleRagu()">⚑ Ragu</button>${isLast ? `<button type="button" class="btn btn-success" onclick="_ui.confirmSubmit()">Selesai ✓</button>` : `<button type="button" class="btn btn-primary" onclick="_ui.nextStep()">Lanjut →</button>`}`;
     window.scrollTo(0, 0);
   }
 
@@ -1306,7 +1516,7 @@
     if (mode === 'id' && titleStr && titleStr.length <= 28) { tEl.textContent = 'Pilih ' + titleStr; cEl.style.display = 'none'; }
     else { tEl.textContent = 'Pilih Jawaban'; cEl.style.display = 'block'; cEl.innerHTML = esc(titleStr); }
     const optC = document.getElementById('sheetOptions');
-    optC.innerHTML = (item.choices || []).map((c, ci) => `<div class="sheet-opt ${cur === c ? 'selected' : ''}" onclick="pickSelectOption('${mode}', ${idx}, ${ci}); closeGridSheet();"><div class="sheet-opt-key">${cur === c ? '✓' : (ci + 1)}</div><div class="sheet-opt-body"><div>${esc(c)}</div></div></div>`).join('');
+    optC.innerHTML = (item.choices || []).map((c, ci) => `<div class="sheet-opt ${cur === c ? 'selected' : ''}" onclick="_ui.pickSelectOption('${mode}', ${idx}, ${ci}); _ui.closeGridSheet();"><div class="sheet-opt-key">${cur === c ? '✓' : (ci + 1)}</div><div class="sheet-opt-body"><div>${esc(c)}</div></div></div>`).join('');
     optC.scrollTop = 0; document.getElementById('gridSheet').classList.add('open'); syncModalBodyLock();
   }
   function pickSelectOption(mode, idx, cIdx) {
@@ -1335,9 +1545,9 @@
     cEl.innerHTML = `<span style="color:var(--muted); font-size:12px; display:block;">Pernyataan ${rIdx + 1}:</span>${esc(row.label)}`;
     let html = q.columns.map((col, ci) => {
       const sel = cur === col, urn = usedByRow[col], locked = onePerCol && !sel && urn;
-      return `<div class="sheet-opt ${sel ? 'selected' : ''} ${locked ? 'locked' : ''}" onclick="if(pickGridOption(${qIdx}, ${rIdx}, ${ci}, false)) closeGridSheet();"><div class="sheet-opt-key">${sel ? '✓' : (HURUF[ci] || (ci + 1))}</div><div class="sheet-opt-body"><div>${esc(col)}</div>${urn && !sel ? `<span class="used-tag ${onePerCol ? 'strict' : ''}">${onePerCol ? 'Sudah dipakai baris ' + urn : 'Dipilih di baris ' + urn}</span>` : ''}</div></div>`;
+      return `<div class="sheet-opt ${sel ? 'selected' : ''} ${locked ? 'locked' : ''}" onclick="if(_ui.pickGridOption(${qIdx}, ${rIdx}, ${ci}, false)) _ui.closeGridSheet();"><div class="sheet-opt-key">${sel ? '✓' : (HURUF[ci] || (ci + 1))}</div><div class="sheet-opt-body"><div>${esc(col)}</div>${urn && !sel ? `<span class="used-tag ${onePerCol ? 'strict' : ''}">${onePerCol ? 'Sudah dipakai baris ' + urn : 'Dipilih di baris ' + urn}</span>` : ''}</div></div>`;
     }).join('');
-    if (cur) html += `<button type="button" class="btn btn-outline" style="width:100%; margin-top:6px; color:var(--danger); border-color:#fecaca;" onclick="clearGridOption(${qIdx}, ${rIdx}); closeGridSheet();">Kosongkan Baris Ini</button>`;
+    if (cur) html += `<button type="button" class="btn btn-outline" style="width:100%; margin-top:6px; color:var(--danger); border-color:#fecaca;" onclick="_ui.clearGridOption(${qIdx}, ${rIdx}); _ui.closeGridSheet();">Kosongkan Baris Ini</button>`;
     const optC = document.getElementById('sheetOptions'); optC.innerHTML = html; optC.scrollTop = 0;
     document.getElementById('gridSheet').classList.add('open'); syncModalBodyLock();
   }
@@ -1371,7 +1581,7 @@
       if (f.required && !val) { showNotif(`Isi ${f.title} terlebih dahulu.`); return; }
       if (isManualName && val && isCommonSinglePrefixName(val)) { showNotif('Tulis nama lengkap agar tidak tertukar dengan teman sekelas.'); return; }
       if (f.tokenHash && val) {
-        const matched = isMasterToken(val, MASTER_ENTRY_CODES) ? val : await matchTokenHash(val, f.tokenHash);
+        const matched = await verifyToken(val, f.tokenHash);
         if (matched === null) { showNotif('Token salah.'); return; }
         answers[f.entryId] = matched;
       }
@@ -1379,33 +1589,51 @@
     if (quiz.entryTokenHash && !entryUnlocked) {
       const inp = document.getElementById('entryTokenInput'), tokenVal = inp ? inp.value.trim() : '';
       if (!tokenVal) { showNotif('Isi Token Masuk terlebih dahulu.'); return; }
-      const matched = isMasterToken(tokenVal, MASTER_ENTRY_CODES) ? tokenVal : await matchTokenHash(tokenVal, quiz.entryTokenHash);
+      const matched = await verifyToken(tokenVal, quiz.entryTokenHash);
       if (matched === null) { showNotif('Token masuk salah.'); return; }
       entryUnlocked = true;
     }
 
     const studentMeta = getStudentIdentityFromAnswers();
-    if (!examActive && isGuardEnabled() && studentMeta) {
+    if (!examActive) {
       const btnStart = document.getElementById('btnStartExam'), origLabel = btnStart ? btnStart.textContent : 'Mulai Mengerjakan Soal →';
       isCheckingStart = true;
       if (btnStart) { btnStart.disabled = true; btnStart.textContent = 'Memeriksa data peserta...'; }
       try {
-        const check = await checkRemoteParticipantBeforeStart(studentMeta);
-        if (check.blocked) {
-          totalViolations = Math.max(totalViolations, check.violations || 0);
-          resetCount = Math.max(resetCount, check.resets || 0);
-          violationLogs = mergeViolationLogs(violationLogs, check.violationLogs);
-          remoteLockKey = check.matchedKey || ''; remoteLockKelasKey = check.kelasKey || studentMeta.kelasKey;
-          remoteLockName = check.matchedName || studentMeta.nama;
-          lastViolationReason = check.lastReason || 'Terkunci dari sesi sebelumnya';
-          pendingPinReset = true; pendingFreeReset = false;
-          saveGuardState(); saveSession(true); showCheatModal(); return;
+        if (!guardConfigLoaded) {
+          const okCfg = await loadDynamicGuardConfig();
+          if (!okCfg) {
+            showNotif('Gagal memeriksa pengaturan ujian. Periksa koneksi internet lalu coba lagi.');
+            return;
+          }
+          reconcileGuardState();
         }
-        if (check.carryViolations || check.carryResets) {
-          totalViolations = Math.max(totalViolations, check.carryViolations || 0);
-          resetCount = Math.max(resetCount, check.carryResets || 0);
-          violationLogs = mergeViolationLogs(violationLogs, check.carryLogs);
-          saveGuardState();
+        await flushPendingRemoteSync();
+
+        if (isGuardEnabled() && studentMeta) {
+          const check = await checkRemoteParticipantBeforeStart(studentMeta);
+          if (check.error) {
+            showNotif('Gagal memeriksa data peserta ke server. Periksa koneksi internet lalu coba lagi.');
+            return;
+          }
+          if (check.blocked) {
+            totalViolations = Math.max(totalViolations, check.violations || 0);
+            resetCount = Math.max(resetCount, check.resets || 0);
+            violationLogs = mergeViolationLogs(violationLogs, check.violationLogs);
+            remoteLockKey = check.matchedKey || ''; remoteLockKelasKey = check.kelasKey || studentMeta.kelasKey;
+            remoteLockName = check.matchedName || studentMeta.nama;
+            lastViolationReason = check.lastReason || 'Terkunci dari sesi sebelumnya';
+            pendingPinReset = true; pendingFreeReset = false;
+            saveGuardState(); saveSession(true); showCheatModal(); return;
+          }
+          if (check.carrySessionViolations || check.carryViolations || check.carryResets) {
+            const carriedSess = Number(check.carrySessionViolations) || 0;
+            violationCount = Math.min(Math.max(violationCount, carriedSess), Math.max(0, guardConfig.maxViolations - 1));
+            totalViolations = Math.max(totalViolations, check.carryViolations || 0);
+            resetCount = Math.max(resetCount, check.carryResets || 0);
+            violationLogs = mergeViolationLogs(violationLogs, check.carryLogs);
+            saveGuardState();
+          }
         }
       } finally {
         isCheckingStart = false;
@@ -1416,6 +1644,7 @@
     activeStudentMeta = studentMeta || activeStudentMeta;
     if (isGuardEnabled() && activeStudentMeta) syncRemoteStudentStatus(activeStudentMeta, 'ACTIVE');
     examActive = true;
+    ensureHistoryTrap();
     if (!examStartedAt) examStartedAt = Date.now();
     if (isGuardEnabled()) { await requestExamFullscreen(); setTimeout(checkSplitScreen, 1300); }
     step = 0; saveSession(true); render();
@@ -1460,7 +1689,7 @@
       else if (isQuestionComplete(q)) { cls += ' answered'; terjawab++; }
       else belum++;
       if (i === step) cls += ' current';
-      return `<button type="button" class="${cls}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      return `<button type="button" class="${cls}" onclick="_ui.jumpTo(${i})">${i + 1}</button>`;
     }).join('');
     document.getElementById('navStats').innerHTML = `<div class="stat-box"><div class="stat-num" style="color:var(--success);">${terjawab}</div><div class="stat-lbl">Terjawab</div></div><div class="stat-box"><div class="stat-num" style="color:var(--warning);">${jumRagu}</div><div class="stat-lbl">Ragu-ragu</div></div><div class="stat-box"><div class="stat-num" style="color:var(--muted);">${belum}</div><div class="stat-lbl">Belum</div></div>`;
     document.getElementById('navModal').classList.add('open'); syncModalBodyLock();
@@ -1481,9 +1710,9 @@
     if (quiz.exitTokenHash) {
       tc.innerHTML = exitUnlocked
         ? `<div class="token-verified">✓ Token selesai sudah terverifikasi.</div><div id="tokenErr" class="err-msg" style="display:none;"></div>`
-        : `<div class="token-box"><label class="field-label" style="color:var(--primary-dark);">Token Selesai<span class="req">*</span></label><div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">Masukkan token selesai dari pengawas untuk mengirim jawaban.</div><input type="text" id="examTokenInput" class="token-input" placeholder="Ketik Token Selesai" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') doSubmit()"><div id="tokenErr" class="err-msg" style="display:none;"></div></div>`;
+        : `<div class="token-box"><label class="field-label" style="color:var(--primary-dark);">Token Selesai<span class="req">*</span></label><div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">Masukkan token selesai dari pengawas untuk mengirim jawaban.</div><input type="text" id="examTokenInput" class="token-input" placeholder="Ketik Token Selesai" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') _ui.doSubmit()"><div id="tokenErr" class="err-msg" style="display:none;"></div></div>`;
     } else if (quiz.tokenField) {
-      tc.innerHTML = `<div class="token-box"><label class="field-label" style="color:var(--primary-dark);">${esc(quiz.tokenField.title)}<span class="req">*</span></label><div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">${esc(quiz.tokenField.description)}</div><input type="text" id="examTokenInput" class="token-input" placeholder="Ketik Token" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') doSubmit()"><div id="tokenErr" class="err-msg" style="display:none;"></div></div>`;
+      tc.innerHTML = `<div class="token-box"><label class="field-label" style="color:var(--primary-dark);">${esc(quiz.tokenField.title)}<span class="req">*</span></label><div style="font-size:12.5px; color:var(--text-sec); margin-bottom:8px;">${esc(quiz.tokenField.description)}</div><input type="text" id="examTokenInput" class="token-input" placeholder="Ketik Token" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') _ui.doSubmit()"><div id="tokenErr" class="err-msg" style="display:none;"></div></div>`;
     } else {
       tc.innerHTML = `<div id="tokenErr" class="err-msg" style="display:none;"></div>`;
     }
@@ -1498,7 +1727,7 @@
     if (quiz.exitTokenHash && !exitUnlocked) {
       const inp = document.getElementById('examTokenInput'), errEl = document.getElementById('tokenErr'), tv = inp ? inp.value.trim() : '';
       if (!tv) { errEl.textContent = 'Token selesai wajib diisi.'; errEl.style.display = 'block'; return; }
-      const matched = isMasterToken(tv, MASTER_EXIT_CODES) ? tv : await matchTokenHash(tv, quiz.exitTokenHash);
+      const matched = await verifyToken(tv, quiz.exitTokenHash);
       if (matched === null) { errEl.textContent = 'Token selesai salah.'; errEl.style.display = 'block'; return; }
       exitUnlocked = true; saveSession(true);
       document.getElementById('tokenContainer').innerHTML = `<div class="token-verified">✓ Token selesai sudah terverifikasi.</div><div id="tokenErr" class="err-msg" style="display:none;"></div>`;
@@ -1507,7 +1736,7 @@
       legacyTokenVal = inp ? inp.value.trim() : '';
       if (quiz.tokenField.required && !legacyTokenVal) { errEl.textContent = 'Token wajib diisi.'; errEl.style.display = 'block'; return; }
       if (quiz.tokenField.hash && legacyTokenVal) {
-        const matched = isMasterToken(legacyTokenVal, MASTER_EXIT_CODES) ? legacyTokenVal : await matchTokenHash(legacyTokenVal, quiz.tokenField.hash);
+        const matched = await verifyToken(legacyTokenVal, quiz.tokenField.hash);
         if (matched === null) { errEl.textContent = 'Token salah.'; errEl.style.display = 'block'; return; }
         legacyTokenVal = matched;
       }
@@ -1551,9 +1780,11 @@
       await fetchWithTimeout(quiz.formAction, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: params.toString() }, 5000);
     } catch (e) {}
 
-    isExamDone = true; examActive = false; kbFsPaused = false;
+    const doneMeta = activeStudentMeta;
+    isExamDone = true; examActive = false; kbFsPaused = false; violationCount = 0; pendingRemoteSync = null;
+    if (isGuardEnabled() && doneMeta) syncRemoteStudentStatus(doneMeta, 'ACTIVE', { sessionViolations: 0 });
     try { sessionStorage.removeItem(storageKey); } catch (e) {}
-    clearGuardState(); exitExamFullscreenSafe(); isSubmitting = false; closeSubmitModal();
+    clearGuardState(); exitExamFullscreenSafe(); updateWatermark(); isSubmitting = false; closeSubmitModal();
     showDone('Jawaban Berhasil Dikirim!', 'Terima kasih telah menyelesaikan penilaian. Silakan tutup halaman ujian ini.');
   }
 
@@ -1587,7 +1818,21 @@
     }, 250);
   });
 
+  Object.defineProperty(window, '_ui', {
+    value: Object.freeze({
+      handleKopError, cycleFontSize, openNavModal, closeNavModal, closeGridSheet,
+      confirmSubmit, closeSubmitModal, doSubmit, stepZoom, closeZoom, closeNotif,
+      handleCheatAction, toggleWacana, openZoom, openSelectSheet, pickSelectOption,
+      openGridSheet, pickGridOption, clearGridOption, setIdentity, setIdentityName,
+      finalizeIdentityName, finishIdentity, pickMC, pickCB, pickText, toggleCBGrid,
+      toggleRagu, prevStep, nextStep, jumpTo, saveNow: () => saveSession(true)
+    }),
+    writable: false,
+    configurable: false
+  });
+
   init();
+})();
 </script>
 </body>
 </html>
